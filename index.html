@@ -2051,7 +2051,7 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
 #insights .ypx-subtitle{font-size:clamp(12px,2.4vw,14px);line-height:1.65;color:#bcd2d7;max-width:740px;margin:0 0 18px}
 #insights .ypx-flow{display:flex;gap:11px;align-items:center;flex-wrap:wrap;margin:9px 0 23px;font-size:10px;letter-spacing:.15em;font-weight:800;color:#9ed9d1}
 #insights .ypx-flow b{color:#588f9a;font-size:17px;font-weight:500}
-#insights .ypx-orbits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#insights .ypx-orbits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 #insights .ypx-orbit{min-width:0;position:relative;padding:17px 16px 13px;background:linear-gradient(150deg,rgba(27,53,67,.95),rgba(16,31,45,.92));border:1px solid var(--ypx-line);border-radius:16px;box-shadow:inset 0 1px 0 rgba(245,255,255,.05);display:flex;flex-direction:column;align-items:center;text-align:center}
 #insights .ypx-orbit:hover{border-color:rgba(120,227,215,.5)}
 #insights .ypx-orbit-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:6px;color:#b5d7d7;font-size:10px;letter-spacing:.10em;font-weight:800;text-align:left}
@@ -2060,7 +2060,7 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
 #insights .ypx-orbit-core svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 #insights .ypx-track{fill:none;stroke:#294453;stroke-width:5;stroke-dasharray:5 5}
 #insights .ypx-arc{fill:none;stroke-width:5;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(128,242,210,.23));transition:stroke-dasharray .6s ease}
-#insights .ypx-arc.recovery{stroke:var(--ypx-mint)}#insights .ypx-arc.strength{stroke:var(--ypx-amber)}#insights .ypx-arc.cardio{stroke:var(--ypx-blue)}
+#insights .ypx-arc.recovery{stroke:var(--ypx-mint)}#insights .ypx-arc.nutrition{stroke:#e4bd8c;filter:drop-shadow(0 0 6px #e4bd8c22)}#insights .ypx-arc.strength{stroke:var(--ypx-amber)}#insights .ypx-arc.cardio{stroke:var(--ypx-blue)}
 #insights .ypx-orbit-numeric{position:absolute;inset:0;display:flex;justify-content:center;align-items:center;flex-direction:column;gap:2px}
 #insights .ypx-orbit-numeric b{font-size:clamp(24px,3vw,33px);line-height:1;font-weight:900;letter-spacing:-.045em;color:#f6fff9;font-variant-numeric:tabular-nums}
 #insights .ypx-orbit-numeric small{font-size:9px;letter-spacing:.07em;color:#a8cbca;font-weight:800}
@@ -2118,11 +2118,18 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
 #insights .ypx-privacy summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 #insights .ypx-privacy p{font-size:11px;max-width:750px;line-height:1.6}
 #insights .ypx-quiet{padding:8px 12px;border-radius:8px;border:1px solid #628e93;color:#d8f5e8;background:#1a3442;cursor:pointer}
-#insights .ypx-orbit-core svg .strength,#insights .ypx-orbit-core svg .cardio{opacity:.9}
+#insights .ypx-orbit-core svg .nutrition,#insights .ypx-orbit-core svg .strength,#insights .ypx-orbit-core svg .cardio{opacity:.9}
 @media(max-width:720px){#insights .ypx-orbits{gap:8px}#insights .ypx-orbit{padding:13px 7px 10px;border-radius:12px}#insights .ypx-orbit-core{width:92px;height:92px;margin:4px 0}#insights .ypx-orbit-top{font-size:8px;letter-spacing:.02em}#insights .ypx-orbit-dot{display:none}#insights .ypx-orbit-numeric b{font-size:22px}#insights .ypx-orbit-numeric small{font-size:7px;letter-spacing:0}#insights .ypx-orbit h3{font-size:11px;min-height:27px}#insights .ypx-orbit p{font-size:9px;line-height:1.4;min-height:43px}#insights .ypx-orbit-foot{font-size:8px;padding-top:8px}#insights .ypx-live{float:none;margin-top:10px;display:flex}#insights .ypx-signal-strip{gap:8px}#insights .ypx-signal-strip small{width:100%}#insights .ypx-bodyline{padding:14px 15px}#insights .ypx-weight-readout{font-size:19px}#insights .ypx-evidence-hint{font-size:9px}}
 @media(max-width:380px){#insights .ypx-orbit-core{width:80px;height:80px}#insights .ypx-orbit-numeric b{font-size:19px}#insights .ypx-orbit h3{font-size:10px}}
 @media(prefers-reduced-motion:reduce){#insights .ypx-live i,#insights .ypx-pulse,#insights .ypx-state-dot{animation:none}#insights .ypx-arc{transition:none}}
 
+
+/* Unified wellbeing quadrants: a generous, readable 2×2 mobile grid. */
+#insights .ypx-orbit-fuel{border-color:rgba(228,189,140,.30);background:linear-gradient(155deg,rgba(56,46,44,.72),rgba(16,31,45,.97))}
+#insights .ypx-orbit-fuel .ypx-orbit-dot{color:#e9be91}
+@media(max-width:850px){#insights .ypx-orbits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){#insights .ypx-orbits{gap:10px}#insights .ypx-orbit{padding:13px 11px 12px}#insights .ypx-orbit-core{width:106px;height:106px}#insights .ypx-orbit-top{font-size:9px}#insights .ypx-orbit-numeric b{font-size:25px}#insights .ypx-orbit-numeric small{font-size:8px}#insights .ypx-orbit h3{font-size:12px;min-height:0}#insights .ypx-orbit p{font-size:10px;min-height:0}#insights .ypx-orbit-foot{font-size:9px}}
+@media(max-width:380px){#insights .ypx-orbit-core{width:90px;height:90px}#insights .ypx-orbit-top{font-size:8px;letter-spacing:0}#insights .ypx-orbit-numeric b{font-size:21px}}
 </style>
 </head><body><div id="nfStartupSplash" role="status" aria-live="polite" aria-label="YOUR PATH loading">
  <div class="nf-startup-content">
@@ -2298,21 +2305,21 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
 <div class="nf-session-progress"><span id="nfTrainProgress">0 sets ready to save</span><div class="nf-session-progress-track"><span id="nfTrainProgressFill"></span></div></div>
 <details class="nf-session-outline" id="nfSessionOutline"><summary id="nfSessionExercisesSummary">Exercise list · jump to any exercise</summary><div class="nf-session-exercise-list" id="nfSessionExerciseList"></div></details><p class="nf-workout-one-line">Enter what you actually lifted. Grey suggestions are not logged.</p>
 <details class="nf-train-display-options" id="nfTrainDisplayOptions"><summary>Display options</summary><div class="nf-train-option-label">Workout detail</div><div aria-label="Workout detail level" class="nf-training-mode" role="group"><button aria-pressed="true" data-nf-workout-view="beginner" id="nfBeginnerMode" type="button">Simple</button><button aria-pressed="false" data-nf-workout-view="advanced" id="nfAdvancedMode" type="button">Detailed</button></div><div class="nf-train-option-label">Exercise layout</div><div aria-label="Workout layout" class="nf-train-view-controls" role="group"><button class="secondary" id="nfTrainFocusButton" onclick="nfTrainingView('focus')" type="button">One at a time</button><button class="secondary" id="nfTrainAllButton" onclick="nfTrainingView('all')" type="button">All exercises</button></div></details>
-<div class="nf-train-empty-prompt" hidden="" id="nfTrainEmptyPrompt"></div><p class="nf-ghost-hint" id="nfGhostHint">Faint numbers are AI or local ghost suggestions, not logged values. Your typed numbers are kept as a draft until you save.</p><div id="exercises"></div>
+<div class="nf-train-empty-prompt" hidden="" id="nfTrainEmptyPrompt"></div><p class="nf-ghost-hint" id="nfGhostHint">Today’s ghost weights adapt to completed lifting, running and recovery. AI recommendations are bounded; only weights you enter count as completed sets.</p><div id="exercises"></div>
 <div class="nf-train-pager" hidden="" id="nfTrainPager"><button class="secondary" id="nfTrainPrevious" onclick="nfSelectTrainFocus(nfFocusExercise-1)" type="button">‹ Previous</button><span id="nfTrainPagerLabel"></span><button class="secondary" id="nfTrainNext" onclick="nfTrainNextExercise()" type="button" title="Move on without losing your unfinished draft">Next exercise ›</button></div>
 <div class="nf-train-rest" hidden="" id="nfTrainRest"><span>Rest · <strong id="nfTrainRestCountdown">1:30</strong></span><select aria-label="Rest duration" onchange="nfSetRestSeconds(Number(this.value))"><option value="60">60s</option><option value="90" selected>90s</option><option value="120">120s</option><option value="180">180s</option></select><button class="secondary" onclick="nfSkipRestTimer()" type="button">Skip rest</button></div><div class="exercise" id="overloadTrainTip"></div><div aria-live="polite" class="nf-advanced-metrics nf-workout-advanced" id="nfAdvancedMetrics"></div><div class="nf-simple-edit"><button class="secondary" data-nf-edit-workout="true" type="button">Edit exercises</button></div><button class="primary" id="nfTrainSaveSets" onclick="finishWorkout({advance:true})">Save completed sets</button><div class="muted" id="draftStatus" style="margin-top:10px" role="status" aria-live="polite"></div><div class="nf-train-next-hint" id="nfTrainNextHint" aria-live="polite"></div><details class="nf-train-skills" id="nfTrainSkillsDetails"><summary>What this workout builds</summary><div class="nf-v3-panel" hidden="" id="nfV3TrainSkill"></div></details><details class="nf-training-rules"><summary>How workout saving, XP and rank work</summary><p>Enter actual weight and reps for each set, then tap Save completed sets. No ticking is required. Empty and incomplete sets stay in your draft for later. XP is awarded only once for each newly saved set.</p><p>Each promotion starts new XP, session, repetition and volume requirements at zero. Completed Strength Trials are permanently retained. Lifetime records remain intact, while inactivity may temporarily affect your visible rank.</p></details><details aria-label="Today’s training recommendation" class="panel nf-daily-coach" id="nfDailyCoachPanel">
-<summary class="nf-daily-coach-header"><span aria-hidden="true" class="nf-daily-coach-spark">✦</span><span class="nf-daily-coach-label"><small>THE SYSTEM / QUICK GUIDANCE</small><strong>Today’s AI recommendation</strong><span aria-live="polite" class="nf-daily-coach-teaser" id="nfDailyCoachTeaser">View your session guidance and suggested targets.</span></span><span aria-hidden="true" class="nf-daily-coach-arrow">⌄</span></summary>
+<summary class="nf-daily-coach-header"><span aria-hidden="true" class="nf-daily-coach-spark">✦</span><span class="nf-daily-coach-label"><small>THE SYSTEM / QUICK GUIDANCE</small><strong>Today’s training guidance</strong><span aria-live="polite" class="nf-daily-coach-teaser" id="nfDailyCoachTeaser">Your ghost targets adjust to recovery and recent training.</span></span><span aria-hidden="true" class="nf-daily-coach-arrow">⌄</span></summary>
 <div class="nf-daily-coach-body">
-<p class="nf-daily-coach-intro">Suggested numbers appear faintly in your workout. They never count as completed sets, and will never replace what you type.</p>
+<p class="nf-daily-coach-intro">The ghost numbers above are your only recommended loads. THE SYSTEM explains the reasoning here; it does not create competing targets.</p>
 <div aria-live="polite" class="nf-daily-coach-factors" id="nfDailyCoachFactors"></div>
 <label class="nf-daily-coach-feel" for="nfDailyCoachFeeling">How are you feeling right now? <select id="nfDailyCoachFeeling"><option value="normal">Normal</option><option value="fresh">Fresh and energetic</option><option value="tired">More tired than usual</option><option value="sore">Sore / recovering</option></select></label>
 <div aria-live="polite" class="nf-daily-coach-result" id="nfDailyCoachLocal" role="status"></div>
-<div class="nf-daily-coach-actions"><button class="secondary" id="nfDailyCoachRefresh" type="button">↻ Local fallback</button><button class="secondary" id="nfDailyCoachOpenAI" type="button">✦ Refresh AI targets</button></div>
-<label class="nf-coach-auto-setting" for="nfDailyCoachAuto"><input id="nfDailyCoachAuto" type="checkbox"><span><strong>Automatic AI ghost targets</strong><small>Optional: when signed in, securely send the planned exercises and recent completed sets to the coaching service. Suggestions only fill empty placeholders. Oura is shared only if enabled below.</small></span></label>
-<p id="nfDailyCoachAutoStatus" class="nf-coach-auto-status" role="status" aria-live="polite">Local ghost targets are automatic. Enable the option above to refresh them with AI.</p>
-<label class="nf-daily-coach-consent"><input id="nfDailyCoachShareOura" type="checkbox"/><span><strong>Include Oura measurements in AI review</strong><small>Optional. Only when enabled, a small recovery summary is sent securely to OpenAI. Local recommendations can use Oura without sharing it.</small></span></label>
+
+<details class="nf-daily-explain-settings"><summary>AI coaching preferences</summary><label class="nf-coach-auto-setting" for="nfDailyCoachAuto"><input id="nfDailyCoachAuto" type="checkbox"><span><strong>Automatic AI-informed ghost weights</strong><small>Opt in once. THE SYSTEM can recommend a small increase, hold or conservative reduction each morning. The app enforces weight limits and never fills actual completed sets.</small></span></label>
+<p id="nfDailyCoachAutoStatus" class="nf-coach-auto-status" role="status" aria-live="polite">Your ghost numbers refresh each morning when you open Train.</p>
+<label class="nf-daily-coach-consent"><input id="nfDailyCoachShareOura" type="checkbox"/><span><strong>Include Oura readings in AI weight decisions</strong><small>Optional and separate. Local safety limits still use synced readiness even when Oura data is not sent to OpenAI.</small></span></label></details>
 <p class="nf-daily-coach-error" hidden="" id="nfDailyCoachError" role="alert"></p>
-<p class="nf-daily-coach-note">AI ghost targets are suggestions only: they never enter or complete sets. Type your actual weight and reps, then tap Save completed sets.</p>
+<p class="nf-daily-coach-note">Ghost suggestions never mark sets complete. Warm up, check your form and how you feel, then log what you actually lift.</p>
 </div>
 </details></div><details class="nf-train-past" id="nfTrainPastDisclosure"><summary>Previous completed sessions</summary><div id="nfTrainPastSessions"></div></details><details class="panel nf-ai-collapsible" id="nfAIPlanner">
 <summary class="nf-ai-collapse-trigger">
@@ -2405,15 +2412,15 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
    <div class="ypx-hero-grid" aria-hidden="true"></div>
    <div class="ypx-eyebrow"><span class="ypx-emblem">✦</span> THE SYSTEM <span class="ypx-slash">/</span> BODY INTELLIGENCE <span class="ypx-live"><i></i> PERSONAL PERFORMANCE</span></div>
    <h2 id="ypInsightsTitle">The work behind<br><em>the numbers.</em></h2>
-   <p class="ypx-subtitle">One coach who pays attention: your training, your recovery, your goals, and what we decided last time. The numbers guide the conversation — they aren't the conversation.</p>
-   <div class="ypx-flow" aria-label="Three pillars of performance"><span>RECOVER</span><b>→</b><span>STRENGTHEN</span><b>→</b><span>ENDURE</span></div>
+   <p class="ypx-subtitle">One coach who pays attention: your recovery, nutrition, cardio, strength, and what we decided last time. The numbers guide the conversation — they aren't the conversation.</p>
+   <div class="ypx-flow" aria-label="Four parts of your wellbeing"><span>RECOVER</span><b>→</b><span>FUEL</span><b>→</b><span>STRENGTHEN</span><b>→</b><span>ENDURE</span></div>
   </section>
 
   <section id="ypxCoach" class="panel ypx-coach" aria-labelledby="ypxCoachHeading">
    <div class="ypx-coach-head"><div><div class="ypx-kicker">✦ THE SYSTEM / YOUR PERSONAL COACH</div><h3 id="ypxCoachHeading">Let's talk about your progress.</h3></div><div class="ypx-ai-state" id="ypxAIState"><span class="ypx-state-dot"></span> Waiting for data</div></div>
    <div id="ypxAIConsent" class="ypx-consent" hidden>
     <strong>Let THE SYSTEM get to know your journey</strong>
-    <p>With your permission, your coach reviews summary trends in recovery, strength, cardio, nutrition and weight. It also saves up to eight short, private coaching notes in your account so it can remember your previous focus and follow up across devices. It does not send raw meal entries or your full workout diary. Switch it off or delete the saved notes in Privacy at any time.</p>
+    <p>With your permission, your coach reviews summary trends in recovery, nutrition, strength, cardio and weight. It also saves up to eight short, private coaching notes in your account so it can remember your previous focus and follow up across devices. It does not send raw meal entries or your full workout diary. Switch it off or delete the saved notes in Privacy at any time.</p>
     <button type="button" id="ypxAIActivate" class="ypx-primary">Activate my personal coach <span>✦</span></button>
    </div>
    <div id="ypxAINotice" class="ypx-notice" role="status" aria-live="polite">Linking your performance signals…</div>
@@ -2429,32 +2436,38 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
    </div>
    <details id="ypxCoachingHistory" class="ypx-coaching-history" hidden><summary>OUR PREVIOUS CHECK-INS <span>⌄</span></summary><div id="ypxMemoryList" class="ypx-memory-list"></div></details>
    <div class="ypx-ai-ask"><label for="ypxQuestion">Tell me what happened — or ask THE SYSTEM</label><div class="ypx-question-row"><input id="ypxQuestion" maxlength="420" placeholder="I tried your advice this week…" autocomplete="off"/><button type="button" id="ypxAsk" aria-label="Send question">↗</button></div><div id="ypxAnswer" class="ypx-answer" hidden></div></div>
-   <div class="ypx-coach-foot"><span id="ypxFreshness">28-day view · updates automatically</span><button type="button" id="ypxRefresh" title="Refresh AI briefing" aria-label="Refresh AI briefing">↻</button></div>
+   <div class="ypx-coach-foot"><span id="ypxFreshness">Recovery · nutrition · strength · cardio · auto-updated</span><button type="button" id="ypxRefresh" title="Refresh AI briefing" aria-label="Refresh AI briefing">↻</button></div>
   </section>
 
   <section class="ypx-orbit-section panel" aria-labelledby="ypxSignalsHeading">
-   <div class="ypx-orbit-section-head"><div class="ypx-kicker">◈ THE EVIDENCE BEHIND YOUR COACHING</div><h3 id="ypxSignalsHeading">What your body is telling us</h3></div>
-   <div class="ypx-orbits" aria-label="Live performance signals">
+   <div class="ypx-orbit-section-head"><div class="ypx-kicker">◈ THE EVIDENCE BEHIND YOUR COACHING</div><h3 id="ypxSignalsHeading">The four signals shaping your week</h3></div>
+   <div class="ypx-orbits" aria-label="Recovery, nutrition, strength and cardio signals">
     <article class="ypx-orbit" id="ypxRecoveryCard">
      <div class="ypx-orbit-top"><span>01 / RECOVERY</span><span class="ypx-orbit-dot">◉</span></div>
      <div class="ypx-orbit-core"><svg viewBox="0 0 124 124" aria-hidden="true"><circle class="ypx-track" cx="62" cy="62" r="50"/><circle class="ypx-arc recovery" id="ypxRecoveryArc" cx="62" cy="62" r="50" stroke-dasharray="0 314.16"/></svg><div class="ypx-orbit-numeric"><b id="ypxRecoveryNumber">—</b><small id="ypxRecoveryUnit">OURA SCORE</small></div></div>
      <h3 id="ypxRecoveryState">Waiting for Oura</h3><p id="ypxRecoveryDetail">Sync Oura to connect your recovery signal.</p>
      <div class="ypx-orbit-foot" id="ypxRecoveryFoot">Oura readiness · latest reading</div>
     </article>
+    <article class="ypx-orbit ypx-orbit-fuel" id="ypxNutritionCard">
+     <div class="ypx-orbit-top"><span>02 / NUTRITION</span><span class="ypx-orbit-dot">◈</span></div>
+     <div class="ypx-orbit-core"><svg viewBox="0 0 124 124" aria-hidden="true"><circle class="ypx-track" cx="62" cy="62" r="50"/><circle class="ypx-arc nutrition" id="ypxNutritionArc" cx="62" cy="62" r="50" stroke-dasharray="0 314.16"/></svg><div class="ypx-orbit-numeric"><b id="ypxNutritionNumber">—</b><small id="ypxNutritionUnit">DAYS LOGGED</small></div></div>
+     <h3 id="ypxNutritionState">Connect your nutrition</h3><p id="ypxNutritionDetail">Complete food logs help us understand fuelling and recovery.</p>
+     <div class="ypx-orbit-foot" id="ypxNutritionFoot">Complete-day averages only · no guessed meals</div>
+    </article>
     <article class="ypx-orbit" id="ypxStrengthCard">
-     <div class="ypx-orbit-top"><span>02 / RELATIVE STRENGTH</span><span class="ypx-orbit-dot">◆</span></div>
+     <div class="ypx-orbit-top"><span>03 / RELATIVE STRENGTH</span><span class="ypx-orbit-dot">◆</span></div>
      <div class="ypx-orbit-core"><svg viewBox="0 0 124 124" aria-hidden="true"><circle class="ypx-track" cx="62" cy="62" r="50"/><circle class="ypx-arc strength" cx="62" cy="62" r="50" stroke-dasharray="108 206"/></svg><div class="ypx-orbit-numeric"><b id="ypxStrengthNumber">—</b><small id="ypxStrengthUnit">× BODYWEIGHT</small></div></div>
      <h3 id="ypxStrengthState">Log a compound lift</h3><p id="ypxStrengthDetail">Your strongest comparable lift relative to your body mass.</p>
      <div class="ypx-orbit-foot" id="ypxStrengthFoot">Estimated 1RM ÷ recent bodyweight</div>
     </article>
     <article class="ypx-orbit" id="ypxCardioCard">
-     <div class="ypx-orbit-top"><span>03 / CARDIO ENGINE</span><span class="ypx-orbit-dot">↗</span></div>
+     <div class="ypx-orbit-top"><span>04 / CARDIO ENGINE</span><span class="ypx-orbit-dot">↗</span></div>
      <div class="ypx-orbit-core"><svg viewBox="0 0 124 124" aria-hidden="true"><circle class="ypx-track" cx="62" cy="62" r="50"/><circle class="ypx-arc cardio" cx="62" cy="62" r="50" stroke-dasharray="165 149"/></svg><div class="ypx-orbit-numeric"><b id="ypxCardioNumber">—</b><small id="ypxCardioUnit">MIN / WEEK</small></div></div>
      <h3 id="ypxCardioState">Build your engine</h3><p id="ypxCardioDetail">Cardio volume and consistency across the last four weeks.</p>
      <div class="ypx-orbit-foot" id="ypxCardioFoot">Logged sessions · not a VO₂ max estimate</div>
     </article>
    </div>
-   <div class="ypx-signal-strip"><span><i class="ypx-pulse"></i> CURRENT SIGNAL</span><strong id="ypxBalanceSignal">Analysing your recovery, strength and cardio…</strong><small id="ypxBalanceDate">Last 28 complete days</small></div>
+   <div class="ypx-signal-strip"><span><i class="ypx-pulse"></i> CURRENT SIGNAL</span><strong id="ypxBalanceSignal">Linking your recovery, nutrition, lifting and cardio…</strong><small id="ypxBalanceDate">Last 28 complete days</small></div>
 
   </section>
 
@@ -3434,10 +3447,10 @@ function nfTrainingSetView(session,i){
  const e=session.ex[i],name=String(e[0]),setCount=e[1],allSaved=nfTrainFullySaved(session,i);
  const last=nfLastExerciseResult(name,session.date);
  const ghostSource=Array.from({length:setCount},(_,j)=>draft[nfTrainDraftKey(session,i,j)]?.nfCoachSuggested?.source).find(Boolean);
- const sourceLabel=ghostSource?`<p class="nf-train-ghost-source">${ghostSource==='ai'?'✦ AI ghost targets':'○ Local ghost targets'} · placeholders only</p>`:'';
+ const sourceLabel='';
  const lastLabel=last?`<p class="nf-train-last"><span>Last logged</span><strong>${nfSafeMarkup(last.kg)} kg × ${nfSafeMarkup(last.reps)}</strong><span>· ${nfSafeMarkup(new Date(last.date+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'}))}</span></p>`:'';
  const firstGhost=Array.from({length:setCount},(_,j)=>draft[nfTrainDraftKey(session,i,j)]?.nfCoachSuggested).find(g=>g&&g.kg!==undefined&&g.reps!==undefined);
- const targetLabel=firstGhost?`<p class="nf-train-target">${firstGhost.source==='ai'?'AI target':'Local target'} · <strong>${nfSafeMarkup(firstGhost.kg)} kg × ${nfSafeMarkup(firstGhost.reps)}</strong> <span>(suggestion, not entered)</span></p>`:'';
+ const targetLabel=firstGhost?`<p class="nf-train-target">Today’s target · <strong>${nfSafeMarkup(firstGhost.kg)} kg × ${nfSafeMarkup(firstGhost.reps)}</strong> <span>(ghost values; not logged)</span></p>`:'';
  return `<div class="exercise nf-train-exercise" id="nfTrainExerciseViewport-${i}"><div class="nf-train-exercise-head"><div><small>EXERCISE ${i+1} OF ${session.ex.length}</small><h3>${nfSafeMarkup(name)}</h3><p class="muted">${setCount} sets · ${nfSafeMarkup(e[2])} reps${allSaved?' · ✓ Complete':''}</p>${lastLabel}${targetLabel}</div></div><div class="nf-train-set-head" aria-hidden="true"><span>SET</span><span>WEIGHT (KG)</span><span>REPS</span></div>`+
  Array.from({length:setCount},(_,s)=>{
   const k=nfTrainDraftKey(session,i,s),v=draft[k]||{},savedRecord=nfSavedSetRecord(session,name,s+1),saved=!!savedRecord;
@@ -5192,8 +5205,18 @@ function personalBests(){
 }
 function renderRecords(){const el=$('recordContent');if(!el)return;const b=personalBests();const tiles=Object.entries(b.strength).sort((a,c)=>c[1].value-a[1].value).map(([name,v])=>`<div class="record-tile"><span>${escapeHTML(name)}</span><strong>${v.value.toFixed(1)} kg</strong><small class="muted">e1RM · ${v.kg} kg × ${v.rep} reps · ${v.date}</small></div>`).join('');const runs=['run','cycle','walk'].map(type=>{const x=b.endurance[type];return `<h3>${type[0].toUpperCase()+type.slice(1)}</h3><div class="record-grid"><div class="record-tile">Total distance<strong>${x.total.toFixed(1)} km</strong></div><div class="record-tile">Longest session<strong>${x.longest?Number(x.longest.distance).toFixed(1)+' km':'—'}</strong></div>${Object.entries(x.pace).map(([d,c])=>`<div class="record-tile">Best pace near ${d} km<strong>${(Number(c.minutes)/Number(c.distance)).toFixed(2)} min/km</strong><small class="muted">${c.date} · ${c.distance} km in ${c.minutes} min</small></div>`).join('')}</div>`}).join('');el.innerHTML='<h3>Strength Records</h3><div class="record-grid">'+(tiles||'<p class="muted">Log a strength session to establish records.</p>')+'</div>'+runs}
 function previousSets(exercise){const rows=[];for(const w of allSessions())for(const t of w.sets||[])if(nfCanonicalExercise(t.exercise)===nfCanonicalExercise(exercise))rows.push({...t,date:w.date});rows.sort((a,b)=>b.date.localeCompare(a.date));const last=rows[0]?.date;return rows.filter(t=>t.date===last)}
-function overload(exercise,repSpec){const last=previousSets(exercise);if(!last.length)return 'No previous session yet';const values=String(repSpec).match(/\d+/g)?.map(Number)||[];const high=values.length?Math.max(...values):null;const allTop=high!==null&&last.every(x=>Number(x.reps)>=high);const topWeight=Math.max(...last.map(x=>Number(x.kg)||0));return `${last.map(x=>`${x.kg} kg × ${x.reps}`).join(' · ')} → ${allTop&&topWeight>0?`Consider ${+(topWeight+(exercise.startsWith('Barbell')?2.5:1)).toFixed(1)} kg next time if technique remains solid`:'Aim to add reps within the prescribed range before increasing weight'}`}
+function overload(exercise,repSpec){
+ const last=previousSets(exercise);
+ const recent=last.length?last.map(x=>`${x.kg} kg × ${x.reps}`).join(' · '):'No previous session';
+ const unified=window.nfDailyUnifiedTarget?.(exercise);
+ if(unified&&unified.kg!==null){
+  const status=unified.decision==='increase'?'Increase to':unified.decision?.startsWith('reduce')?'Reduce to':unified.decision==='hold'?'Hold at':'Begin at';
+  return `${recent} → ${status} ${unified.kg} kg × ${unified.reps} reps. ${unified.reason||''}`;
+ }
+ return `${recent} → Today’s ghost numbers will appear in Train. Progress only after reaching the top of your rep range with good technique and sufficient recovery.`;
+}
 function renderOverload(){const el=$('overloadContent');if(!el)return;el.innerHTML=plan.map(p=>`<h3>${p.day} · ${escapeHTML(p.name)}</h3>`+p.ex.map(e=>`<div class="overload-row"><strong>${escapeHTML(e[0])}</strong><div class="muted">${escapeHTML(overload(e[0],e[2]))}</div></div>`).join('')).join('');const tip=$('overloadTrainTip');if(tip){const p=plan[day];tip.innerHTML='<strong>Previous session / next targets</strong>'+p.ex.map(e=>`<div class="overload-row"><strong>${escapeHTML(e[0])}</strong><div class="muted">${escapeHTML(overload(e[0],e[2]))}</div></div>`).join('')}}
+window.nfDailyRenderOverload=renderOverload;
 function renderCalendar(){const el=$('calGrid');if(!el)return;const y=shown.getFullYear(),m=shown.getMonth(),start=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();$('calMonth').textContent=shown.toLocaleDateString('en-AU',{month:'long',year:'numeric'});const entries={};const add=(date,key)=>{if(!asDate(date))return;(entries[date]??=new Set()).add(key)};for(const w of allSessions())add(w.date,'S');for(const c of cardio())add(c.date,({run:'R',cycle:'C',walk:'W'})[c.type]||'A');for(const m of db.metrics||[])add(m.date,'M');for(const a of Object.values(db.nfAIPlans||{}))if(a&&a.approved&&Array.isArray(a.days))for(const d of a.days)for(const session of (Array.isArray(d.sessions)?d.sessions:(d.kind!=='rest'?[d]:[])))if(session.kind!=='rest')add(d.date,({strength:'P',run:'R',cycle:'C'})[session.kind]||'P');let cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="cal-dow">${d}</div>`).join('');for(let i=0;i<start;i++)cells+='<div></div>';for(let d=1;d<=days;d++){const k=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const codes=[...(entries[k]||[])].join(' · ');cells+=`<button class="cal-day ${k===selected?'active':''}" onclick="ascCalSelect('${k}')"><strong>${d}</strong><span class="cal-dots">${codes}</span></button>`}el.innerHTML=cells;renderDayDetail()}
 function renderDayDetail(){const el=$('calDetail');if(!el)return;const workouts=allSessions().filter(w=>w.date===selected),activities=cardio().filter(c=>c.date===selected),metrics=(db.metrics||[]).find(m=>m.date===selected);el.innerHTML=`<h3>${selected}</h3>`+workouts.map(w=>`<div class="overload-row">Strength: ${escapeHTML(w.name)} · ${w.sets.length} sets</div>`).join('')+activities.map(c=>`<div class="overload-row">${escapeHTML(c.type==='exercise'?nfExerciseLabel(c):c.type)} · ${c.type==='exercise'?'':Number(c.distance)+' km · '}${Number(c.minutes)} min · ${c.xp||0} XP <button type="button" class="delete-activity" onclick="deleteCardioActivity(${(db.cardio||[]).indexOf(c)})">Delete</button></div>`).join('')+(metrics?`<div class="overload-row">Body: ${metrics.weight||'—'} kg · Waist: ${metrics.waist||'—'} cm</div>`:'')+Object.values(db.nfAIPlans||{}).filter(p=>p?.approved).flatMap(p=>p.days||[]).filter(d=>d.date===selected).flatMap(d=>(Array.isArray(d.sessions)?d.sessions:(d.kind!=='rest'?[d]:[]))).filter(s=>s.kind!=='rest').map(s=>`<div class="overload-row"><strong>Scheduled ${s.time?escapeHTML(s.time)+' · ':''}${escapeHTML(s.title)} · ${s.minutes} min</strong>${s.kind==='strength'?'<div class="muted">'+s.exercises.map(e=>escapeHTML(e.name)+' '+(e.kg??'—')+'kg '+e.sets+'×'+e.reps).join(' · ')+'</div>':'<div class="muted">'+escapeHTML(s.intensity||'easy')+' cardio</div>'}<div class="muted">Planned only · log your actual session separately</div></div>`).join('')+(!workouts.length&&!activities.length&&!metrics?'<p class="muted">No activity recorded on this date.</p>':'')}
 window.ascCalMove=n=>{shown.setMonth(shown.getMonth()+n);renderCalendar()};window.ascCalSelect=d=>{selected=d;renderCalendar()};
@@ -7023,8 +7046,8 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
  // Keep the chosen OpenAI advice visible until the user requests local advice
  // or changes the session. Sync events must never silently replace it.
  let nfKeptAI=null;
- try{const saved=JSON.parse(localStorage.getItem('nf.dailyCoachAdviceV1')||'null');if(saved?.sessionId&&saved.summary)nfKeptAI=saved;}catch(_){}
- function nfStoreAdvice(advice){nfKeptAI=advice;try{if(advice)localStorage.setItem('nf.dailyCoachAdviceV1',JSON.stringify(advice));else localStorage.removeItem('nf.dailyCoachAdviceV1');}catch(_){}}
+ try{const saved=JSON.parse(localStorage.getItem('nf.dailyCoachExplanationV2')||'null');if(saved?.signature&&saved.summary)nfKeptAI=saved;}catch(_){}
+ function nfStoreAdvice(advice){nfKeptAI=advice;try{if(advice)localStorage.setItem('nf.dailyCoachExplanationV2',JSON.stringify(advice));else localStorage.removeItem('nf.dailyCoachExplanationV2');}catch(_){}}
  function nfAIAdviceMatches(context){return !!(nfKeptAI&&nfKeptAI.signature===keyForContext(context))}
 
  function selectedSession(){
@@ -7032,7 +7055,7 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   const sessions=active.source==='approved'||active.unscheduled?(db.nfAIPlans?.[weekStart(active.date)]?.days?.[active.dayIndex]?.sessions||[]):[];
   const approved=active.source==='approved'?active.approvedExercises||[]:[];
   const byName=new Map(approved.map(e=>[String(e.name||'').trim().toLowerCase(),e]));
-  const exercises=active.ex.map(e=>{const name=String(e[0]),match=byName.get(name.toLowerCase());return {name,sets:n(e[1])||3,reps:Math.max(1,parseInt(String(e[2]))||8),kg:n(match?.kg)};}).slice(0,12);
+  const exercises=active.ex.map(e=>{const name=String(e[0]),match=byName.get(name.toLowerCase()),reps=Math.max(1,parseInt(String(e[2]))||8),range=(String(e[2]).match(/\d+/g)||[]).map(Number);return {name,sets:n(e[1])||3,reps,highReps:Math.max(reps,...range),kg:n(match?.kg)};}).slice(0,12);
   return {date:active.date,sessionId:active.sessionId,selectedDay:active.dayIndex,workoutName:active.name,exercises,
    isToday:active.date===dayKey(),hasApproved:active.source==='approved',
    sessions:sessions.filter(x=>['strength','run','cycle'].includes(x?.kind)).map(x=>({kind:x.kind,title:String(x.title||x.kind).slice(0,80),minutes:n(x.minutes)||0,time:String(x.time||'').slice(0,5),intensity:String(x.intensity||'easy').slice(0,12)})),
@@ -7057,7 +7080,7 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   for(const c of db?.cardio||[]){if(!c||!c.date||c.date<oldest||c.date>today)continue;
    if(!['run','cycle','walk','exercise'].includes(c.type))continue;
    const minutes=n(c.minutes)||0;if(minutes<1)continue;
-   recent.push({date:c.date,type:c.type,minutes:Math.round(minutes),source:String(c.source||'manual').slice(0,12),intensity:String(c.intensity||'').slice(0,12)});
+   recent.push({date:c.date,type:c.type,minutes:Math.round(minutes),distance:Math.max(0,Math.min(250,n(c.distance)||0)),source:String(c.source||'manual').slice(0,12),intensity:String(c.intensity||'').slice(0,12)});
   }
   return recent.slice(-25);
  }
@@ -7066,7 +7089,15 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   if(!snap)return null;
   return {date:snap.date,readiness:n(snap.readiness),sleepHours:n(snap.sleepHours),hrv:n(snap.hrv),restingHR:n(snap.restingHR),hrvBaseline:n(snap.hrvBaseline),hrBaseline:n(snap.hrBaseline),level:snap.level,signals:Array.isArray(snap.signals)?snap.signals.slice(0,5):[],fresh:!!snap.fresh,age:Math.max(0,n(snap.age)||0)};
  }
- function createContext(){const selected=selectedSession();return {...selected,history:historyFor(selected.exercises,selected.date),recentActivity:activityFor(),oura:ouraData(),feeling:byId('nfDailyCoachFeeling')?.value||'normal'};}
+ function recentStrengthFor(target){
+  const past=new Date(target+'T12:00:00');past.setDate(past.getDate()-2);
+  const oldest=`${past.getFullYear()}-${String(past.getMonth()+1).padStart(2,'0')}-${String(past.getDate()).padStart(2,'0')}`;
+  const rows=(db?.workouts||[]).filter(w=>w&&w.date&&w.date>=oldest&&w.date<target&&Array.isArray(w.sets));
+  const sets=rows.flatMap(w=>w.sets.filter(x=>n(x.kg)!==null&&n(x.reps)>0));
+  const lower=sets.filter(x=>/squat|deadlift|lunge|leg press|hamstring|calf|quad|hip thrust/i.test(String(x.exercise||''))).length;
+  return {sets:sets.length,lowerSets:lower,volume:Math.round(sets.reduce((v,x)=>v+Number(x.kg)*Number(x.reps),0))};
+ }
+ function createContext(){const selected=selectedSession();return {...selected,history:historyFor(selected.exercises,selected.date),recentActivity:activityFor(),recentStrength:recentStrengthFor(selected.date),oura:selected.isToday?ouraData():null,feeling:byId('nfDailyCoachFeeling')?.value||'normal'};}
  function coaching(context){
   const cardio=context.recentActivity;
   const recentMinutes=cardio.filter(c=>c.date>=(()=>{const d=new Date(context.date+'T12:00:00');d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})()).reduce((a,b)=>a+b.minutes,0);
@@ -7101,34 +7132,99 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   return {tone,actions,note,flag:caution?'review':'normal',recentMinutes};
  }
  function safeCard(label,value,sub){return `<div class="nf-daily-coach-factor"><small>${escape(label)}</small><strong>${escape(value)}</strong><span>${escape(sub)}</span></div>`;}
- const keyForContext=c=>JSON.stringify({sessionId:c.sessionId,day:c.date,feeling:c.feeling,exercises:c.exercises,history:c.history,activity:c.recentActivity,cardio:c.scheduledCardio,oura:c.oura?{date:c.oura.date,readiness:c.oura.readiness,level:c.oura.level,fresh:c.oura.fresh}:null});
+ const keyForContext=c=>JSON.stringify({sessionId:c.sessionId,day:c.date,feeling:c.feeling,exercises:c.exercises,history:c.history,activity:c.recentActivity,strength:c.recentStrength,cardio:c.scheduledCardio,oura:c.oura?{date:c.oura.date,readiness:c.oura.readiness,level:c.oura.level,fresh:c.oura.fresh,age:c.oura.age}:null});
  function hideError(){const el=byId('nfDailyCoachError');el.hidden=true;el.textContent='';}
  function showError(message){const el=byId('nfDailyCoachError');el.textContent=String(message).slice(0,250);el.hidden=false;}
- function targetsForLocal(context,recommend){
-  const caution=recommend.flag==='review';
+ let unifiedSnapshot=null;
+ // One source of truth. The AI selects an action; deterministic guardrails
+ // compute the only acceptable weights. Never treat a proposed AI number as trusted.
+ const isLower=name=>/squat|deadlift|lunge|leg press|hamstring|calf|quad|hip thrust|leg extension|leg curl|split squat/i.test(name);
+ const kilos=(value,step=.5)=>Math.round(value/step)*step;
+ function guardedOptions(context){
+  const previousDay=(()=>{const d=new Date(context.date+'T12:00:00');d.setDate(d.getDate()-1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;})();
+  const recent=context.recentActivity.filter(a=>a.date>=previousDay&&a.date<=context.date);
+  const cardioMinutes=recent.reduce((sum,a)=>sum+(Number(a.minutes)||0),0);
+  const runKm=recent.filter(a=>a.type==='run').reduce((sum,a)=>sum+(Number(a.distance)||0),0);
+  const ora=context.oura,ouraCurrent=!!(ora?.fresh&&ora.age<=1&&ora.readiness!==null);
+  const readiness=ouraCurrent?ora.readiness:null;
   return context.exercises.map(ex=>{
-   const recorded=context.history[ex.name]||[];
-   const newest=recorded[0]?.date;
-   const last=recorded.filter(x=>x.date===newest).sort((a,b)=>b.kg-a.kg||b.reps-a.reps)[0]||null;
-   // Prefer the heaviest recently recorded working set over an early warm-up.
-   // Weights must come from real logged performances or a user-approved week.
-   let kg=ex.kg??last?.kg??null;
-   const reps=ex.reps;
-   const approvedTarget=ex.kg!==null&&ex.kg!==undefined;
-   // The user-approved AI week is authoritative: history is a reference, not an override.
-   // Propose a small next-session progression only without an approved load and
-   // only after a complete, comfortable previous workout, with no recovery caution.
-   const latestDay=last?.date;
-   const lastDaySets=recorded.filter(x=>x.date===latestDay);
-   const priorDay=recorded.find(x=>x.date!==latestDay)?.date;
-   const repeatEvidence=!!priorDay&&lastDaySets.length>=ex.sets&&lastDaySets.every(x=>x.reps>=ex.reps&&x.rpe!==null&&x.rpe<=8);
-   if(!approvedTarget&&last&&last.kg>0&&!caution&&context.feeling!=='tired'&&context.feeling!=='sore'&&repeatEvidence){
-    const add=Math.min(2.5,Math.max(.5,Math.round(last.kg*.025*2)/2));
-    kg=Math.round((last.kg+add)*2)/2;
+   const history=(context.history[ex.name]||[]).filter(x=>x.kg>0&&x.reps>0);
+   const lastDay=history[0]?.date||null;
+   const last=lastDay?history.filter(x=>x.date===lastDay):[];
+   const previous=last.length?Math.max(...last.map(x=>x.kg)):null;
+   const base=previous??ex.kg??null;
+   const working=previous===null?[]:last.filter(x=>x.kg>=previous*.95);
+   const top=Math.max(ex.reps,Math.min(30,Number(ex.highReps)||ex.reps));
+   const eligible=previous!==null&&working.length>=Math.min(12,Math.max(1,ex.sets))&&working.every(x=>x.reps>=top);
+   const highRPE=working.some(x=>x.rpe!==null&&x.rpe>=9);
+   const lower=isLower(ex.name);
+   const hardRun=lower&&(runKm>=8||(recent.some(x=>x.type==='run'&&x.minutes>=50)));
+   const cardioHeavy=hardRun||cardioMinutes>=(lower?65:110);
+   const lowerSets=Number(context.recentStrength.lowerSets)||0,allSets=Number(context.recentStrength.sets)||0;
+   const strengthHeavy=allSets>=26||(lower&&lowerSets>=12);
+   const feelingTired=context.feeling==='tired'||context.feeling==='sore';
+   const recoveryLow=ouraCurrent&&(readiness<75||ora.level==='caution'||ora.level==='higher');
+   const trainedRecently=lastDay&&((new Date(context.date+'T12:00:00')-new Date(lastDay+'T12:00:00'))/86400000)<2;
+   const caution=cardioHeavy||strengthHeavy||recoveryLow||feelingTired||highRPE||trainedRecently;
+   const severe=(ouraCurrent&&readiness<65)||(feelingTired&&(cardioHeavy||strengthHeavy))||(ouraCurrent&&readiness<70&&cardioHeavy);
+   const step=/barbell|smith|squat|deadlift|bench press/i.test(ex.name)?2.5:.5;
+   const actionWeights=base===null?{baseline:null}:{hold:kilos(base,.5)};
+   if(base!==null&&previous!==null&&eligible&&!caution){
+     actionWeights.increase=kilos(base+(/barbell|smith|squat|deadlift|bench press/i.test(ex.name)?2.5:1),.5);
    }
-   return {exercise:ex.name,kg,reps};
+   if(base!==null&&previous!==null&&caution){
+     const light=kilos(base*.95,step);
+     if(light<base&&light>=base*.9-.00001)actionWeights.reduce5=light;
+     if(severe){const strong=kilos(base*.90,step);if(strong<base&&strong>=base*.9-.00001)actionWeights.reduce10=strong;}
+   }
+   const reason=[
+    previous===null?'No completed working-set reference':eligible?'All prescribed working sets reached the top of the rep range':`Working sets have not all reached ${top} reps`,
+    hardRun?`${runKm.toFixed(1)} km recent running load`:cardioHeavy?'Substantial recent cardio workload':'',
+    strengthHeavy?'High recent strength volume':'',
+    recoveryLow?`Oura readiness ${Math.round(readiness)} suggests caution`:'',
+    feelingTired?'Athlete reports soreness or fatigue':'',highRPE?'Previous set reached high RPE':'',
+    trainedRecently?'Same lift performed recently':''
+   ].filter(Boolean).join('. ');
+   return {exercise:ex.name,base:base===null?null:kilos(base,.5),reps:ex.reps,previousKg:previous,previousDate:lastDay,topReps:top,actionWeights,reason,hardRun,cardioMinutes};
   });
  }
+ function localTargetFromOptions(o){
+  if(o.base===null)return {exercise:o.exercise,kg:null,reps:o.reps,decision:'baseline',reason:o.reason,source:'local'};
+  const decision=Object.hasOwn(o.actionWeights,'reduce10')?'reduce10':Object.hasOwn(o.actionWeights,'reduce5')&&o.reason.includes('Oura readiness')?'reduce5':Object.hasOwn(o.actionWeights,'increase')?'increase':'hold';
+  const kg=o.actionWeights[decision]??o.base;
+  return {exercise:o.exercise,kg,reps:o.reps,decision,reason:o.reason,previousKg:o.previousKg,previousDate:o.previousDate,source:'local'};
+ }
+ function targetsForLocal(context){return guardedOptions(context).map(localTargetFromOptions);}
+ const aiStoreKey='nf.dailyCoach.boundedSelections.v1';
+ let aiSelection=null;
+ try{const stored=JSON.parse(localStorage.getItem(aiStoreKey)||'null');if(stored?.signature&&Array.isArray(stored.targets))aiSelection=stored;}catch(_){}
+ function validAITargets(context,proposed){
+  if(!Array.isArray(proposed)||proposed.length!==context.exercises.length)return null;
+  const options=guardedOptions(context),map=new Map(proposed.filter(Boolean).map(x=>[String(x.exercise).toLowerCase(),x]));
+  if(map.size!==context.exercises.length)return null;
+  const checked=[];
+  for(const o of options){const p=map.get(o.exercise.toLowerCase());
+   if(!p||typeof p.decision!=='string'||!Object.hasOwn(o.actionWeights,p.decision))return null;
+   const expected=o.actionWeights[p.decision],received=n(p.kg);
+   if((expected===null)!==(received===null)||expected!==null&&Math.abs(expected-received)>.001||p.reps!==o.reps)return null;
+   checked.push({exercise:o.exercise,kg:expected,reps:o.reps,decision:o.base===null?'baseline':p.decision,reason:String(p.reason||o.reason).slice(0,280),previousKg:o.previousKg,previousDate:o.previousDate,source:'ai_bounded'});
+  }
+  return checked;
+ }
+ function aiSelectionFor(context){
+  if(!aiSelection||aiSelection.signature!==keyForContext(context)||aiSelection.date!==context.date)return null;
+  const uid=window.nfSocialCloudContext?.()?.user?.id;
+  if(!uid||uid!==aiSelection.userId)return null;
+  return validAITargets(context,aiSelection.targets);
+ }
+ function unified(context){
+  const signature=keyForContext(context);
+  if(unifiedSnapshot?.signature===signature)return unifiedSnapshot;
+  const recommend=coaching(context),targets=aiSelectionFor(context)||targetsForLocal(context);
+  unifiedSnapshot={signature,date:context.date,targets,recommend,createdAt:Date.now(),source:targets.every(x=>x.source==='ai_bounded')?'ai_bounded':'local'};
+  return unifiedSnapshot;
+ }
+ window.nfDailyUnifiedTarget=name=>unifiedSnapshot?.targets.find(x=>x.exercise.toLowerCase()===String(name).trim().toLowerCase())||null;
  function applySuggestedTargets(context,targets,source){
   if(!Array.isArray(targets)||!targets.length)return {rows:0,fields:0};
   const expected=keyForContext(context);
@@ -7144,14 +7240,14 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
    for(let j=0;j<Math.min(15,Number(sets)||0);j++){
     const key=nfTrainDraftKey(active,i,j),entry=draft[key]||{};
     if(nfSavedSet(active,name,j+1))continue;
-    const previous=entry.nfCoachSuggested||{},marker={source};
+    const previous=entry.nfCoachSuggested||{},marker={source:'unified'};
     if(safeKg!==null)marker.kg=safeKg;
     if(safeReps!==null)marker.reps=safeReps;
     if(marker.kg===undefined&&marker.reps===undefined){
      if(entry.nfCoachSuggested){delete entry.nfCoachSuggested;entry._updatedAt=Date.now();draft[key]=entry;dirty=true;}
      continue;
     }
-    if(previous.kg!==marker.kg||previous.reps!==marker.reps||previous.source!==source){
+    if(previous.kg!==marker.kg||previous.reps!==marker.reps||previous.source!==marker.source){
      if(previous.kg!==marker.kg&&marker.kg!==undefined)fields++;
      if(previous.reps!==marker.reps&&marker.reps!==undefined)fields++;
      entry.nfCoachSuggested=marker;entry._updatedAt=Date.now();draft[key]=entry;dirty=true;
@@ -7190,138 +7286,121 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
  migratePreviouslyPrefilledTargets();
  function consistentCoachSummary(context){
   const active=nfActiveTrainSession();
+  const map=unified(context).targets;
   const order=[nfFocusExercise,...active.ex.map((_,i)=>i).filter(i=>i!==nfFocusExercise)].filter(i=>i>=0&&i<active.ex.length);
   for(const i of order){
-   const name=String(active.ex[i][0]);
-   for(let j=0;j<active.ex[i][1];j++){
-    const g=draft[nfTrainDraftKey(active,i,j)]?.nfCoachSuggested;
-    if(!g||g.kg===undefined||g.reps===undefined)continue;
-    const last=nfLastExerciseResult(name,active.date);
-    return {target:`${name}: ${g.kg} kg × ${g.reps} reps`,why:last?`Previous recorded set: ${last.kg} kg × ${last.reps} reps (${last.date}). The suggested target is a guide, not a saved result.`:'No previous set logged for this exercise. Start with a manageable load and enter your actual results.',source:g.source};
-   }
+   const name=String(active.ex[i][0]),rec=map.find(t=>t.exercise.toLowerCase()===name.trim().toLowerCase());
+   if(!rec)continue;
+   const target=rec.kg===null?`${name}: choose a comfortable starting load \u00d7 ${rec.reps} reps`:`${name}: ${rec.kg} kg \u00d7 ${rec.reps} reps`;
+   return {target,why:rec.reason||'The target is based on your completed training and recent recovery.',decision:rec.decision};
   }
   return null;
  }
- function showAdvice({title,summary,reason,source,applied}){
-  const note=applied.rows?`${applied.rows} exercise${applied.rows===1?'':'s'} shown with faint suggested kg and reps. Tap a field to enter your actual result.`:'Your entered results are kept. Any available targets appear faintly in empty fields.';
-  const aligned=consistentCoachSummary(lastContext);
-  byId('nfDailyCoachLocal').innerHTML=`<h3>${escape(title)}</h3><p>${escape(aligned?.target||summary)}</p><p class="nf-daily-coach-why">${escape(aligned?.why||reason)}</p><p class="nf-daily-coach-caption">${escape(note)} · ${source==='ai'?'OpenAI':'Local'} suggestion</p>`;
+ function showAdvice({context,applied}){
+  const aligned=consistentCoachSummary(context),ai=nfAIAdviceMatches(context)?nfKeptAI:null;
+  const brief=ai?.summary?`<p class="nf-daily-coach-why">${escape(ai.summary)}</p>`:'';
+  const why=ai?.reason?`<p class="nf-daily-coach-why">${escape(ai.reason)}</p>`:'';
+  const note=applied.rows?`${applied.rows} exercise${applied.rows===1?'s':''} with one consistent ghost load; entered weights are untouched.`:'Your entered results stay untouched. Ghost values appear only in empty inputs.';
+  const verdict=aligned?.decision==='increase'?'Ready for a cautious increase':aligned?.decision?.startsWith('reduce')?'Ease the load to respect recovery':aligned?.decision==='hold'?'Maintain your working load':'Build your starting baseline';
+  byId('nfDailyCoachLocal').innerHTML=`<h3>\u2726 THE SYSTEM \u00b7 Coaching context</h3><p>${escape(verdict)}</p><p class="nf-daily-coach-why">${escape(aligned?.why||'Based on logged training and recovery information.')}</p>${brief}${why}<p class="nf-daily-coach-caption">${escape(note)}${unified(context).source==='ai_bounded'?' \u00b7 AI-selected and bounded':' \u00b7 Safe local target'}</p>`;
  }
- function updatePreview(context,recommend){
+ function updatePreview(context){
   const target=byId('nfDailyCoachTeaser');if(!target)return;
-  try{
-   const active=context||createContext();
-   const rec=recommend||coaching(active);
-   const savedAI=nfAIAdviceMatches(active);
-   const aligned=consistentCoachSummary(active);
-   const advice=aligned?aligned.target:(savedAI?nfKeptAI.summary:(rec.actions?.[0]||rec.tone||'Review the planned session.'));
-   target.textContent=(aligned?(aligned.source==='ai'?'AI target · ':'Local target · '):(savedAI?'AI advice · ':''))+String(advice||'Review your session.').trim().slice(0,190);
-  }catch(_){target.textContent='Tap to view session guidance.';}
+  try{const c=context||createContext(),aligned=consistentCoachSummary(c);target.textContent=aligned?('Today\u2019s ghost target \u00b7 '+aligned.target):'Ghost targets update automatically from your recent training.';}
+  catch(_){target.textContent='Ghost targets refresh when you open Train.';}
  }
- function render(){
-  if(!panel.open)return null;
-  const context=createContext(),recommend=coaching(context);lastContext=context;
-   updatePreview(context,recommend);
-  const all=Object.values(context.history).flat(),latest=all.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
-  const daily=context.scheduledCardio.length,minutes=context.scheduledCardio.reduce((v,c)=>v+c.minutes,0);
-  byId('nfDailyCoachFactors').innerHTML=safeCard('Past performance',latest?latest.date:'No history',latest?'Completed sets':'Log a few sessions')+
-   safeCard('Today’s activity',daily?`${daily} cardio planned`:context.recentActivity.some(x=>x.date===context.date)?'Cardio logged':'Strength focus',minutes?minutes+' min planned':context.recentActivity.filter(x=>x.date===context.date).reduce((sum,c)=>sum+c.minutes,0)+' min logged')+
-   safeCard('Oura recovery',context.oura?(context.oura.fresh?(context.oura.readiness!==null?'Readiness '+Math.round(context.oura.readiness):'Recent reading'):'Outdated'):'Not synced',context.oura?'As of '+context.oura.date:'Works without Oura');
-  if(nfAIAdviceMatches(context)){
-   const applied=applySuggestedTargets(context,nfKeptAI.targets||[],'ai');
-   showAdvice({title:'✦ AI recommendation',summary:nfKeptAI.summary,reason:nfKeptAI.reason,source:'ai',applied});
-  }else{
-   const targetValues=targetsForLocal(context,recommend);
-   const applied=applySuggestedTargets(context,targetValues,'local');
-   const shortAdvice=recommend.actions.length?recommend.actions[0]:'Train at a comfortable effort today.';
-   const why=[...recommend.note].slice(0,2).join(' · ');
-   showAdvice({title:recommend.tone,summary:shortAdvice,reason:why,source:'local',applied});
+ function refreshGhostTargets(){
+  if(document.getElementById('train')?.classList.contains('hidden'))return;
+  const context=createContext();if(!context.exercises.length)return;
+  const rec=unified(context),applied=applySuggestedTargets(context,rec.targets,'unified');
+  updatePreview(context);
+  window.nfDailyRenderOverload?.();
+  const lastRead=(context.oura?.fresh&&context.oura.age<=1&&context.oura.readiness!==null)?`\u00b7 Oura ${Math.round(context.oura.readiness)}`:'\u00b7 training history';
+  if(autoStatus&&(!autoEnabled||!requestInFlight))autoStatus.textContent=`Ghost weights refreshed ${context.date} ${lastRead}.`;
+  if(panel.open){
+   const all=Object.values(context.history).flat(),latest=all.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
+   const minutes=context.recentActivity.filter(x=>x.date>=context.date).reduce((v,x)=>v+x.minutes,0);
+   byId('nfDailyCoachFactors').innerHTML=safeCard('Last completed lifting',latest?latest.date:'No history',latest?'Working-set progression':'Establish a baseline')+
+    safeCard('Recent workload',`${context.recentStrength.sets} sets`,`${context.recentStrength.volume} kg volume in last 2 days`)+
+    safeCard('Oura',context.oura?.fresh?('Readiness '+(context.oura.readiness??'—')):'Not current',context.oura?.date?('As of '+context.oura.date):'Uses training history');
+   showAdvice({context,applied});
   }
-  return context;
+  maybeAutoAI();
  }
- panel.addEventListener('toggle',()=>{if(panel.open){hideError();render()}});
- byId('nfDailyCoachFeeling').addEventListener('change',()=>{hideError();render()});
- byId('nfDailyCoachRefresh').addEventListener('click',()=>{nfStoreAdvice(null);hideError();render()});
- const autoSetting=byId('nfDailyCoachAuto'),autoStatus=byId('nfDailyCoachAutoStatus');
- const autoKey='nf.dailyCoach.autoAI.v1',attemptKey='nf.dailyCoach.autoAttempt.v1';
+ const autoSetting=byId('nfDailyCoachAuto'),autoStatus=byId('nfDailyCoachAutoStatus'),ouraConsent=byId('nfDailyCoachShareOura');
+ const autoKey='nf.dailyCoach.autoAI.v1',ouraKey='nf.dailyCoach.shareOura.v2',attemptKey='nf.dailyCoach.selectAttempt.v3';
  let autoEnabled=false;
- try{autoEnabled=localStorage.getItem(autoKey)==='yes';}catch(_){}
+ try{autoEnabled=localStorage.getItem(autoKey)==='yes';if(ouraConsent)ouraConsent.checked=localStorage.getItem(ouraKey)==='yes';}catch(_){}
  if(autoSetting)autoSetting.checked=autoEnabled;
  function updateAutoStatus(message){if(autoStatus)autoStatus.textContent=message;}
- function autoAttempt(signature){try{localStorage.setItem(attemptKey,JSON.stringify({signature,time:Date.now()}));}catch(_){}}
- function recentAttempt(signature){try{const v=JSON.parse(localStorage.getItem(attemptKey)||'null');return v?.signature===signature&&Date.now()-v.time<20*60*1000;}catch(_){return false;}}
+ function autoAttempt(signature){try{localStorage.setItem(attemptKey,JSON.stringify({signature,time:Date.now(),date:dayKey()}));}catch(_){}}
+ function recentAttempt(signature){try{const v=JSON.parse(localStorage.getItem(attemptKey)||'null');return v?.signature===signature&&Date.now()-v.time<60*60*1000;}catch(_){return false;}}
  function maybeAutoAI(){
   if(!autoEnabled||requestInFlight||document.hidden||!navigator.onLine)return;
   if(document.getElementById('train')?.classList.contains('hidden'))return;
   const ctx=createContext();if(!ctx.exercises.length||ctx.date!==dayKey())return;
-  if(nfAIAdviceMatches(ctx)||recentAttempt(keyForContext(ctx)))return;
-  const cloud=window.nfSocialCloudContext?.();if(!cloud?.client||!cloud?.user){updateAutoStatus('Sign in under Settings to use automatic AI. Local ghost suggestions remain available.');return;}
-  autoAttempt(keyForContext(ctx));void requestAITargets(true);
+  if(aiSelectionFor(ctx))return;
+  const signature=keyForContext(ctx);if(recentAttempt(signature))return;
+  const cloud=window.nfSocialCloudContext?.();
+  if(!cloud?.client||!cloud?.user){updateAutoStatus('Sign in to enable AI-informed loads. Safe local ghost targets are ready.');return;}
+  autoAttempt(signature);void requestAISelection();
  }
  autoSetting?.addEventListener('change',()=>{
   autoEnabled=autoSetting.checked;
-  try{localStorage.setItem(autoKey,autoEnabled?'yes':'no');}catch(_){}
-  if(autoEnabled){updateAutoStatus('Automatic AI is enabled. Targets stay as placeholders.');maybeAutoAI();}
-  else updateAutoStatus('Automatic cloud AI is off. Local ghost targets continue to update.');
+  try{localStorage.setItem(autoKey,autoEnabled?'yes':'no')}catch(_){}
+  if(autoEnabled){updateAutoStatus('AI will review your next workout automatically. Guardrails remain active.');maybeAutoAI();}
+  else{aiSelection=null;try{localStorage.removeItem(aiStoreKey)}catch(_){};nfStoreAdvice(null);unifiedSnapshot=null;updateAutoStatus('Local training targets are active. AI-informed loading is off.');refreshGhostTargets();}
  });
- updateAutoStatus(autoEnabled?'Automatic AI is enabled for today’s training.':'Local ghost targets are automatic. Cloud AI is optional.');
- async function requestAITargets(automatic=false){
-  if(requestInFlight)return;
-  const button=byId('nfDailyCoachOpenAI');const beforeHTML=byId('nfDailyCoachLocal').innerHTML;
-  hideError();
-  const cloud=window.nfSocialCloudContext?.(),client=cloud?.client,user=cloud?.user;
-  if(!client||!user){if(automatic)updateAutoStatus('Sign in under Settings to use automatic AI. Local targets are still available.');else showError('Sign in under Profile & Cloud Sync to use OpenAI. Your local targets are still available.');return;}
+ ouraConsent?.addEventListener('change',()=>{
+  try{localStorage.setItem(ouraKey,ouraConsent.checked?'yes':'no');localStorage.removeItem(attemptKey)}catch(_){}
+  aiSelection=null;try{localStorage.removeItem(aiStoreKey)}catch(_){};
+  unifiedSnapshot=null;nfStoreAdvice(null);refreshGhostTargets();
+ });
+ async function requestAISelection(){
+  if(requestInFlight||!autoEnabled)return;
+  const cloud=window.nfSocialCloudContext?.();if(!cloud?.client||!cloud?.user)return;
   const context=createContext(),signature=keyForContext(context);
-  const shareOura=!!byId('nfDailyCoachShareOura')?.checked;
-  const nonStrava=context.recentActivity.slice(0,25).map(x=>({date:x.date,type:x.type,minutes:x.minutes,distance:x.distance,source:x.source||'manual'}));
-  const payload={action:'daily',date:context.date,workoutName:context.workoutName,
+  const payload={action:'daily_select',date:context.date,workoutName:context.workoutName,
    exercises:context.exercises.slice(0,12),history:Object.fromEntries(Object.entries(context.history).slice(0,12)),
-   plannedSessions:context.sessions,activity:nonStrava,feeling:context.feeling,
-   ...(shareOura&&context.oura?{ouraContext:context.oura}:{})};
-  requestInFlight=true;button.disabled=true;
-  if(automatic)updateAutoStatus('Checking your training history for AI ghost targets…');else byId('nfDailyCoachLocal').innerHTML='<p>✦ Reviewing today’s session and exercise targets…</p>';
+   plannedSessions:context.sessions.slice(0,3).map(x=>({kind:x.kind,minutes:Math.min(300,x.minutes||0)})),
+   activity:context.recentActivity.slice(0,25).map(x=>({date:x.date,type:x.type,minutes:Math.min(480,x.minutes),distance:Math.min(250,x.distance||0)})),
+   feeling:context.feeling,recentStrength:context.recentStrength,
+   ...(ouraConsent?.checked&&context.oura?{ouraContext:context.oura}:{})};
+  requestInFlight=true;updateAutoStatus('THE SYSTEM is weighing recovery, lifting and cardio before setting your ghost loads…');
   try{
-   const result=await client.functions.invoke('nextform-daily-coach',{body:payload});
-   if(result.error){let detail=null;try{detail=await result.error.context?.clone()?.json()}catch{};throw Error(detail?.error||result.error.message||'AI connection unavailable');}
-   const response=result.data;if(!response||response.error)throw Error(response?.error||'Invalid AI response');
-   if(keyForContext(createContext())!==signature){if(!automatic){hideError();if(panel.open)render();showError('Training data changed while AI was working. Refresh this day to try again.');}return;}
-   const approved=Array.isArray(response.targets)?response.targets:[];
-   if(!approved.length)throw Error('No exercise targets returned; retaining local placeholders');
-   const applied=applySuggestedTargets(context,approved,'ai');
-   const brief=(response.summary||'').trim();const tips=Array.isArray(response.tips)?response.tips.slice(0,2).join(' · '):'';
-   const summary=brief||tips||'Review your proposed training targets below.';
-   const reason=response.reason||tips||'Based on your completed sets and today’s planned activity.';
-   nfStoreAdvice({sessionId:context.sessionId,feeling:context.feeling,signature,summary,reason,targets:approved,at:Date.now()});
-   if(panel.open)showAdvice({title:'✦ AI recommendation',summary,reason,source:'ai',applied});
-   updateAutoStatus('AI ghost targets ready · actual sets remain empty until you enter results.');
-   updatePreview(context);
-  }catch(e){if(!automatic){byId('nfDailyCoachLocal').innerHTML=beforeHTML;showError('AI recommendation unavailable: '+String(e?.message||e));}
-   else updateAutoStatus('AI unavailable; local ghost targets are still in place. Retry later or refresh manually.');}
-  finally{button.disabled=false;requestInFlight=false;}
+   const result=await cloud.client.functions.invoke('nextform-daily-coach',{body:payload});
+   if(result.error){let detail=null;try{detail=await result.error.context?.clone()?.json()}catch{};throw Error(detail?.error||result.error.message||'AI service unavailable');}
+   if(result.data?.error)throw Error(result.data.error);
+   if(keyForContext(createContext())!==signature)return;
+   const checked=validAITargets(context,result.data?.targets);
+   if(!checked)throw Error('AI recommendations were outside safe boundaries; local targets retained.');
+   aiSelection={signature,date:context.date,userId:cloud.user.id,targets:checked,at:Date.now()};
+   try{localStorage.setItem(aiStoreKey,JSON.stringify(aiSelection))}catch(_){}
+   nfStoreAdvice({sessionId:context.sessionId,signature,summary:String(result.data?.summary||'').slice(0,220),reason:String(result.data?.reason||'').slice(0,350),at:Date.now()});
+   unifiedSnapshot=null;
+   updateAutoStatus('AI-informed weights ready · safety boundaries checked.');
+   refreshGhostTargets();
+  }catch(e){updateAutoStatus('Safe local ghost weights remain active. '+String(e?.message||'AI was unavailable.').slice(0,110));}
+  finally{requestInFlight=false;}
  }
- byId('nfDailyCoachOpenAI').addEventListener('click',()=>void requestAITargets(false));
- function refreshGhostTargets(){
-  if(document.getElementById('train')?.classList.contains('hidden'))return;
-  const context=createContext(),recommend=coaching(context);
-  updatePreview(context,recommend);
-  const prior=nfAIAdviceMatches(context);
-  const targets=prior?nfKeptAI.targets||[]:targetsForLocal(context,recommend);
-  applySuggestedTargets(context,targets,prior?'ai':'local');
-  maybeAutoAI();
- }
- // Users should see ghost weight and rep targets when they open Train, without opening a dense panel.
+ // Existing controls and imported data may rerender the workout; recalculation is idempotent.
  window.nfRefreshGhostTargets=refreshGhostTargets;
  window.nfUpdateCoachTeaser=updatePreview;
  for(const btn of document.querySelectorAll('[data-tab="train"]'))btn.addEventListener('click',()=>queueMicrotask(refreshGhostTargets));
- if(typeof window.switchDay==='function'){const original=window.switchDay;window.switchDay=function(...args){const result=original.apply(this,args);if(panel.open){hideError();render()}else refreshGhostTargets();return result;};}
+ if(typeof window.switchDay==='function'){const orig=window.switchDay;window.switchDay=function(...args){const result=orig.apply(this,args);refreshGhostTargets();return result;};}
+ byId('nfDailyCoachFeeling')?.addEventListener('change',()=>{nfStoreAdvice(null);refreshGhostTargets();});
+ panel.addEventListener('toggle',()=>{if(panel.open)refreshGhostTargets();});
  window.addEventListener('nf:approved-week-changed',()=>queueMicrotask(refreshGhostTargets));
- window.addEventListener('nf:oura-synced',()=>{if(panel.open)render();else refreshGhostTargets()});
- window.addEventListener('nf:cloud-save-loaded',()=>{if(panel.open)render();else refreshGhostTargets();queueMicrotask(maybeAutoAI)});
+ window.addEventListener('nf:oura-synced',()=>{unifiedSnapshot=null;refreshGhostTargets();});
+ window.addEventListener('nf:cloud-save-loaded',()=>queueMicrotask(refreshGhostTargets));
  window.addEventListener('nf:social-auth-changed',()=>queueMicrotask(maybeAutoAI));
  window.addEventListener('online',()=>queueMicrotask(maybeAutoAI));
- window.addEventListener('nf:local-saved',()=>queueMicrotask(maybeAutoAI));
- document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(panel.open)render();else refreshGhostTargets()}});
+ window.addEventListener('nf:local-saved',()=>{unifiedSnapshot=null;queueMicrotask(refreshGhostTargets)});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){unifiedSnapshot=null;refreshGhostTargets();}});
+ // Refresh on the next day if the app remains open; no false promise of background iOS execution.
+ let lastMorning=dayKey();setInterval(()=>{if(document.hidden)return;const now=dayKey();if(now!==lastMorning){lastMorning=now;unifiedSnapshot=null;refreshGhostTargets();}},120000);
  queueMicrotask(refreshGhostTargets);
+
 })();
 </script><div class="nf-v3-backdrop" id="nfV3Completion" role="dialog" aria-modal="true" aria-labelledby="nfV3CompletionTitle" hidden><div class="nf-v3-dialog"><div class="nf-v3-eyebrow">THE SYSTEM / SESSION SUMMARY</div><h2 id="nfV3CompletionTitle">Workout saved</h2><div id="nfV3CompletionBody" aria-live="polite"></div><button class="primary nf-v3-modal-close" type="button" onclick="nfV3CloseCompletion()">Done · Back to training</button></div></div><script id="nf-v3-features-js">(()=>{
  'use strict';
@@ -8448,6 +8527,17 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   const now=date();
   const recs=Object.values(db.ouraRecovery||{}).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||''))&&diff(now,x.date)>=0&&diff(now,x.date)<7&&num(x.readiness,0,100)!==null);
   const readinessAverage=recs.length?recs.reduce((a,x)=>a+Number(x.readiness),0)/recs.length:null;
+  const prevRecs=Object.values(db.ouraRecovery||{}).filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(String(x.date||''))&&diff(now,x.date)>=7&&diff(now,x.date)<14&&num(x.readiness,0,100)!==null);
+  const priorReadinessAverage=prevRecs.length?prevRecs.reduce((a,x)=>a+Number(x.readiness),0)/prevRecs.length:null;
+  const readinessDiff=readinessAverage!==null&&priorReadinessAverage!==null&&recs.length>=3&&prevRecs.length>=3?readinessAverage-priorReadinessAverage:null;
+  const sleep7=recs.map(x=>num(x.sleepHours,1,16)).filter(x=>x!==null);
+  const recentSleepAverage=sleep7.length>=3?sleep7.reduce((a,b)=>a+b,0)/sleep7.length:null;
+  const foodCoverage=n.coverage||0,foodDays=n.days||0,proteinDays=n.proteinDays||0;
+  const foodReliable=foodDays>=14&&foodCoverage>=.5;
+  const proteinReliable=proteinDays>=10&&foodReliable;
+  const proteinGap=proteinReliable&&n.proteinGoal&&n.proteinAverage!==null?n.proteinAverage-n.proteinGoal:null;
+  const calorieGap=foodReliable&&n.goal&&n.average!==null?n.average-n.goal:null;
+
   const latestReady=oura?.fresh&&num(oura.readiness,0,100)!==null?num(oura.readiness,0,100):null;
   const latestOverall=d.latestOverall||null;
   const weightKg=num(d.mass,30,350),weightAge=latestOverall?diff(now,latestOverall.date):null;
@@ -8480,19 +8570,29 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   const strengthChange=primaryLift&&previous1RM!==null&&previous1RM>0?(primaryLift.e1rm/previous1RM-1)*100:null;
   const weeklyMin=c.minutes/4,priorWeeklyMin=c.prevMinutes/4;
   const cardioChange=c.prevMinutes>0?(c.minutes-c.prevMinutes)/c.prevMinutes*100:null;
-  const signal=latestReady!==null&&latestReady<70?'Your recovery signal suggests easing the load before pushing harder.':latestReady!==null&&latestReady>=85&&l.sessions>=5&&c.sessions>=4?'Recovery and training both look active; build progressively rather than adding everything at once.':l.sessions===0&&c.sessions===0?'Log strength and cardio sessions to connect your training picture.':latestReady===null?'Sync Oura for a live recovery signal alongside your lifting and cardio.':l.sessions===0?'Recovery is connected; record your key lifts to track strength relative to bodyweight.':c.sessions===0?'Recovery and lifting are connected; add cardio sessions to track your aerobic workload.':'Your recovery, strength and cardio are being tracked together. Look for sustainable progress across all three.';
+  let signal='Your recovery, food, strength and cardio are being considered together. Focus on the weakest link, not simply doing more.';
+  if(latestReady!==null&&latestReady<70){signal='Recovery may be your limiting factor today. Check recent sleep and accumulated training load before trying to push harder.';}
+  else if(readinessDiff!==null&&readinessDiff<=-8){signal='Oura readiness has fallen versus the prior week. Look at training stress, sleep and fuelling before adding load.';}
+  else if(!foodReliable){signal='Nutrition is still a missing part of the picture: '+foodDays+' of 28 complete days. We will not assume unlogged days mean no food.';}
+  else if(proteinGap!==null&&proteinGap<-20){signal='Logged protein is below your set target while you are training. Review fuelling alongside strength and recovery.';}
+  else if(calorieGap!==null&&calorieGap<-350&&l.sessions>=3){signal='Recorded intake is well below your selected target alongside lifting. Fuel availability deserves attention before further restriction.';}
+  else if(latestReady===null){signal='Oura needs a fresh recovery reading. Nutrition and training can still be reviewed without inventing a readiness score.';}
+  else if(l.sessions===0&&c.sessions===0){signal='Recovery and food records are available; log sessions to connect how your fuelling supports training.';}
+  else if(l.sessions===0){signal='Recovery and nutrition are connected. Log completed lifts to assess relative strength without guessing.';}
+  else if(c.sessions===0){signal='Recovery, nutrition and lifting are connected. Add cardio records to see your endurance workload.';}
+
   const runLog=(Array.isArray(db.cardio)?db.cardio:[]).filter(x=>x?.type==='run'&&x.date>=d.start&&x.date<=d.end&&num(x.distance,2,100)!==null&&num(x.minutes,10,600)!==null);
   const runPace=runLog.length>=2?runLog.reduce((a,x)=>a+Number(x.minutes)/Number(x.distance),0)/runLog.length:null;
   const payload={
    date:d.end,goal:{weightKg:num(d.goal,30,350),gapKg:num(d.goalGap,-200,200)},
    weight:{latestKg:num(weightKg,30,350),changeKg:num(d.weightDelta,-50,50),weeklyTrendKg:num(d.weekly,-10,10),measurements:d.weights.length,spanDays:d.spans,trendReady:!!d.weightReady},
-   nutrition:{completeDays:n.days||0,estimatedDays:n.estDays||0,averageKcal:num(n.average,0,10000),previousAverageKcal:num(n.prevAverage,0,10000),calorieGoal:num(n.goal,900,9000),proteinAverageG:num(n.proteinAverage,0,800),proteinGoalG:num(n.proteinGoal,0,800)},
+   nutrition:{completeDays:n.days||0,estimatedDays:n.estDays||0,averageKcal:num(n.average,0,10000),previousAverageKcal:num(n.prevAverage,0,10000),calorieGoal:num(n.goal,900,9000),proteinAverageG:num(n.proteinAverage,0,800),proteinGoalG:num(n.proteinGoal,0,800),proteinDays:num(n.proteinDays,0,90),loggingCoverage:num(foodCoverage,0,1),previousCompleteDays:num(n.prevDays,0,90),kcalGapFromChosenTarget:num(calorieGap,-5000,5000)},
    cardio:{sessions:c.sessions||0,minutes:c.minutes||0,previousMinutes:c.prevMinutes||0,types:c.types||{},weeklyMinutes:num(weeklyMin,0,3000),previousWeeklyMinutes:num(priorWeeklyMin,0,3000),runPaceMinKm:num(runPace,2,30)},
    strength:{sessions:l.sessions||0,previousSessions:l.prevSessions||0,sets:l.sets||0,reps:l.reps||0,volumeKg:l.volume||0,previousVolumeKg:l.prevVolume||0,relativeRatio:num(ratio,0,10),referenceLift:primaryLift?.kind||null,estimated1RMKg:num(primaryLift?.e1rm,1,600),recentWeightDays:weightAge!==null?Math.max(0,weightAge):null,referenceLiftCount:lifts.length,previousEstimated1RMKg:num(previous1RM,1,600),liftStrengthChangePercent:num(strengthChange,-90,300)},
-   recovery:{ouraReadiness:oura?.readiness==null?null:num(oura.readiness,0,100),ouraSleepHours:oura?.sleepHours==null?null:num(oura.sleepHours,0,24),ouraAgeDays:oura?.age==null?null:num(oura.age,0,45),ouraFresh:!!oura?.fresh,readinessAverage7:num(readinessAverage,0,100),readinessCount7:recs.length,hrvVsBaselinePercent:oura?.hrv&&oura?.hrvBaseline?num((oura.hrv/oura.hrvBaseline-1)*100,-90,300):null,restingHrAboveBaseline:oura?.restingHR&&oura?.hrBaseline?num(oura.restingHR-oura.hrBaseline,-80,80):null},
+   recovery:{ouraReadiness:oura?.readiness==null?null:num(oura.readiness,0,100),ouraSleepHours:oura?.sleepHours==null?null:num(oura.sleepHours,0,24),ouraAgeDays:oura?.age==null?null:num(oura.age,0,45),ouraFresh:!!oura?.fresh,readinessAverage7:num(readinessAverage,0,100),readinessCount7:recs.length,readinessPrevious7:num(priorReadinessAverage,0,100),readinessChangePoints:num(readinessDiff,-100,100),recentSleepAverage7:num(recentSleepAverage,0,24),hrvVsBaselinePercent:oura?.hrv&&oura?.hrvBaseline?num((oura.hrv/oura.hrvBaseline-1)*100,-90,300):null,restingHrAboveBaseline:oura?.restingHR&&oura?.hrBaseline?num(oura.restingHR-oura.hrBaseline,-80,80):null},
    weekly:(d.weekSeries||[]).slice(-6).map(x=>({week:x.week,cardioMinutes:x.cardio,strengthSessions:x.lifts,completeFoodDays:x.food}))
   };
-  return {d,oura,latestReady,readinessAverage,readinessCount:recs.length,ratio,primaryLift,lifts,weightFresh,weightAge,weightKg,weeklyMin,cardioChange,runPace,signal,previous1RM,strengthChange,payload};
+  return {d,oura,latestReady,readinessAverage,readinessDiff,recentSleepAverage,foodReliable,proteinReliable,foodCoverage,foodDays,proteinDays,proteinGap,calorieGap,readinessCount:recs.length,ratio,primaryLift,lifts,weightFresh,weightAge,weightKg,weeklyMin,cardioChange,runPace,signal,previous1RM,strengthChange,payload};
  }
  window.ypxComputeSignals=computeSignals;
  function draw(signals){
@@ -8500,9 +8600,17 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   const recVal=x.latestReady;
   $('ypxRecoveryNumber').textContent=recVal===null?'—':String(Math.round(recVal));
   $('ypxRecoveryState').textContent=recVal===null?(x.oura?'Oura needs sync':'Connect Oura'):recVal>=85?'Ready for more':recVal>=70?'Steady recovery':'Recovery first';
-  $('ypxRecoveryDetail').textContent=recVal===null?(x.oura?'Latest reading is '+x.oura.age+' day(s) old. Sync Oura for a current signal.':'Connect Oura in Integrations to see your latest recovery signal.'):('7-day readiness: '+(x.readinessAverage===null?'not enough data':Math.round(x.readinessAverage)+'/100')+' · '+x.readinessCount+' recorded days');
-  $('ypxRecoveryFoot').textContent=recVal===null?'Live score only when fresh':'Oura readiness · '+x.oura.date;
+  $('ypxRecoveryDetail').textContent=recVal===null?(x.oura?'Latest reading is '+x.oura.age+' day(s) old. Sync Oura for a current signal.':'Connect Oura in Integrations to see your latest recovery signal.'):('7-day avg: '+(x.readinessAverage===null?'not enough data':Math.round(x.readinessAverage)+'/100')+(x.readinessDiff===null?'':' · '+signed(x.readinessDiff,0)+' pts vs prior week'));
+  $('ypxRecoveryFoot').textContent=recVal===null?'Fresh Oura readings required':'Oura '+x.oura.date+(x.recentSleepAverage!==null?' · sleep avg '+fmt(x.recentSleepAverage,1)+' h':'');
   arc('ypxRecoveryArc',recVal===null?0:recVal/100);
+  const N=x.d.nutrition||{}, days=N.days||0;
+  $('ypxNutritionNumber').textContent=days?days+'/28':'—';
+  $('ypxNutritionState').textContent=days>=21?'Logging is consistent':days>=14?'Fuelling picture developing':days?'More complete days needed':'Add completed food days';
+  const kcal=N.average!==null?'Food average '+fmt(N.average,0)+' kcal/day':'No full-day calorie average';
+  const protein=N.proteinAverage!==null?'protein '+fmt(N.proteinAverage,0)+' g/day':'protein not yet logged';
+  $('ypxNutritionDetail').textContent=days?kcal+' · '+protein:'Complete daily nutrition logs to connect fuelling with recovery and performance.';
+  $('ypxNutritionFoot').textContent=days?(days+' complete days · '+(x.foodReliable?'usable trend':'insufficient for firm conclusions')+(N.estDays?' · '+N.estDays+' estimated':'') ):'Missing days are unknown, not zero';
+  arc('ypxNutritionArc',Math.min(1,days/28));
   $('ypxStrengthNumber').textContent=x.ratio===null?'—':fmt(x.ratio,2)+'×';
   $('ypxStrengthState').textContent=x.ratio===null?(x.primaryLift&&!x.weightFresh?'Update weigh-in':'Record a key lift'):x.primaryLift.kind;
   $('ypxStrengthDetail').textContent=x.ratio===null?(x.primaryLift?'Recent bodyweight required for a trustworthy relative-strength ratio.':'Log barbell squat, bench, deadlift or overhead press (1–8 reps).'):'Estimated '+fmt(x.primaryLift.e1rm,0)+' kg max ÷ '+fmt(x.weightKg,1)+' kg bodyweight';
@@ -8520,7 +8628,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
  }
  function ctx(){try{return window.nfSocialCloudContext?.()||null}catch(_){return null}}
  function consentKey(user){return 'yourpath.insights.auto.v2.memory.'+user}
- function cacheKey(user){return 'yourpath.insights.brief.v2.coach.'+user}
+ function cacheKey(user){return 'yourpath.insights.brief.v3.wholehealth.'+user}
  function active(user){try{return localStorage.getItem(consentKey(user))==='yes'}catch(_){return false}}
  function fingerprint(payload){const str=JSON.stringify(payload),N=str.length;let h=2166136261;for(let i=0;i<N;i++)h=Math.imul(h^str.charCodeAt(i),16777619);return (h>>>0).toString(36)}
  function getCache(uid){try{return JSON.parse(localStorage.getItem(cacheKey(uid))||'null')}catch(_){return null}}
@@ -8573,9 +8681,9 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   const stamp=fingerprint(metrics.payload),cache=getCache(user.id),now=Date.now();
   const fresh=cache?.fingerprint===stamp&&cache?.result&&now-cache.time<12*3600e3;
   if(!question&&!force&&fresh){renderAI(cache.result);state('COACH · READY');$('ypxFreshness').textContent='Analysed '+new Date(cache.time).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' · auto-updated';return}
-  if(!question&&!force&&cache&&now-cache.time<20*3600e3){renderAI(cache.result);state('COACH · REMEMBERING');$('ypxFreshness').textContent='Briefing cached · tap ↻ for a new review';return}
+  if(!question&&!force&&cache&&now-cache.time<6*3600e3){renderAI(cache.result);state('COACH · RECENT');$('ypxFreshness').textContent='Recent briefing · refreshes when new evidence is ready';return}
   busy=true;$('ypxAsk').disabled=true;$('ypxRefresh').disabled=true;
-  state('ANALYSING','busy');notice(question?'THE SYSTEM is reviewing your question and current signals…':'THE SYSTEM is interpreting recovery, strength, cardio and body composition…');
+  state('ANALYSING','busy');notice(question?'THE SYSTEM is reviewing your question and current signals…':'THE SYSTEM is considering your recovery, nutrition, strength, cardio and weight as one story…');
   const sentUser=user.id;
   const requestBody={consent:true,recoveryConsent:true,period:28,focus:'performance',question:question.slice(0,420),conversation:questionHistory.slice(-3),summary:metrics.payload};
   try{
@@ -8607,9 +8715,10 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   else if(!cached?.result&&prior&&$('ypxAIStory').hidden){renderAI(rememberedBrief(prior));state('COACH · REMEMBERED');$('ypxFreshness').textContent='Last check-in · '+new Date(prior.at).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}
   const fp=fingerprint(metrics.payload),now=Date.now();
   const lastReviewTime=prior?Date.parse(prior.at):0;
-  const lastReviewRecent=Number.isFinite(lastReviewTime)&&lastReviewTime>0&&now-lastReviewTime<20*3600e3;
-  const cacheRecent=cached?.time&&now-cached.time<20*3600e3;
-  if(trigger||(!busy&&!lastReviewRecent&&!cacheRecent&&fp!==doneFor))requestAI();
+  const lastReviewRecent=Number.isFinite(lastReviewTime)&&lastReviewTime>0&&now-lastReviewTime<6*3600e3;
+  const cacheRecent=cached?.time&&now-cached.time<6*3600e3;
+  // New version: one refreshed whole-health review even when an older strength-first check-in exists.
+  if(trigger||(!busy&&!cacheRecent&&fp!==doneFor&&(!lastReviewRecent||!cached?.result)))requestAI();
   else if(cached?.result){state('COACH · READY');$('ypxFreshness').textContent='Last check-in '+new Date(cached.time).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
   else if(prior){state('COACH · REMEMBERED');$('ypxAINotice').hidden=true;}
  }
