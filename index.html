@@ -2130,6 +2130,82 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
 @media(max-width:850px){#insights .ypx-orbits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){#insights .ypx-orbits{gap:10px}#insights .ypx-orbit{padding:13px 11px 12px}#insights .ypx-orbit-core{width:106px;height:106px}#insights .ypx-orbit-top{font-size:9px}#insights .ypx-orbit-numeric b{font-size:25px}#insights .ypx-orbit-numeric small{font-size:8px}#insights .ypx-orbit h3{font-size:12px;min-height:0}#insights .ypx-orbit p{font-size:10px;min-height:0}#insights .ypx-orbit-foot{font-size:9px}}
 @media(max-width:380px){#insights .ypx-orbit-core{width:90px;height:90px}#insights .ypx-orbit-top{font-size:8px;letter-spacing:0}#insights .ypx-orbit-numeric b{font-size:21px}}
+
+/* THE SYSTEM · conversational check-in presentation */
+#insights .ypx-coach-head h3{font-size:clamp(21px,3.4vw,30px);letter-spacing:-.035em;line-height:1.2}
+#insights .ypx-story{position:relative;overflow:hidden}
+#insights .ypx-story>h4{font-size:clamp(17px,2.8vw,22px);letter-spacing:-.025em}
+#insights .ypx-story>p{font-size:clamp(14px,2vw,16px);line-height:1.78;max-width:72ch;white-space:pre-line;color:#ecf7f3}
+#insights .ypx-step{border-radius:14px;border:1px solid rgba(131,224,193,.36);background:linear-gradient(135deg,rgba(42,96,87,.5),rgba(20,50,63,.58))}
+#insights .ypx-step strong{font-size:15px;letter-spacing:-.01em}
+#insights .ypx-step p{font-size:13px;color:#e5f6ef;line-height:1.6}
+#insights .ypx-ai-ask label{font-size:13px;letter-spacing:-.01em}
+#insights .ypx-question-row input{font-size:14px}
+#insights .ypx-continuity{border-left:3px solid #87d4bc}
+@media(max-width:620px){#insights .ypx-story>p{font-size:14px;line-height:1.72}#insights .ypx-coach-head h3{font-size:22px}}
+</style>
+<style id="nf-friends-the-crew-v3">
+/* YOUR PATH · The Crew · friend profiles and opted-in activity feed */
+#friends{--crew-mint:#82eac1;--crew-ink:#e9fbf7;--crew-line:#284e56;--crew-soft:#9cbabb}
+#friends .nf-crew-panel{overflow:hidden;background:radial-gradient(circle at 76% 5%,rgba(61,147,158,.18),transparent 46%),linear-gradient(145deg,#102330,#121b30 82%);border:1px solid #315460;border-radius:21px;padding:18px;margin-bottom:16px}
+#friends .nf-crew-eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#7edcc2;font-weight:800}
+#friends .nf-crew-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+#friends .nf-crew-heading h2,#friends .nf-crew-heading h3{margin:5px 0 0;color:#f2fffa;letter-spacing:-.02em}
+#friends .nf-crew-lede{font-size:13px;color:#b4c9ce;line-height:1.5;margin:6px 0 18px}
+#friends .nf-crew-rail{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x mandatory;padding:5px 2px 13px;margin:0 0 7px;scrollbar-width:thin}
+#friends .nf-crew-athlete{flex:0 0 auto;display:flex;gap:8px;align-items:center;border:1px solid #386274;border-radius:999px;padding:8px 13px;min-height:45px;background:#182d3e;color:#e7f6f6;cursor:pointer;scroll-snap-align:start;font-size:13px}
+#friends .nf-crew-athlete.is-active{background:linear-gradient(100deg,#20544d,#24545c);border-color:#90ebca;box-shadow:0 0 0 1px #8eeec656}
+#friends .nf-crew-athlete b{font-size:12px;background:#2d5161;border-radius:8px;padding:3px 5px;color:#bffae6}
+#friends .nf-crew-profile{min-width:0;padding-top:8px}
+#friends .nf-crew-identity{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-bottom:13px}
+#friends .nf-crew-identity h3{font-size:clamp(22px,4.5vw,30px);line-height:1.12;margin:4px 0 1px;color:#fff;letter-spacing:-.03em}
+#friends .nf-crew-identity small{color:#a5c1c4;font-size:12px}
+#friends .nf-crew-rank{display:flex;align-items:center;gap:8px;background:#152d39;border:1px solid #376b68;border-radius:13px;padding:7px 11px;color:#d9f7eb}
+#friends .nf-crew-rank strong{font-size:28px;line-height:1;color:#a4ffda}
+#friends .nf-crew-profile-layout{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:12px;align-items:stretch;min-width:0}
+#friends .nf-crew-radar-wrap,#friends .nf-crew-avatar-wrap{border:1px solid #2b5058;background:radial-gradient(ellipse at 50% 38%,#1d3946,#101e2b 82%);border-radius:17px;padding:11px;min-width:0;position:relative;overflow:hidden}
+#friends .nf-crew-label{font-size:10px;letter-spacing:.14em;font-weight:800;color:#a8caca;text-transform:uppercase;margin:0 0 6px}
+#friends .nf-crew-radar-wrap svg{display:block;width:100%;height:auto;max-width:360px;margin:auto}
+#friends .nf-crew-radar-note{font-size:10px;color:#96b7b7;text-align:center;line-height:1.3;margin:0 2px 4px}
+#friends .nf-crew-avatar{width:100%;max-width:265px;margin:auto;min-width:0;position:relative}
+#friends .nf-crew-avatar .nf-character-art{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:1024/1536!important;background:transparent!important;position:relative;overflow:hidden;isolation:isolate}
+#friends .nf-crew-avatar .nf-character-art .nf-hero-image{position:relative!important;width:100%!important;height:100%!important;object-fit:fill!important;z-index:2!important;display:block!important}
+#friends .nf-crew-avatar .nf-character-art .nf-aura-field{z-index:1!important}
+#friends .nf-crew-avatar .nf-character-art img.nf-fitted-layer{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;object-fit:fill!important;object-position:0 0!important;max-width:none!important;pointer-events:none!important;margin:0!important;filter:none!important}
+#friends .nf-crew-avatar .nf-fitted-shoes{z-index:4!important}
+#friends .nf-crew-avatar .nf-fitted-shorts{z-index:5!important}
+#friends .nf-crew-avatar .nf-fitted-top{z-index:6!important}
+#friends .nf-crew-avatar .nf-fitted-watch{z-index:7!important}
+#friends .nf-crew-avatar .nf-fitted-sunglasses{z-index:8!important}
+#friends .nf-crew-avatar .nf-golf-rank-fit{transform:none!important;clip-path:none!important;opacity:1!important}
+#friends .nf-crew-avatar .nf-mastery-prop{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:9!important;object-fit:fill!important;pointer-events:none}
+#friends .nf-crew-outfit-label{color:#b9dcda;font-size:11px;text-align:center;margin:4px auto 0;line-height:1.45}
+#friends .nf-crew-empty{border:1px dashed #39616e;border-radius:14px;padding:22px 16px;color:#b7cdd0;text-align:center;line-height:1.55;font-size:13px}
+#friends .nf-crew-feed-header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;margin:1px 0 14px}
+#friends .nf-crew-feed-header h3{margin:3px 0;color:#edfef8}
+#friends .nf-crew-feed-header .secondary{font-size:12px}
+#friends .nf-crew-feed{display:grid;gap:10px}
+#friends .nf-crew-post{display:grid;grid-template-columns:45px minmax(0,1fr);gap:11px;padding:14px;background:linear-gradient(125deg,#192d3a,#122330);border:1px solid #2c515b;border-radius:15px}
+#friends .nf-crew-post-icon{width:43px;height:43px;border-radius:13px;background:#1b514c;border:1px solid #388f84;display:flex;align-items:center;justify-content:center;font-size:22px}
+#friends .nf-crew-post.wk .nf-crew-post-icon{background:#334367;border-color:#506b99}
+#friends .nf-crew-post-owner{font-weight:800;color:#effefa;font-size:13px}
+#friends .nf-crew-post-date{font-size:11px;color:#91b0b8;margin-left:8px}
+#friends .nf-crew-post-title{font-size:14px;font-weight:700;color:#dbecf2;margin-top:4px;line-height:1.45}
+#friends .nf-crew-post-detail{font-size:12px;color:#a0c2c2;margin-top:4px}
+#friends .nf-crew-like{margin-top:10px;display:inline-flex;align-items:center;gap:5px;background:#192e3c!important;border:1px solid #355e69!important;border-radius:999px!important;padding:6px 13px!important;font-size:12px!important;min-height:32px!important;color:#b8d6d8!important;cursor:pointer}
+#friends .nf-crew-like[aria-pressed="true"]{background:#18483c!important;border-color:#64cba5!important;color:#a9ffd1!important}
+#friends .nf-crew-like:disabled{opacity:.55;cursor:wait}
+#friends .nf-crew-permission{font-size:12px;color:#a9c8c7;line-height:1.5;display:flex;gap:9px;align-items:start;margin:6px 0 0}
+#friends .nf-crew-permission input{margin:4px 0 0;accent-color:#73e6bc;flex-shrink:0;width:17px;height:17px}
+#friends .nf-crew-more{margin-top:14px;border:1px solid #31515e;border-radius:14px;background:#142736;color:#c4dcdb;padding:12px 14px}
+#friends .nf-crew-more summary{cursor:pointer;font-weight:750;color:#d4efe8;list-style:revert}
+#friends .nf-crew-more[open]{padding-bottom:18px}
+#friends .nf-crew-more .nf-social-score,#friends .nf-crew-more .nf-social-row{background:#172c38;border-color:#2c4e5a}
+#friends .nf-crew-subtle{font-size:11px;line-height:1.45;color:#90abb0;margin-top:12px}
+#friends .nf-crew-status{font-size:12px;color:#a7cecf;margin:10px 0 0;min-height:18px}
+#friends .nf-crew-status[data-error="true"]{color:#ffb0ac}
+@media(max-width:650px){#friends .nf-crew-panel{padding:13px 11px;margin-bottom:12px;border-radius:17px}#friends .nf-crew-profile-layout{gap:7px;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}#friends .nf-crew-avatar-wrap,#friends .nf-crew-radar-wrap{padding:7px 4px;border-radius:12px}#friends .nf-crew-label{font-size:8px;margin-left:5px}#friends .nf-crew-identity h3{font-size:22px}#friends .nf-crew-rank strong{font-size:24px}#friends .nf-crew-rank{padding:5px 9px}#friends .nf-crew-radar-wrap svg{width:100%}#friends .nf-crew-post{padding:11px;grid-template-columns:39px minmax(0,1fr)}#friends .nf-crew-post-icon{height:39px;width:39px}}
+
 </style>
 </head><body><div id="nfStartupSplash" role="status" aria-live="polite" aria-label="YOUR PATH loading">
  <div class="nf-startup-content">
@@ -2193,7 +2269,7 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
         <button class="nf-menu-link" data-nf-menu="progress" type="button"><span class="nf-menu-glyph">◌</span><span><strong>Body &amp; recovery</strong><small>Goals, measurements and wellness</small></span><span class="nf-menu-arrow">›</span></button>
         <button class="nf-menu-link" data-nf-menu="insights" type="button"><span class="nf-menu-glyph">◉</span><span><strong>Insights</strong><small>Weight, food &amp; training impact</small></span><span class="nf-menu-arrow">›</span></button>
         <button class="nf-menu-link" data-nf-menu="analytics" type="button"><span class="nf-menu-glyph">▥</span><span><strong>Analytics</strong><small>Strength, cardio and consistency trends</small></span><span class="nf-menu-arrow">›</span></button>
-        <button class="nf-menu-link" data-nf-menu="friends" type="button"><span class="nf-menu-glyph">♧</span><span><strong>Friends &amp; leaderboard</strong><small>Optional social features</small></span><span class="nf-menu-arrow">›</span></button>
+        <button class="nf-menu-link" data-nf-menu="friends" type="button"><span class="nf-menu-glyph">♧</span><span><strong>Your Crew</strong><small>Profiles, outfits &amp; activity feed</small></span><span class="nf-menu-arrow">›</span></button>
       </div>
       <div class="nf-menu-group"><div class="nf-menu-section-heading">GETTING STARTED</div><button class="nf-menu-link" data-nf-menu="tour" type="button"><span class="nf-menu-glyph">?</span><span><strong>Quick app walkthrough</strong><small>See the 5 essentials of YOUR PATH</small></span><span class="nf-menu-arrow">›</span></button></div>
       <div class="nf-menu-group"><div class="nf-menu-section-heading">PREFERENCES &amp; ACCOUNT</div>
@@ -2294,7 +2370,38 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
  <section class="panel"><div class="tag">THIS DAY / LOGGED FOOD</div><h2>Entries</h2><div id="nfNutritionEntries"></div></section>
  <section class="panel"><details><summary><strong>Set personal calorie and macro targets</strong></summary><p class="nf-nutro-help">Optional targets only; leave any blank to use the app default. Your protein target is also used to automatically complete today's protein Daily Quest when your logged food reaches it.</p><div class="nf-nutro-fields"><div class="nf-nutro-field"><label for="nfNutritionGoalKcal">Calories</label><input id="nfNutritionGoalKcal" type="number" min="1" max="10000" placeholder="e.g. 2400"></div><div class="nf-nutro-field"><label for="nfNutritionGoalProtein">Protein (g)</label><input id="nfNutritionGoalProtein" type="number" min="1" max="10000" placeholder="e.g. 180"></div><div class="nf-nutro-field"><label for="nfNutritionGoalCarbs">Carbs (g)</label><input id="nfNutritionGoalCarbs" type="number" min="1" max="10000" placeholder="e.g. 235"></div><div class="nf-nutro-field"><label for="nfNutritionGoalFat">Fat (g)</label><input id="nfNutritionGoalFat" type="number" min="1" max="10000" placeholder="e.g. 80"></div></div><button class="secondary" type="button" id="nfNutritionSaveTargets">Save targets</button></details></section>
 </main>
-<main id="datahealth" class="hidden"><div class="panel"><div class="tag">YOUR PATH / TOOLS</div><h2>Explore</h2><p class="muted">Additional tools and account settings.</p><div class="nf-shortcuts"><button onclick="nfGo('quests')">Daily Habits</button><button onclick="nfGo('progress')">Body & Recovery</button><button onclick="nfGo('ranks')">Ranks & Achievements</button><button onclick="nfGo('analytics')">Analytics</button><button onclick="nfGo('calendar')">Training Calendar</button><button onclick="nfGo('friends')">Friends &amp; Leaderboards</button><button onclick="nfGo('settings')">Settings</button></div></div><section class="panel" id="nfDataHealthPanel"><div class="tag">RELIABILITY / BACKUPS</div><h2>Sync &amp; Data Health</h2><p class="muted">Review possible duplicate Oura/Strava workouts, record completeness and recent import outcomes. Checks never delete workouts or change XP.</p><div id="nfDataHealthSummary"></div><div class="nf-social-actions"><button type="button" class="secondary" id="nfDataHealthCheck">Check data again</button><button type="button" class="secondary" id="nfDataHealthBackup">Export save backup</button><button type="button" class="secondary" id="nfDataHealthRecovery">Download recovery copy</button></div><p class="muted">When devices disagree, the existing cloud conflict backup protects local data. Export a backup before manually resolving conflicts.</p></section></main><main id="friends" class="hidden"><section class="panel"><div class="tag">YOUR PATH / COMMUNITY</div><h2>Friends &amp; Leaderboards</h2><p class="muted">Athletes are automatically searchable by their Athlete Name. Friend requests still require acceptance. No bodyweight, sleep readings or detailed workout logs are shared. Weekly statistics are calculated from cloud-saved training records; they may lag behind unsynced local activity.</p><p class="muted" id="nfSocialAuthNote"></p><div id="nfSocialControls"><div class="nf-social-settings"><h3>Your Athlete Name</h3><p class="muted">Your Friends name is automatically taken from your Athlete Name in Settings → Your Training Profile. Everyone with a synced account is searchable by Athlete Name; only accepted friends can see weekly statistics and equipped gear.</p><p class="muted">Currently showing: <strong id="nfSocialAthleteName">Athlete</strong></p></div><hr><h3>Find athletes</h3><p class="muted">Search athletes by their Athlete Name. Friend requests still require acceptance.</p><div class="nf-social-actions"><input id="nfSocialSearchQuery" type="search" maxlength="48" autocomplete="off" aria-label="Search athletes" placeholder="Search Athlete Name"><button class="secondary" id="nfSocialSearchButton" type="button">Search</button></div><div id="nfSocialSearchResults" aria-live="polite"><p class="muted">Enter at least 2 characters to find people.</p></div><h3>Friend requests &amp; connections</h3><div id="nfSocialRelationships"><p class="muted">Not loaded yet.</p></div><div class="nf-social-actions"><h3>Weekly leaderboard</h3><button class="secondary" id="nfSocialRefresh" type="button">Refresh</button></div><div class="field"><label for="nfSocialMetric">Compare friends by</label><select id="nfSocialMetric"><option value="score">Overall weekly score</option><option value="active_days">Active training days</option><option value="sessions">Logged training sessions</option><option value="strength_sets">Strength sets completed</option><option value="run_km">Running distance (km)</option><option value="cycle_km">Cycling distance (km)</option></select></div><p class="muted" id="nfSocialWeekLabel">Monday–Sunday</p><p class="muted">Overall score: consistency 35 pts + strength 25 pts + cardio 25 pts + variety 15 pts. Each category is capped, so one training type cannot dominate.</p><div id="nfSocialScores"></div><section id="nfSocialBuildPanel" class="nf-social-build" hidden><div class="nf-social-actions"><h3>Friend's equipped build</h3><button type="button" class="secondary" id="nfSocialBuildClose">Close</button></div><div id="nfSocialBuildBody"></div></section></div><p id="nfSocialMessage" role="status" aria-live="polite"></p><p class="muted">Leaderboard values come from user-recorded sessions and can be influenced by manual edits; they are intended for friendly comparisons, not verified competitions.</p></section></main><main class="hidden nf-train-focused" id="train"><div class="panel nf-strength-workspace" id="nfStrengthWorkspace"><div aria-label="Today and the next four days" class="days nf-rolling-days" id="days"></div>
+<main id="datahealth" class="hidden"><div class="panel"><div class="tag">YOUR PATH / TOOLS</div><h2>Explore</h2><p class="muted">Additional tools and account settings.</p><div class="nf-shortcuts"><button onclick="nfGo('quests')">Daily Habits</button><button onclick="nfGo('progress')">Body & Recovery</button><button onclick="nfGo('ranks')">Ranks & Achievements</button><button onclick="nfGo('analytics')">Analytics</button><button onclick="nfGo('calendar')">Training Calendar</button><button onclick="nfGo('friends')">Friends &amp; Leaderboards</button><button onclick="nfGo('settings')">Settings</button></div></div><section class="panel" id="nfDataHealthPanel"><div class="tag">RELIABILITY / BACKUPS</div><h2>Sync &amp; Data Health</h2><p class="muted">Review possible duplicate Oura/Strava workouts, record completeness and recent import outcomes. Checks never delete workouts or change XP.</p><div id="nfDataHealthSummary"></div><div class="nf-social-actions"><button type="button" class="secondary" id="nfDataHealthCheck">Check data again</button><button type="button" class="secondary" id="nfDataHealthBackup">Export save backup</button><button type="button" class="secondary" id="nfDataHealthRecovery">Download recovery copy</button></div><p class="muted">When devices disagree, the existing cloud conflict backup protects local data. Export a backup before manually resolving conflicts.</p></section></main><main id="friends" class="hidden">
+ <section class="nf-crew-panel" aria-label="Friends and athlete profiles">
+  <div class="nf-crew-eyebrow">YOUR PATH / THE CREW</div>
+  <div class="nf-crew-heading"><h2>Your Crew</h2><button class="secondary" id="nfSocialRefresh" type="button">↻ Refresh</button></div>
+  <p class="nf-crew-lede">See how your friends are progressing, check out their current outfits, and cheer each other on.</p>
+  <p class="nf-crew-status" id="nfSocialAuthNote" role="status"></p>
+  <div id="nfSocialControls">
+   <div id="nfSocialFriendRail" class="nf-crew-rail" aria-label="Choose athlete profile"><span class="muted">Loading your crew…</span></div>
+   <div id="nfSocialProfileCard" class="nf-crew-profile" aria-live="polite"><div class="nf-crew-empty">Choose a friend to see their rank, radar and outfit.</div></div>
+  </div>
+ </section>
+ <section class="nf-crew-panel" aria-label="Recent friends' activities">
+  <div class="nf-crew-feed-header"><div><div class="nf-crew-eyebrow">THE LATEST</div><h3>Activity feed</h3></div><span class="nf-crew-label">Recent runs &amp; workouts</span></div>
+  <div id="nfSocialFeed" class="nf-crew-feed"><div class="nf-crew-empty">Activities shared by your crew will appear here.</div></div>
+  <label class="nf-crew-permission"><input type="checkbox" id="nfSocialActivityShare" disabled><span>Share my completed runs and workouts with accepted friends. <strong>Off by default.</strong> Never shares GPS routes, weight, nutrition or sleep.</span></label>
+ </section>
+ <section class="nf-crew-panel">
+  <details class="nf-crew-more" id="nfSocialLeaderboardDetails"><summary>Weekly leaderboard</summary>
+   <p class="nf-crew-subtle">Friendly weekly comparisons from completed cloud-synced sessions.</p>
+   <div class="field"><label for="nfSocialMetric">Compare by</label><select id="nfSocialMetric"><option value="score">Overall weekly score</option><option value="active_days">Active training days</option><option value="sessions">Logged sessions</option><option value="strength_sets">Strength sets</option><option value="run_km">Running km</option><option value="cycle_km">Cycling km</option></select></div>
+   <p class="muted" id="nfSocialWeekLabel">Current week</p><div id="nfSocialScores"></div>
+  </details>
+  <details class="nf-crew-more" id="nfSocialFindDetails"><summary>Find athletes &amp; friend requests</summary>
+   <p class="nf-crew-subtle">Your Athlete Name: <strong id="nfSocialAthleteName">Athlete</strong>. People can search your name; only accepted friends can see your outfit and radar.</p>
+   <div class="nf-social-actions"><input type="search" maxlength="48" autocomplete="off" id="nfSocialSearchQuery" aria-label="Find athlete by name" placeholder="Search athlete name"><button class="secondary" id="nfSocialSearchButton" type="button">Search</button></div>
+   <div id="nfSocialSearchResults"><p class="muted">Enter at least two letters.</p></div>
+   <h4>Requests &amp; connections</h4><div id="nfSocialRelationships"><p class="muted">No requests yet.</p></div>
+  </details>
+  <p class="nf-crew-status" id="nfSocialMessage" role="status" aria-live="polite"></p>
+  <p class="nf-crew-subtle">Activity comes from saved sessions and is user-recorded, not independently verified. A friend’s outfit updates when their app synchronises their equipment profile.</p>
+ </section>
+</main><main class="hidden nf-train-focused" id="train"><div class="panel nf-strength-workspace" id="nfStrengthWorkspace"><div aria-label="Today and the next four days" class="days nf-rolling-days" id="days"></div>
 <p class="nf-train-date-caption" id="nfTrainDateCaption"></p><section class="nf-train-scheduled-block" id="nfTrainScheduledBlock" aria-label="Scheduled session"><div class="nf-train-primary-head"><strong>Scheduled Session</strong><button type="button" class="secondary" id="nfTrainQuickEdit">Edit Session</button></div><div id="nfTrainPrimarySummary" aria-live="polite"></div></section><details class="nf-train-add-other" id="nfTrainOther"><summary>＋ Add Other Session <span aria-hidden="true">⌄</span></summary><div class="nf-train-other-inner"><p class="nf-train-other-helper">Add another strength workout or record running, cycling, walking or other exercise for the selected date.</p><div class="nf-train-other-actions" aria-label="Choose session type"><button type="button" class="secondary" onclick="nfTrainAddBlankSession()">＋ Strength</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'run')">↗ Run</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'cycle')">◉ Ride</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'walk')">◌ Walk</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'exercise')">＋ Other</button></div><details class="nf-train-session-chooser" id="nfTrainSessionChooser"><summary class="nf-train-session-disclosure-summary">Other strength sessions <span aria-hidden="true">⌄</span></summary><div class="nf-train-session-cards" id="nfTrainSessionCards"></div></details><details class="nf-cardio-disclosure" id="nfCardioDisclosure"><summary><span class="nf-cardio-disclosure-icon">↗</span><span><strong>Cardio &amp; endurance</strong><small>Run, ride, walk or other activity</small></span><span aria-hidden="true" class="nf-cardio-chevron">⌄</span></summary><div class="panel" id="cardioPanel"><div class="tag">CARDIO / ACTIVITY LOG</div><h2>Run · Cycle · Walk · Other Exercise</h2><p class="muted">Log distance activities or other exercise sessions (Yoga, HIIT, Pilates, Weight Training and more). Imported Strava and Oura sessions also appear in your history. Other Exercise contributes bounded XP and consistency, but not running, cycling or lifting milestones without those measurements.</p><div class="grid2"><div class="field"><label for="cardioType">Activity</label><select id="cardioType" onchange="renderCardioGoals()"><option value="run">Run</option><option value="cycle">Cycle</option><option value="walk">Walk</option><option value="exercise">Other Exercise</option></select></div><div class="field"><label for="cardioDate">Date</label><input id="cardioDate" type="date"/></div><div class="field" id="cardioDistanceField"><label for="cardioDistance">Distance (km)</label><input id="cardioDistance" min="0.01" placeholder="e.g. 3.0" step="0.1" type="number"/></div><div class="field" id="cardioActivityNameField" style="display:none"><label for="cardioActivityName">Exercise (optional)</label><input id="cardioActivityName" maxlength="65" placeholder="Yoga, HIIT, weights, Pilates…"/></div><div class="field"><label for="cardioMinutes">Duration (minutes)</label><input id="cardioMinutes" min="1" placeholder="e.g. 25" step="1" type="number"/></div></div><div class="cardio-target" id="cardioTargetInfo"></div><button class="primary" onclick="saveCardio()">LOG ACTIVITY &amp; EARN XP</button><div class="cardio-recent" id="cardioRecent"></div></div></details></div></details><div class="nf-strength-toolbar"><div><div class="nf-train-log-label">WORKOUT LOG</div></div></div><details class="nf-train-session-manage" id="nfTrainSessionManage"><summary>Manage this session</summary><div class="nf-train-session-editor" hidden="" id="nfTrainSessionEditor"></div></details><details class="workout-builder nf-workout-advanced" id="workoutBuilder"><summary>Customise this training day</summary><p class="muted">Change exercises, set counts and rep targets. Your five training days remain available. Previously logged workouts are never rewritten.</p><div id="builderRows"></div><div class="builder-actions"><button class="secondary" onclick="ascBuilderAdd()" type="button">+ Add exercise</button><button class="secondary" onclick="ascBuilderReset()" type="button">Restore default day</button></div><button class="primary" onclick="ascBuilderSave()" type="button">SAVE WORKOUT PLAN</button><p class="muted">Saving changes clears unsaved set drafts for this day, after confirmation.</p></details>
 
 
@@ -2410,37 +2517,37 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
  <div class="ypx-shell">
   <section class="panel ypx-hero">
    <div class="ypx-hero-grid" aria-hidden="true"></div>
-   <div class="ypx-eyebrow"><span class="ypx-emblem">✦</span> THE SYSTEM <span class="ypx-slash">/</span> BODY INTELLIGENCE <span class="ypx-live"><i></i> PERSONAL PERFORMANCE</span></div>
-   <h2 id="ypInsightsTitle">The work behind<br><em>the numbers.</em></h2>
-   <p class="ypx-subtitle">One coach who pays attention: your recovery, nutrition, cardio, strength, and what we decided last time. The numbers guide the conversation — they aren't the conversation.</p>
+   <div class="ypx-eyebrow"><span class="ypx-emblem">✦</span> THE SYSTEM <span class="ypx-slash">/</span> BODY INTELLIGENCE <span class="ypx-live"><i></i> YOUR CHECK-IN</span></div>
+   <h2 id="ypInsightsTitle">Your training.<br><em>Your real life.</em></h2>
+   <p class="ypx-subtitle">Tell me how things are going. I’ll look at your recovery, food, lifting and cardio together, then give you one clear thought for the week — without turning it into a report card.</p>
    <div class="ypx-flow" aria-label="Four parts of your wellbeing"><span>RECOVER</span><b>→</b><span>FUEL</span><b>→</b><span>STRENGTHEN</span><b>→</b><span>ENDURE</span></div>
   </section>
 
   <section id="ypxCoach" class="panel ypx-coach" aria-labelledby="ypxCoachHeading">
-   <div class="ypx-coach-head"><div><div class="ypx-kicker">✦ THE SYSTEM / YOUR PERSONAL COACH</div><h3 id="ypxCoachHeading">Let's talk about your progress.</h3></div><div class="ypx-ai-state" id="ypxAIState"><span class="ypx-state-dot"></span> Waiting for data</div></div>
+   <div class="ypx-coach-head"><div><div class="ypx-kicker">✦ THE SYSTEM / OUR CHECK-IN</div><h3 id="ypxCoachHeading">How are things going?</h3></div><div class="ypx-ai-state" id="ypxAIState"><span class="ypx-state-dot"></span> Waiting for data</div></div>
    <div id="ypxAIConsent" class="ypx-consent" hidden>
-    <strong>Let THE SYSTEM get to know your journey</strong>
-    <p>With your permission, your coach reviews summary trends in recovery, nutrition, strength, cardio and weight. It also saves up to eight short, private coaching notes in your account so it can remember your previous focus and follow up across devices. It does not send raw meal entries or your full workout diary. Switch it off or delete the saved notes in Privacy at any time.</p>
-    <button type="button" id="ypxAIActivate" class="ypx-primary">Activate my personal coach <span>✦</span></button>
+    <strong>Want some advice that actually fits your week?</strong>
+    <p>If you’re happy to share your summary trends, I can spot patterns across recovery, food, strength, cardio and weight, and remember the last thing we agreed to work on. I’ll keep up to eight short private coaching notes in your account. I won’t send individual meals or your full workout diary; you can turn this off or erase those notes in Privacy.</p>
+    <button type="button" id="ypxAIActivate" class="ypx-primary">Start checking in <span>✦</span></button>
    </div>
-   <div id="ypxAINotice" class="ypx-notice" role="status" aria-live="polite">Linking your performance signals…</div>
+   <div id="ypxAINotice" class="ypx-notice" role="status" aria-live="polite">Getting a feel for your week…</div>
    <div id="ypxContinuityCard" class="ypx-continuity" hidden>
-    <div class="ypx-continuity-overline"><span class="ypx-continuity-pulse">◉</span> OUR LAST CHECK-IN</div>
-    <strong id="ypxContinuityTitle">The conversation continues</strong>
+    <div class="ypx-continuity-overline"><span class="ypx-continuity-pulse">◉</span> LAST TIME WE CHATTED</div>
+    <strong id="ypxContinuityTitle">Here’s where we left off</strong>
     <p id="ypxContinuityBody"></p>
    </div>
    <div id="ypxAIStory" class="ypx-story" hidden aria-live="polite">
-    <h4 id="ypxAIHeadline">Your performance signal</h4><p id="ypxAIAssessment"></p>
-    <div class="ypx-focus-label">ONE THING I'D LIKE YOU TO FOCUS ON</div><div id="ypxAISteps" class="ypx-steps"></div>
-    <details class="ypx-supporting-evidence"><summary>Why I'm recommending this <span>⌄</span></summary><div id="ypxAIFindings" class="ypx-findings"></div><p id="ypxAICaveat" class="ypx-caveat"></p></details>
+    <h4 id="ypxAIHeadline">Here’s what I’m thinking</h4><p id="ypxAIAssessment"></p>
+    <div class="ypx-focus-label">ONE THING I’D TRY THIS WEEK</div><div id="ypxAISteps" class="ypx-steps"></div>
+    <details class="ypx-supporting-evidence"><summary>What I’m basing this on <span>⌄</span></summary><div id="ypxAIFindings" class="ypx-findings"></div><p id="ypxAICaveat" class="ypx-caveat"></p></details>
    </div>
-   <details id="ypxCoachingHistory" class="ypx-coaching-history" hidden><summary>OUR PREVIOUS CHECK-INS <span>⌄</span></summary><div id="ypxMemoryList" class="ypx-memory-list"></div></details>
-   <div class="ypx-ai-ask"><label for="ypxQuestion">Tell me what happened — or ask THE SYSTEM</label><div class="ypx-question-row"><input id="ypxQuestion" maxlength="420" placeholder="I tried your advice this week…" autocomplete="off"/><button type="button" id="ypxAsk" aria-label="Send question">↗</button></div><div id="ypxAnswer" class="ypx-answer" hidden></div></div>
+   <details id="ypxCoachingHistory" class="ypx-coaching-history" hidden><summary>OUR PAST CONVERSATIONS <span>⌄</span></summary><div id="ypxMemoryList" class="ypx-memory-list"></div></details>
+   <div class="ypx-ai-ask"><label for="ypxQuestion">Anything on your mind?</label><div class="ypx-question-row"><input id="ypxQuestion" maxlength="420" placeholder="I felt pretty flat after my run — any thoughts?" autocomplete="off"/><button type="button" id="ypxAsk" aria-label="Send question">↗</button></div><div id="ypxAnswer" class="ypx-answer" hidden></div></div>
    <div class="ypx-coach-foot"><span id="ypxFreshness">Recovery · nutrition · strength · cardio · auto-updated</span><button type="button" id="ypxRefresh" title="Refresh AI briefing" aria-label="Refresh AI briefing">↻</button></div>
   </section>
 
   <section class="ypx-orbit-section panel" aria-labelledby="ypxSignalsHeading">
-   <div class="ypx-orbit-section-head"><div class="ypx-kicker">◈ THE EVIDENCE BEHIND YOUR COACHING</div><h3 id="ypxSignalsHeading">The four signals shaping your week</h3></div>
+   <div class="ypx-orbit-section-head"><div class="ypx-kicker">◈ IF YOU WANT TO SEE THE NUMBERS</div><h3 id="ypxSignalsHeading">What I’m looking at behind the scenes</h3></div>
    <div class="ypx-orbits" aria-label="Recovery, nutrition, strength and cardio signals">
     <article class="ypx-orbit" id="ypxRecoveryCard">
      <div class="ypx-orbit-top"><span>01 / RECOVERY</span><span class="ypx-orbit-dot">◉</span></div>
@@ -4353,7 +4460,7 @@ function nfLoadNewSecretArtwork(){
  if(window.NF_SECRET_PATH_GEAR_BUNDLE||nfNewSecretArtworkLoad==='loading'||nfNewSecretArtworkLoad==='error')return;
  nfNewSecretArtworkLoad='loading';
  const el=document.createElement('script');el.src='./secret-gear-assets.js?v=20261106-female-tops-v2';el.async=true;
- el.onload=()=>{nfNewSecretArtworkLoad='ready';if(typeof renderAthlete==='function')renderAthlete();};
+ el.onload=()=>{nfNewSecretArtworkLoad='ready';if(typeof renderAthlete==='function')renderAthlete();window.dispatchEvent(new Event('nf:social-art-ready'));};
  el.onerror=()=>{nfNewSecretArtworkLoad='error';const area=document.getElementById('nfSecretAssetStatus');if(area)area.textContent='Equipment images could not load. Check that secret-gear-assets.js is uploaded beside index.html.';};
  document.head.appendChild(el);
 }
@@ -5165,6 +5272,83 @@ const oldRender=renderAll;
 renderAll=function(){oldRender();renderAthlete();renderSkills();renderAnalytics();renderCardioChart()};
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='hunter')renderAthlete();if(b.dataset.tab==='analytics')renderAnalytics()}));
 window.nfSyncSkillUnlocks=()=>{nfSkillUnlockCounts();nfCaptureEquipmentAchievements();};
+/* Friends v3 public-safe character snapshot bridge.
+   Runs inside the main private app closure so other athletes never receive raw save data. */
+window.nfSocialCharacterV3={
+ snapshot(){
+  const gender=nfCharacterType(),rank=Math.max(0,Math.min(6,rankIndex()));
+  const regular=gender==='female'?(db.nfFemaleEquipment||{}):(db.nfMaleEquipment||{});
+  const standard={},selected={},valid=['f','e','d','c','b','a','s','ss'];
+  for(const type of ['shoes','shorts','top','watch','sunglasses']){
+   standard[type]=valid.includes(regular[type])?regular[type]:null;
+   let id=nfSelectedNewSecretOutfit(type,gender),kind=id?'path':null;
+   if(!id){id=nfSelectedGolfItem(type,gender);if(id)kind='golf';}
+   if(!id){id=nfSelectedSecretItem(type,gender);if(id)kind='legacy';}
+   if(!id){id=nfSelectedSpecialItem(type,gender);if(id)kind='special';}
+   if(id&&String(id).length<35)selected[type]={kind,id};
+  }
+  const p=power().map(row=>Math.round(Math.max(0,Math.min(100,Number(row[1])||0)))).slice(0,5);
+  const auraColor=(db.nfAuraColorByCharacter||{})[gender]||'#70f0b1';
+  return {rank_index:rank,character_gender:gender,radar:p,gear:{standard,selected,
+   mastery:nfSelectedSecretItem('mastery',gender)||null,
+   aura:/^#[0-9a-f]{6}$/i.test(auraColor)?auraColor:'#70f0b1'},
+   equipped_title:String(db.nfTitleRewardsV1?.equipped||'').slice(0,80)};
+ },
+ avatar(profile){
+  const gender=profile.character==='female'?'female':'male';
+  const rank=Math.max(0,Math.min(6,Number(profile.rank_index)||0));
+  const selected=profile.gear?.selected||{},standard=profile.gear?.standard||{};
+  const fullGolf=profile.gear?.mastery==='golfer'&&['top','shorts','shoes','sunglasses'].every(t=>selected[t]?.kind==='golf'&&selected[t]?.id==='golfer');
+  const portraits=gender==='female'?NF_GOLF_FEMALE_MASTERY_PORTRAITS:NF_GOLF_MALE_MASTERY_PORTRAITS;
+  const fallback=`character-${gender}-rank-${rank}.webp`;
+  const src=fullGolf?portraits[rank]:fallback;
+  let art='';
+  if(!fullGolf){
+   const order=['shoes','shorts','top','watch','sunglasses'];
+   for(const type of order){
+    const selection=selected[type]||{},kind=selection.kind,id=selection.id,
+      tier=['f','e','d','c','b','a','s','ss'].includes(standard[type])?standard[type]:null,
+      k=String(rank);
+    let srcPiece='',exact=false;
+    if(kind==='golf'){
+     srcPiece=NF_GOLF_ART[gender]?.[k]?.[type]||'';exact=true;
+    }else if(kind==='path'){
+     if(!window.NF_SECRET_PATH_GEAR_BUNDLE)nfLoadNewSecretArtwork();
+     srcPiece=window.NF_SECRET_PATH_GEAR_BUNDLE?.art?.[gender]?.[id]?.[k]?.[type]||'';exact=true;
+    }else if(kind==='legacy'){
+     srcPiece=NF_SECRET_GEAR_ART[gender]?.[id]||'';
+    }else{
+     const special=kind==='special',key=special?'special_'+id:tier;
+     if(!key)continue;
+     if(gender==='female'&&type==='top'){
+      srcPiece=NF_FEMALE_RANK_TOP_ART[k]?.[key]||'';
+     }
+     if(!srcPiece&&(type==='shorts'||type==='shoes')){
+      const catalog=gender==='female'?(type==='shorts'?NF_FEMALE_RANK_SHORTS_ART:NF_FEMALE_RANK_SHOES_ART):(type==='shorts'?NF_MALE_RANK_SHORTS_ART:NF_MALE_RANK_SHOES_ART);
+      srcPiece=catalog[k]?.[key]||'';
+     }
+     if(srcPiece)exact=true;
+     if(!srcPiece&&special)srcPiece=NF_SPECIAL_COLLECTION_ART[gender]?.[id]?.[type]||'';
+     if(!srcPiece&&!special)srcPiece=(tier==='ss'?NF_SS_WEARABLE_ASSETS[gender]?.[type]:(gender==='female'?NF_FEMALE_FITTED_WEARABLES:NF_FITTED_WEARABLES)[type]?.[tier])||'';
+    }
+    if(!srcPiece)continue;
+    if(type==='shoes'&&!exact){art+=nfWearableElement(gender,rank,type,srcPiece,'left','',false)+nfWearableElement(gender,rank,type,srcPiece,'right','',false)}
+    else art+=nfWearableElement(gender,rank,type,srcPiece,'','',exact);
+   }
+   const mastery=profile.gear?.mastery;
+   let prop='';
+   if(mastery==='golfer')prop=NF_GOLF_MASTERY_ART;
+   else if(mastery){if(!window.NF_SECRET_PATH_GEAR_BUNDLE)nfLoadNewSecretArtwork();prop=window.NF_SECRET_PATH_GEAR_BUNDLE?.props?.[mastery]||'';}
+   if(prop)art+=`<img class="nf-mastery-prop" src="${prop}" alt="" aria-hidden="true" decoding="async">`;
+  }
+  const shade=/^#[0-9a-f]{6}$/i.test(profile.gear?.aura||'')?profile.gear.aura:'#70f0b1';
+  return `<div class="nf-character-art nf-character-${gender}${fullGolf?' nf-full-golf-mastery':''}" style="--nf-rank-color:${aura[rank]};--nf-aura-color:${shade}">
+   <div class="nf-aura-field" aria-hidden="true"></div>
+   <img class="nf-hero-image" src="${src}" alt="Current ${gender} rank ${['F','E','D','C','B','A','S'][rank]} athlete character" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallback}'">
+   ${art}</div>`;
+ }
+};
+
 renderAthlete();renderSkills();renderAnalytics();renderCardioChart();
 })();
 </script>
@@ -6214,62 +6398,124 @@ render();
 'use strict';
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const state={profile:null,relationships:[],scores:[],search:[],loading:false,searching:false,metric:'score'};
-const errorText=e=>String(e?.message||e||'Unknown error').replace(/^.*?permission denied.*$/i,'Social permissions are not configured. Check the Supabase setup.');
-function cloud(){return window.nfSocialCloudContext?.()||{};}
-function isSignedIn(){return !!cloud().user?.id;}
-function message(text,error=false){const box=$('nfSocialMessage');if(box){box.textContent=text;box.dataset.error=String(error)}}
-function showStatus(){const b=$('nfSocialAuthNote');if(!b)return;b.innerHTML=isSignedIn()?'Friends are available for signed-in athletes. Your Athlete Name is searchable automatically after cloud sync.':'Sign in under Settings → Profile & Cloud Sync to use Friends. Local-only workouts remain private.';
- const panel=$('nfSocialControls');if(panel)panel.hidden=!isSignedIn();}
-function currentClient(){const c=cloud();if(!c.client||!c.user)throw Error('Sign in under Settings → Profile & Cloud Sync first');return c.client;}
-async function rpc(name,args={}){const client=currentClient();const {data,error}=await client.rpc(name,args);if(error)throw error;return data;}
-function profileView(){
- const athlete=$('nfSocialAthleteName');if(athlete)athlete.textContent=state.profile?.display_name||String(db?.name||'Athlete').slice(0,48);
+const state={profile:null,relationships:[],scores:[],feed:[],search:[],card:null,selected:null,sharing:false,loading:false,searching:false,metric:'score',publishing:false,lastHash:'',lastPublishAt:0,refreshTimer:null};
+const scoreLabels={score:'Overall score',active_days:'Active days',sessions:'Sessions',strength_sets:'Strength sets',run_km:'Running km',cycle_km:'Cycling km'};
+const RANKS=['F','E','D','C','B','A','S'];
+const axes=['Strength','Endurance','Discipline','Vitality','Athleticism'];
+const safeTier=v=>['f','e','d','c','b','a','s','ss'].includes(v)?v:null;
+const safeColor=v=>/^#[0-9a-f]{6}$/i.test(v||'')?v:'#70f0b1';
+const cloud=()=>window.nfSocialCloudContext?.()||{};
+const isSignedIn=()=>!!cloud().user?.id;
+const errorText=e=>String(e?.message||e||'Unknown error').replace(/^.*?permission denied.*$/i,'Social permissions are not configured.');
+function say(text,error=false){const e=$('nfSocialMessage');if(e){e.textContent=text;e.dataset.error=String(error)}}
+function status(){const b=$('nfSocialAuthNote');if(b)b.textContent=isSignedIn()?'Choose someone to see what they have equipped right now.':'Sign in under Settings → Profile & Cloud Sync to view your crew.';const controls=$('nfSocialControls');if(controls)controls.hidden=!isSignedIn();}
+function client(){const c=cloud();if(!c.client||!c.user)throw Error('Sign in to YOUR PATH first');return c.client}
+async function rpc(name,args={}){const {data,error}=await client().rpc(name,args);if(error)throw error;return data}
+function selfCard(){
+ const bridge=window.nfSocialCharacterV3;
+ if(!bridge||!cloud().user?.id)return null;
+ return {user_id:cloud().user.id,...bridge.snapshot(),updated_at:new Date().toISOString()};
 }
-function relationshipActions(r){const h=encodeURIComponent(r.handle);if(r.status==='accepted')return `<button class="secondary" data-nf-social-build="${h}">View build</button><button class="secondary" data-nf-social-action="remove" data-handle="${h}">Remove</button>`;
- if(r.direction==='incoming')return `<button class="primary" data-nf-social-action="accept" data-handle="${h}">Accept</button><button class="secondary" data-nf-social-action="decline" data-handle="${h}">Decline</button>`;
- return `<button class="secondary" data-nf-social-action="cancel" data-handle="${h}">Cancel request</button>`;}
-function renderRelationships(){const box=$('nfSocialRelationships');if(!box)return;const items=state.relationships||[];
- box.innerHTML=items.length?items.map(r=>`<div class="nf-social-row"><div><strong>${esc(r.display_name)}</strong><small>${r.status==='accepted'?'Friends':r.direction==='incoming'?'Incoming request':'Request sent'}</small></div><div class="nf-social-buttons">${relationshipActions(r)}</div></div>`).join(''):'<p class="muted">No friends or requests yet. Search for an Athlete Name above.</p>';}
-const scoreLabels={score:'Overall score',active_days:'Active days',sessions:'Sessions',strength_sets:'Strength sets',run_km:'Running (km)',cycle_km:'Cycling (km)'};
-function renderScores(){const box=$('nfSocialScores');if(!box)return;const metric=state.metric;const rows=(state.scores||[]).slice().sort((a,b)=>Number(b[metric]||0)-Number(a[metric]||0)||Number(b.active_days||0)-Number(a.active_days||0)||String(a.handle).localeCompare(String(b.handle)));
- box.innerHTML=rows.length?rows.map((p,i)=>`<div class="nf-social-score"><span class="nf-social-place">${i+1}</span><div><strong>${esc(p.display_name)}</strong>${p.self?' <small>YOU</small>':''}${metric==='score'?`<small>Consistency ${Number(p.consistency_score)||0}/35 · Strength ${Number(p.strength_score)||0}/25 · Cardio ${Number(p.cardio_score)||0}/25 · Variety ${Number(p.variety_score)||0}/15</small><small>${Number(p.active_days)||0} active days · ${Number(p.strength_sets)||0} sets · ${Number(p.cardio_minutes)||0} cardio min</small>`:''}</div><strong class="nf-social-points">${Number(p[metric]||0).toLocaleString(undefined,{maximumFractionDigits:1})}<small>${metric==='score'?' / 100 pts':esc(scoreLabels[metric]||'')}</small></strong></div>`).join(''):'<p class="muted">Your weekly totals and accepted friends appear here after cloud sync.</p>';
- const week=rows[0]?.week_start;const title=$('nfSocialWeekLabel');if(title)title.textContent=week?'Week starting '+String(week)+' · Monday–Sunday (Brisbane time)':'Current week · Monday–Sunday (Brisbane time)';}
-function renderSearch(){const box=$('nfSocialSearchResults');if(!box)return;const rows=state.search||[];
- box.innerHTML=rows.length?rows.map(p=>{const handle=encodeURIComponent(p.handle);const status=p.status==='accepted'?'Already friends':p.status==='pending'?(p.direction==='incoming'?'Request received':'Request pending'):null;
- return `<div class="nf-social-row"><div><strong>${esc(p.display_name)}</strong></div><div class="nf-social-buttons">${status?`<span class="nf-social-search-status">${esc(status)}</span>`:`<button type="button" class="secondary" data-nf-social-invite="${handle}">Add friend</button>`}</div></div>`}).join(''):'<p class="muted">No matching athletes. Try another Athlete Name.</p>';}
-async function searchAthletes(){const query=String($('nfSocialSearchQuery')?.value||'').trim().replace(/^@/,'');const box=$('nfSocialSearchResults');if(!box)return;
- if(query.length<2){box.innerHTML='<p class="muted">Enter at least 2 characters to find people.</p>';return;}
- if(state.searching)return;state.searching=true;box.innerHTML='<p class="muted">Searching athletes…</p>';
- try{const results=await rpc('nf_social_search',{p_query:query,p_limit:20});state.search=Array.isArray(results)?results:[];renderSearch();}
- catch(e){box.textContent=errorText(e);message('Athlete search is unavailable: '+errorText(e),true)}finally{state.searching=false}}
-
-async function load(){showStatus();if(!isSignedIn())return;if(state.loading)return;state.loading=true;message('Refreshing friends…');try{
- const [st,scores]=await Promise.all([rpc('nf_social_state'),rpc('nf_social_leaderboard')]);
- state.profile=st?.profile||null;state.relationships=Array.isArray(st?.relationships)?st.relationships:[];
- state.scores=Array.isArray(scores)?scores:[];
- profileView();renderRelationships();renderScores();message('Friends up to date.');
- }catch(e){message(errorText(e)+(/function|schema cache|does not exist|404|42P01/i.test(errorText(e))?' Apply the included Supabase Friends migration.':''),true)}finally{state.loading=false}}
-async function act(action,handle){if(action==='remove'&&!confirm('Remove this athlete from your friends?'))return;
- try{message('Updating request…');await rpc('nf_social_friend_action',{p_handle:handle,p_action:action});await load();if($('nfSocialSearchQuery')?.value.trim().length>=2)await searchAthletes();}
- catch(e){message(errorText(e),true)}}
-async function viewBuild(handle){try{const result=await rpc('nf_social_view_build',{p_handle:handle});const body=$('nfSocialBuildBody');const items=['top','shorts','shoes','watch','sunglasses'].map(k=>`<div><span>${k==='top'?'Top':k==='watch'?'Watch':k[0].toUpperCase()+k.slice(1)}</span><strong>${result?.equipment?.[k]?String(result.equipment[k]).toUpperCase()+'-Rank':'Not equipped'}</strong></div>`).join('');
- const titleNames={'first-steps':'First Steps','iron-disciple':'Iron Disciple','iron-will':'Iron Will','endurance-runner':'Distance Runner','century-rider':'Century Rider','marathoner':'Marathoner','unbreakable':'Unbreakable','the-ascended':'The Ascended'};const title=result?.title?(titleNames[result.title]||String(result.title).replace(/-/g,' ')):'No equipped title';
- body.innerHTML=`<p class="muted">${esc(result?.character||'male')} character · ${esc(title)}</p><div class="nf-social-build-list">${items}</div>`;
- $('nfSocialBuildPanel').hidden=false;$('nfSocialBuildPanel').scrollIntoView({behavior:'smooth',block:'nearest'});
- }catch(e){message(errorText(e),true)}}
-$('nfSocialRefresh')?.addEventListener('click',load);
+async function publishCard(force=false){
+ if(!isSignedIn()||state.publishing)return;
+ const payload=selfCard();if(!payload)return;
+ const fingerprint=JSON.stringify({...payload,updated_at:''});
+ if(!force&&fingerprint===state.lastHash&&Date.now()-state.lastPublishAt<15*60*1000)return;
+ state.publishing=true;
+ try{const {error}=await client().from('nf_social_athlete_cards').upsert(payload,{onConflict:'user_id'});if(error)throw error;
+  state.lastHash=fingerprint;state.lastPublishAt=Date.now();
+ }catch(e){/* Safe rendering remains available if profile sync cannot complete. */}
+ finally{state.publishing=false}
+}
+function schedulePublish(){clearTimeout(state.refreshTimer);state.refreshTimer=setTimeout(()=>publishCard(false),900)}
+function profileName(){const el=$('nfSocialAthleteName');if(el)el.textContent=state.profile?.display_name||'Athlete'}
+function renderRail(){
+ const box=$('nfSocialFriendRail');if(!box)return;
+ const relationships=(state.relationships||[]).filter(r=>r.status==='accepted');
+ const self={handle:state.profile?.handle||'me',display_name:state.profile?.display_name||'You',self:true};
+ const items=[self,...relationships];
+ box.innerHTML=items.map(p=>`<button type="button" class="nf-crew-athlete${(state.selected===p.handle)?' is-active':''}" data-nf-crew-profile="${encodeURIComponent(p.handle)}" aria-pressed="${String(state.selected===p.handle)}"><b>${p.self?'YOU':'✦'}</b><span>${esc(p.display_name)}</span></button>`).join('');
+}
+function radarSvg(values){
+ const vals=Array.isArray(values)&&values.length===5?values.map(x=>Math.min(100,Math.max(0,Number(x)||0))):[0,0,0,0,0];
+ const cx=140,cy=132,r=90;
+ const point=(i,v)=>{const a=(-90+i*72)*Math.PI/180;return [(cx+Math.cos(a)*r*v/100).toFixed(1),(cy+Math.sin(a)*r*v/100).toFixed(1)].join(',')};
+ const polygon=part=>vals.map((v,i)=>point(i,part? v:100)).join(' ');
+ const rings=[20,40,60,80,100].map(fr=>`<polygon points="${vals.map((_,i)=>point(i,fr)).join(' ')}" fill="none" stroke="#45707c" stroke-width=".8" opacity="${fr===100?.8:.38}"/>`).join('');
+ const radial=vals.map((_,i)=>`<line x1="${cx}" y1="${cy}" x2="${point(i,100).split(',')[0]}" y2="${point(i,100).split(',')[1]}" stroke="#3f6373" opacity=".55"/>`).join('');
+ const labels=[['Strength',140,20,'middle'],['Endurance',247,103,'start'],['Discipline',215,256,'middle'],['Vitality',65,256,'middle'],['Athleticism',31,103,'end']];
+ return `<svg viewBox="0 0 280 275" role="img" aria-label="Attribute radar: ${axes.map((a,i)=>a+' '+Math.round(vals[i])).join(', ')}">${rings}${radial}<polygon points="${polygon(true)}" fill="#66eac0" fill-opacity=".27" stroke="#79f6c9" stroke-width="2.5"/>${vals.map((v,i)=>`<circle cx="${point(i,v).split(',')[0]}" cy="${point(i,v).split(',')[1]}" r="3.5" fill="#baffde"/>`).join('')}${labels.map((a,i)=>`<text x="${a[1]}" y="${a[2]}" font-size="${i===4?9.8:11}" text-anchor="${a[3]}" fill="#a9d2d1">${a[0]}</text>`).join('')}</svg>`;
+}
+function renderProfile(){
+ const area=$('nfSocialProfileCard');if(!area)return;
+ const p=state.card;if(!p){area.innerHTML='<div class="nf-crew-empty">Pick a friend to see their rank, radar and outfit.</div>';return;}
+ const has=p.has_snapshot===true,rank=Number.isInteger(Number(p.rank_index))?Math.min(6,Math.max(0,Number(p.rank_index))):null;
+ const title=p.title?String(p.title).replace(/-/g,' '):'';
+ const radar=has?radarSvg(p.radar):'<div class="nf-crew-empty">Their radar will appear after their next app sync.</div>';
+ const outfit=p.gear?.standard?window.nfSocialCharacterV3.avatar(p):'<div class="nf-crew-empty">Their outfit will appear after they next sync their character.</div>';
+ area.innerHTML=`<div class="nf-crew-identity"><div><div class="nf-crew-eyebrow">ATHLETE PROFILE</div><h3>${esc(p.display_name||'Athlete')}</h3><small>${title?esc(title):'Current equipped character'}${p.sharing_activity?' · Shares activity':''}</small></div><div class="nf-crew-rank"><span>RANK</span><strong>${rank!==null?RANKS[rank]:'—'}</strong></div></div>
+  <div class="nf-crew-profile-layout"><div class="nf-crew-radar-wrap"><div class="nf-crew-label">Attribute radar</div>${radar}<div class="nf-crew-radar-note">Strength · Endurance · Discipline · Vitality · Athleticism</div></div>
+  <div class="nf-crew-avatar-wrap"><div class="nf-crew-label">Equipped right now</div><div class="nf-crew-avatar">${outfit}</div><p class="nf-crew-outfit-label">${has?'Latest synced character and equipped gear':'Standard gear from their cloud save · additional outfits sync after they update'}</p></div></div>`;
+}
+async function openProfile(handle){
+ if(!handle)return;state.selected=handle;renderRail();const area=$('nfSocialProfileCard');if(area)area.innerHTML='<div class="nf-crew-empty">Loading this athlete’s profile…</div>';
+ try{let p=await rpc('nf_social_friend_card',{p_handle:handle});if(state.selected!==handle)return;
+  state.card=p;renderProfile();
+ }catch(e){if(state.selected===handle&&area)area.innerHTML=`<div class="nf-crew-empty">${esc(errorText(e))}</div>`}
+}
+function relationshipActions(r){const h=encodeURIComponent(r.handle);if(r.status==='accepted')return `<button type="button" class="secondary" data-nf-crew-profile="${h}">View profile</button><button type="button" class="secondary" data-nf-social-action="remove" data-handle="${h}">Remove</button>`;
+ if(r.direction==='incoming')return `<button type="button" class="primary" data-nf-social-action="accept" data-handle="${h}">Accept</button><button type="button" class="secondary" data-nf-social-action="decline" data-handle="${h}">Decline</button>`;
+ return `<button type="button" class="secondary" data-nf-social-action="cancel" data-handle="${h}">Cancel request</button>`;}
+function renderRelationships(){const box=$('nfSocialRelationships');if(!box)return;box.innerHTML=state.relationships.length?state.relationships.map(r=>`<div class="nf-social-row"><div><strong>${esc(r.display_name)}</strong><small>${r.status==='accepted'?'Friends':r.direction==='incoming'?'Request received':'Request sent'}</small></div><div class="nf-social-buttons">${relationshipActions(r)}</div></div>`).join(''):'<p class="muted">No requests yet. Find an athlete to connect.</p>'}
+function renderScores(){const box=$('nfSocialScores');if(!box)return;const metric=state.metric;const rows=state.scores.slice().sort((a,b)=>Number(b[metric]||0)-Number(a[metric]||0));box.innerHTML=rows.length?rows.map((p,i)=>`<div class="nf-social-score"><span class="nf-social-place">${i+1}</span><div><strong>${esc(p.display_name)}</strong>${p.self?' <small>YOU</small>':''}<small>${Number(p.active_days)||0} active days · ${Number(p.strength_sets)||0} sets · ${Number(p.cardio_minutes)||0} cardio min</small></div><strong class="nf-social-points">${Number(p[metric]||0).toLocaleString(undefined,{maximumFractionDigits:1})}<small>${metric==='score'?' / 100 pts':esc(scoreLabels[metric])}</small></strong></div>`).join(''):'<p class="muted">Weekly scores appear after cloud sync.</p>';const week=rows[0]?.week_start;const el=$('nfSocialWeekLabel');if(el)el.textContent=week?`Week starting ${week} · Brisbane time`:'Current week'}
+function formatDate(s){const date=new Date(s+'T12:00:00');if(!Number.isFinite(date.getTime()))return String(s||'');const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),diff=Math.round((today-new Date(date.getFullYear(),date.getMonth(),date.getDate()))/86400000);return diff===0?'Today':diff===1?'Yesterday':date.toLocaleDateString('en-AU',{day:'numeric',month:'short'});}
+function renderFeed(){const box=$('nfSocialFeed');if(!box)return;const rows=state.feed||[];
+ box.innerHTML=rows.length?rows.map(p=>{
+  const kind=p.kind==='workout'?'workout':p.kind==='run'?'run':p.kind==='ride'?'ride':'walk';const icon=kind==='run'?'🏃':kind==='ride'?'🚴':kind==='walk'?'🚶':'🏋️';
+  const summary=kind==='workout'?'completed a strength workout':kind==='run'?'finished a run':kind==='ride'?'finished a ride':'went for a walk';
+  const extra=[p.distance_km!=null&&kind!=='workout'?`${Number(p.distance_km).toFixed(1)} km`:null,p.minutes!=null?`${Number(p.minutes)} min`:null,kind==='workout'?`${Number(p.sets)||0} completed sets`:null].filter(Boolean).join(' · ');
+  return `<article class="nf-crew-post ${kind==='workout'?'wk':''}"><div class="nf-crew-post-icon" aria-hidden="true">${icon}</div><div><div><span class="nf-crew-post-owner">${esc(p.self?'You':p.display_name)}</span><span class="nf-crew-post-date">${esc(formatDate(p.date))}</span></div><div class="nf-crew-post-title">${esc(summary)}${p.label&&!/^(run|ride|walk)$/i.test(p.label)?' · '+esc(p.label):''}</div><div class="nf-crew-post-detail">${esc(extra)}</div><button type="button" class="nf-crew-like" data-nf-crew-like="${esc(p.event_key)}" data-owner="${esc(p.owner_id)}" aria-pressed="${String(!!p.liked)}" aria-label="${p.liked?'Unlike':'Like'} ${esc(p.self?'your':p.display_name+'\'s')} activity">${p.liked?'♥':'♡'} ${p.liked?'Liked':'Like'} · ${Math.max(0,Number(p.likes)||0)}</button></div></article>`;
+ }).join(''):'<div class="nf-crew-empty">No shared activity yet. Once your friends choose to share their completed runs and workouts, you can cheer them on here.</div>';
+}
+function renderSearch(){const box=$('nfSocialSearchResults');if(!box)return;box.innerHTML=state.search.length?state.search.map(p=>{const h=encodeURIComponent(p.handle);const status=p.status==='accepted'?'Already friends':p.status==='pending'?(p.direction==='incoming'?'Request received':'Request pending'):null;return `<div class="nf-social-row"><div><strong>${esc(p.display_name)}</strong></div><div class="nf-social-buttons">${status?`<span>${esc(status)}</span>`:`<button type="button" class="secondary" data-nf-social-invite="${h}">Add friend</button>`}</div></div>`}).join(''):'<p class="muted">No matching athletes. Try another name.</p>'}
+async function searchAthletes(){const q=String($('nfSocialSearchQuery')?.value||'').trim().replace(/^@/,'');const box=$('nfSocialSearchResults');if(!box)return;if(q.length<2){box.innerHTML='<p class="muted">Enter at least two letters.</p>';return}if(state.searching)return;state.searching=true;box.innerHTML='<p class="muted">Searching…</p>';try{const x=await rpc('nf_social_search',{p_query:q,p_limit:20});state.search=Array.isArray(x)?x:[];renderSearch()}catch(e){box.textContent=errorText(e)}finally{state.searching=false}}
+async function load(){status();if(!isSignedIn()||state.loading)return;state.loading=true;say('Updating your crew…');try{
+ await publishCard();
+ const c=client(), user=cloud().user;
+ const [st,score,feed,profile]=await Promise.all([
+ rpc('nf_social_state'),rpc('nf_social_leaderboard'),rpc('nf_social_feed',{p_limit:40}),
+ c.from('nf_social_profiles').select('share_activity').eq('user_id',user.id).maybeSingle()
+ ]);
+ state.profile=st?.profile||null;state.relationships=Array.isArray(st?.relationships)?st.relationships:[];state.scores=Array.isArray(score)?score:[];state.feed=Array.isArray(feed)?feed:[];state.sharing=!!profile?.data?.share_activity;
+ const toggle=$('nfSocialActivityShare');if(toggle){toggle.checked=state.sharing;toggle.disabled=false}
+ profileName();renderRelationships();renderScores();renderFeed();
+ const validHandles=[state.profile?.handle,...state.relationships.filter(r=>r.status==='accepted').map(r=>r.handle)].filter(Boolean);
+ if(!validHandles.includes(state.selected))state.selected=validHandles.find(h=>h!==state.profile?.handle)||validHandles[0]||null;
+ renderRail();if(state.selected)await openProfile(state.selected);
+ say('Your crew is up to date.');
+ }catch(e){say(errorText(e)+(/function|does not exist|schema cache|404/i.test(errorText(e))?' New Friends database functions may not be ready.':''),true)}finally{state.loading=false}}
+async function act(action,handle){if(action==='remove'&&!confirm('Remove this athlete from your friends?'))return;try{say('Updating friendship…');await rpc('nf_social_friend_action',{p_handle:handle,p_action:action});await load();if($('nfSocialSearchQuery')?.value.trim().length>=2)await searchAthletes()}catch(e){say(errorText(e),true)}}
+async function toggleLike(button){const key=button?.dataset.nfCrewLike,owner=button?.dataset.owner;if(!key||!owner||button.disabled)return;const next=button.getAttribute('aria-pressed')!=='true';button.disabled=true;try{await rpc('nf_social_toggle_like',{p_owner:owner,p_event_key:key,p_like:next});const p=state.feed.find(r=>r.owner_id===owner&&r.event_key===key);if(p){p.likes=Math.max(0,(Number(p.likes)||0)+(next?1:-1));p.liked=next}renderFeed()}catch(e){button.disabled=false;say(errorText(e),true)}}
+$('nfSocialRefresh')?.addEventListener('click',()=>load());
 $('nfSocialSearchButton')?.addEventListener('click',searchAthletes);
 $('nfSocialSearchQuery')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchAthletes()}});
-$('nfSocialMetric')?.addEventListener('change',e=>{state.metric=e.target.value;renderScores();});
-$('nfSocialBuildClose')?.addEventListener('click',()=>{$('nfSocialBuildPanel').hidden=true});
-document.addEventListener('click',e=>{const button=e.target.closest('[data-nf-social-action],[data-nf-social-build],[data-nf-social-invite]');if(!button)return;
- const handle=decodeURIComponent(button.dataset.handle||button.dataset.nfSocialBuild||button.dataset.nfSocialInvite||'');
- if(button.dataset.nfSocialInvite){(async()=>{try{message('Sending friend request…');await rpc('nf_social_send_request',{p_handle:handle});await load();await searchAthletes();message('Friend request sent.')}catch(e){message(errorText(e),true)}})();}else if(button.dataset.nfSocialBuild)viewBuild(handle);else act(button.dataset.nfSocialAction,handle);
+$('nfSocialMetric')?.addEventListener('change',e=>{state.metric=e.target.value;renderScores()});
+$('nfSocialActivityShare')?.addEventListener('change',async e=>{const enabled=!!e.target.checked;e.target.disabled=true;try{await rpc('nf_social_set_activity_sharing',{p_enabled:enabled});state.sharing=enabled;say(enabled?'Your completed activities are now visible to accepted friends.':'Your future activity feed is private to you.');await load()}catch(err){e.target.checked=!enabled;say(errorText(err),true)}finally{e.target.disabled=false}});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-nf-crew-profile],[data-nf-crew-like],[data-nf-social-action],[data-nf-social-invite]');if(!b||!$('friends')||$('friends').classList.contains('hidden'))return;
+ if(b.dataset.nfCrewProfile){openProfile(decodeURIComponent(b.dataset.nfCrewProfile));return}
+ if(b.dataset.nfCrewLike){toggleLike(b);return}
+ const handle=decodeURIComponent(b.dataset.handle||b.dataset.nfSocialInvite||'');
+ if(b.dataset.nfSocialInvite){(async()=>{try{say('Sending friend request…');await rpc('nf_social_send_request',{p_handle:handle});await load();await searchAthletes();say('Friend request sent.')}catch(e){say(errorText(e),true)}})();return}
+ if(b.dataset.nfSocialAction)act(b.dataset.nfSocialAction,handle);
 });
-document.querySelectorAll('[data-tab="friends"]').forEach(b=>b.addEventListener('click',()=>{showStatus();load()}));
-window.addEventListener('nf:social-auth-changed',()=>{showStatus();if(!$('friends').classList.contains('hidden'))load()});
-showStatus();
+document.querySelectorAll('[data-tab="friends"]').forEach(b=>b.addEventListener('click',()=>load()));
+window.addEventListener('nf:social-auth-changed',()=>{status();schedulePublish();if(!$('friends').classList.contains('hidden'))load()});
+window.addEventListener('nf:cloud-save-loaded',()=>{schedulePublish();if(!$('friends').classList.contains('hidden'))load()});
+window.addEventListener('nf:local-saved',schedulePublish);
+window.addEventListener('online',()=>{schedulePublish();if(!$('friends').classList.contains('hidden'))load()});
+window.addEventListener('nf:social-art-ready',()=>{if(state.card)renderProfile()});
+status();
 })();
 
 </script><script id="nf-tactile-motion-js">
@@ -8628,7 +8874,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
  }
  function ctx(){try{return window.nfSocialCloudContext?.()||null}catch(_){return null}}
  function consentKey(user){return 'yourpath.insights.auto.v2.memory.'+user}
- function cacheKey(user){return 'yourpath.insights.brief.v3.wholehealth.'+user}
+ function cacheKey(user){return 'yourpath.insights.brief.v4.friendvoice.'+user}
  function active(user){try{return localStorage.getItem(consentKey(user))==='yes'}catch(_){return false}}
  function fingerprint(payload){const str=JSON.stringify(payload),N=str.length;let h=2166136261;for(let i=0;i<N;i++)h=Math.imul(h^str.charCodeAt(i),16777619);return (h>>>0).toString(36)}
  function getCache(uid){try{return JSON.parse(localStorage.getItem(cacheKey(uid))||'null')}catch(_){return null}}
@@ -8640,11 +8886,11 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   const records=(memories.get(uid)||[]).filter(x=>x?.type==='review');
   const latest=records[records.length-1];
   const card=$('ypxContinuityCard');
-  if(continuity){card.hidden=false;$('ypxContinuityTitle').textContent='Since we last spoke';$('ypxContinuityBody').textContent=continuity;}
-  else if(latest){card.hidden=false;$('ypxContinuityTitle').textContent='Last time, we agreed to focus on…';$('ypxContinuityBody').textContent=String(latest.focus||latest.assessment||'Keep building consistent habits.').slice(0,260);}
+  if(continuity){card.hidden=false;$('ypxContinuityTitle').textContent='Since we last chatted';$('ypxContinuityBody').textContent=continuity;}
+  else if(latest){card.hidden=false;$('ypxContinuityTitle').textContent='Last time, we were working on…';$('ypxContinuityBody').textContent=String(latest.focus||latest.assessment||'Small steps that fit your week.').slice(0,260);}
   else card.hidden=true;
   const holder=$('ypxCoachingHistory');holder.hidden=!records.length;
-  $('ypxMemoryList').innerHTML=records.slice(-5).reverse().map(x=>'<div class="ypx-memory-entry"><small>'+esc(new Date(x.at).toLocaleDateString('en-AU',{day:'numeric',month:'short'}))+'</small><strong>'+esc(x.headline||'Your coaching check-in')+'</strong><p>'+esc(x.focus||x.note||'')+'</p></div>').join('');
+  $('ypxMemoryList').innerHTML=records.slice(-5).reverse().map(x=>'<div class="ypx-memory-entry"><small>'+esc(new Date(x.at).toLocaleDateString('en-AU',{day:'numeric',month:'short'}))+'</small><strong>'+esc(x.headline||'Our last check-in')+'</strong><p>'+esc(x.focus||x.note||'')+'</p></div>').join('');
  }
  async function loadMemory(uid,client,renew=false){
   if(!uid||!client||memoLoading.has(uid)||(!renew&&memoLoaded.has(uid)))return;
@@ -8655,7 +8901,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
    const history=Array.isArray(data?.timeline)?data.timeline.filter(x=>x&&typeof x==='object'&&typeof x.at==='string').slice(-8):[];
    if(ctx()?.user?.id!==uid)return;
    memories.set(uid,history);memoLoaded.add(uid);
-   const keepContinuity=(!$('ypxAIStory').hidden&&$('ypxContinuityTitle').textContent==='Since we last spoke')?$('ypxContinuityBody').textContent:'';
+   const keepContinuity=(!$('ypxAIStory').hidden&&$('ypxContinuityTitle').textContent==='Since we last chatted')?$('ypxContinuityBody').textContent:'';
    displayMemories(uid,keepContinuity);
   }catch(e){console.warn('Coaching memory could not be loaded',e);memoLoaded.add(uid)}
   finally{memoLoading.delete(uid);queue()}
@@ -8664,7 +8910,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
 
  function renderAI(r){
   $('ypxAIStory').hidden=false;$('ypxAINotice').hidden=true;
-  $('ypxAIHeadline').textContent=r.headline||'Here is where we are';
+  $('ypxAIHeadline').textContent=r.headline||'Here’s what I’m thinking';
   displayMemories(ctx()?.user?.id||'',String(r.continuity||'').slice(0,300));
   $('ypxAIAssessment').textContent=r.assessment||'';
   const steps=Array.isArray(r.nextSteps)?r.nextSteps:[];
@@ -8681,9 +8927,9 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   const stamp=fingerprint(metrics.payload),cache=getCache(user.id),now=Date.now();
   const fresh=cache?.fingerprint===stamp&&cache?.result&&now-cache.time<12*3600e3;
   if(!question&&!force&&fresh){renderAI(cache.result);state('COACH · READY');$('ypxFreshness').textContent='Analysed '+new Date(cache.time).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' · auto-updated';return}
-  if(!question&&!force&&cache&&now-cache.time<6*3600e3){renderAI(cache.result);state('COACH · RECENT');$('ypxFreshness').textContent='Recent briefing · refreshes when new evidence is ready';return}
+  if(!question&&!force&&cache&&now-cache.time<6*3600e3){renderAI(cache.result);state('COACH · RECENT');$('ypxFreshness').textContent='Last chat is still useful · I’ll check again when things change';return}
   busy=true;$('ypxAsk').disabled=true;$('ypxRefresh').disabled=true;
-  state('ANALYSING','busy');notice(question?'THE SYSTEM is reviewing your question and current signals…':'THE SYSTEM is considering your recovery, nutrition, strength, cardio and weight as one story…');
+  state('ANALYSING','busy');notice(question?'Thinking through what you told me…':'Looking at how training, food and recovery are fitting together for you…');
   const sentUser=user.id;
   const requestBody={consent:true,recoveryConsent:true,period:28,focus:'performance',question:question.slice(0,420),conversation:questionHistory.slice(-3),summary:metrics.payload};
   try{
@@ -8705,7 +8951,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   if(!canRead()){notice('Your activity is loading. Insights will appear when your data is ready.');return;}
   let metrics=null;try{metrics=computeSignals();draw(metrics)}catch(e){console.warn('Orbit Insights failed to read a signal',e);notice('Some training data could not be analysed. No records were changed.',true);return;}
   const cloud=ctx(),user=cloud?.user;
-  if(!user?.id){$('ypxAIConsent').hidden=true;state('SIGN IN TO SYNC');notice('Sign in under Profile & Cloud Sync to continue your private coaching story. Your performance signals still work offline.');$('ypxAIStory').hidden=true;return}
+  if(!user?.id){$('ypxAIConsent').hidden=true;state('SIGN IN TO SYNC');notice('Sign in under Profile & Cloud Sync to continue your private coaching story. Your recovery, nutrition, strength and cardio signals still work offline.');$('ypxAIStory').hidden=true;return}
   if(seenUser!==user.id){questionHistory=[];seenUser=user.id;$('ypxAnswer').hidden=true;$('ypxAIStory').hidden=true}
   if(!active(user.id)){$('ypxAIConsent').hidden=false;state('COACH · NOT ACTIVE');notice('Activate once to start your ongoing coaching story. THE SYSTEM only remembers after you approve.');$('ypxAIStory').hidden=true;return}
   $('ypxAIConsent').hidden=true;
