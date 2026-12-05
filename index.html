@@ -2207,6 +2207,18 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
 @media(max-width:650px){#friends .nf-crew-panel{padding:13px 11px;margin-bottom:12px;border-radius:17px}#friends .nf-crew-profile-layout{gap:7px;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr)}#friends .nf-crew-avatar-wrap,#friends .nf-crew-radar-wrap{padding:7px 4px;border-radius:12px}#friends .nf-crew-label{font-size:8px;margin-left:5px}#friends .nf-crew-identity h3{font-size:22px}#friends .nf-crew-rank strong{font-size:24px}#friends .nf-crew-rank{padding:5px 9px}#friends .nf-crew-radar-wrap svg{width:100%}#friends .nf-crew-post{padding:11px;grid-template-columns:39px minmax(0,1fr)}#friends .nf-crew-post-icon{height:39px;width:39px}}
 
 </style>
+<style id="nf-social-title-award-css">
+#friends .nf-crew-title-award{display:flex;gap:13px;align-items:flex-start;margin:0 0 13px;padding:14px 15px;border:1px solid rgba(198,166,104,.42);border-radius:17px;background:linear-gradient(115deg,rgba(79,68,44,.4),rgba(21,44,56,.94) 60%,rgba(19,42,52,.98));box-shadow:inset 0 1px rgba(251,223,166,.13)}
+#friends .nf-crew-title-emblem{width:43px;height:43px;flex:none;display:grid;place-items:center;border:1px solid rgba(242,204,129,.65);border-radius:13px;color:#ffdc93;font-size:25px;background:radial-gradient(circle at 35% 28%,rgba(236,185,85,.30),rgba(59,45,28,.18))}
+#friends .nf-crew-title-main{min-width:0;display:flex;flex-direction:column;gap:3px;line-height:1.4}
+#friends .nf-crew-title-kicker{font-size:10px;letter-spacing:.14em;color:#f6ce8a;font-weight:800}
+#friends .nf-crew-title-main>strong{font-size:clamp(18px,3.8vw,22px);line-height:1.18;color:#fff8df;letter-spacing:-.025em}
+#friends .nf-crew-title-how{color:#cde2e1;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+#friends .nf-crew-title-how>span{display:block;font-size:10px;color:#f3ce92;font-weight:800;letter-spacing:.02em;margin:4px 0 2px}
+#friends .nf-crew-title-main>small{font-size:11px;color:#b9c7c3;margin-top:3px}
+#friends .nf-crew-title-unset{margin:0 0 13px;padding:10px 13px;border:1px solid rgba(81,128,128,.3);border-radius:12px;color:#9ebfbd;font-size:12px;background:rgba(19,49,53,.32)}
+@media(max-width:430px){#friends .nf-crew-title-award{gap:10px;padding:12px}#friends .nf-crew-title-emblem{width:39px;height:39px}}
+</style>
 </head><body><div id="nfStartupSplash" role="status" aria-live="polite" aria-label="YOUR PATH loading">
  <div class="nf-startup-content">
   <div class="nf-startup-symbol" aria-hidden="true"><img src="./your-path-mark.svg" alt="" decoding="async"></div>
@@ -5275,6 +5287,12 @@ window.nfSyncSkillUnlocks=()=>{nfSkillUnlockCounts();nfCaptureEquipmentAchieveme
 /* Friends v3 public-safe character snapshot bridge.
    Runs inside the main private app closure so other athletes never receive raw save data. */
 window.nfSocialCharacterV3={
+ titleInfo(raw){
+  // Only the catalogue's public name and exact unlock requirement are exposed.
+  const id=String(raw||'').slice(0,80);
+  const def=nfTitlesCatalog.find(t=>t.id===id);
+  return def?{id,name:def.name,requirement:def.detail,secret:!!def.secretPath}:null;
+ },
  snapshot(){
   const gender=nfCharacterType(),rank=Math.max(0,Math.min(6,rankIndex()));
   const regular=gender==='female'?(db.nfFemaleEquipment||{}):(db.nfMaleEquipment||{});
@@ -5289,10 +5307,15 @@ window.nfSocialCharacterV3={
   }
   const p=power().map(row=>Math.round(Math.max(0,Math.min(100,Number(row[1])||0)))).slice(0,5);
   const auraColor=(db.nfAuraColorByCharacter||{})[gender]||'#70f0b1';
+  const equippedId=String(db.nfTitleRewardsV1?.equipped||'').slice(0,80);
+  const titleEarned=db.nfTitleRewardsV1?.earned?.[equippedId];
+  const verifiedTitle=titleEarned&&nfTitlesCatalog.some(t=>t.id===equippedId)?equippedId:'';
+  const earnedOn=verifiedTitle&&/^\d{4}-\d{2}-\d{2}$/.test(String(titleEarned.date||''))?titleEarned.date:null;
   return {rank_index:rank,character_gender:gender,radar:p,gear:{standard,selected,
    mastery:nfSelectedSecretItem('mastery',gender)||null,
-   aura:/^#[0-9a-f]{6}$/i.test(auraColor)?auraColor:'#70f0b1'},
-   equipped_title:String(db.nfTitleRewardsV1?.equipped||'').slice(0,80)};
+   aura:/^#[0-9a-f]{6}$/i.test(auraColor)?auraColor:'#70f0b1',
+   titleAward:verifiedTitle?{id:verifiedTitle,earnedOn}:null},
+   equipped_title:verifiedTitle};
  },
  avatar(profile){
   const gender=profile.character==='female'?'female':'male';
@@ -6450,10 +6473,18 @@ function renderProfile(){
  const area=$('nfSocialProfileCard');if(!area)return;
  const p=state.card;if(!p){area.innerHTML='<div class="nf-crew-empty">Pick a friend to see their rank, radar and outfit.</div>';return;}
  const has=p.has_snapshot===true,rank=Number.isInteger(Number(p.rank_index))?Math.min(6,Math.max(0,Number(p.rank_index))):null;
- const title=p.title?String(p.title).replace(/-/g,' '):'';
+ const titleId=String(p.title||'').slice(0,80);
+ const titleInfo=window.nfSocialCharacterV3?.titleInfo(titleId)||null;
+ const titleProof=p.gear?.titleAward?.id===titleId?p.gear.titleAward:null;
+ const earnedOn=/^\d{4}-\d{2}-\d{2}$/.test(String(titleProof?.earnedOn||''))?titleProof.earnedOn:null;
+ const earnedDate=earnedOn?new Date(earnedOn+'T12:00:00'):null;
+ const dateLabel=earnedDate&&!Number.isNaN(earnedDate.getTime())?earnedDate.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}):null;
+ const titlePanel=titleInfo?`<div class="nf-crew-title-award" aria-label="Equipped achievement title"><div class="nf-crew-title-emblem" aria-hidden="true">✦</div><div class="nf-crew-title-main"><span class="nf-crew-title-kicker">EQUIPPED TITLE${titleInfo.secret?' · SECRET PATH':''}</span><strong>${esc(titleInfo.name)}</strong><span class="nf-crew-title-how"><span>How they earned it</span>${esc(titleInfo.requirement)}</span>${dateLabel?`<small>Unlocked ${esc(dateLabel)}</small>`:''}</div></div>`:
+  `<div class="nf-crew-title-unset">${titleId?'Title details will appear after their next app update.':'No title equipped yet.'}</div>`;
  const radar=has?radarSvg(p.radar):'<div class="nf-crew-empty">Their radar will appear after their next app sync.</div>';
  const outfit=p.gear?.standard?window.nfSocialCharacterV3.avatar(p):'<div class="nf-crew-empty">Their outfit will appear after they next sync their character.</div>';
- area.innerHTML=`<div class="nf-crew-identity"><div><div class="nf-crew-eyebrow">ATHLETE PROFILE</div><h3>${esc(p.display_name||'Athlete')}</h3><small>${title?esc(title):'Current equipped character'}${p.sharing_activity?' · Shares activity':''}</small></div><div class="nf-crew-rank"><span>RANK</span><strong>${rank!==null?RANKS[rank]:'—'}</strong></div></div>
+ area.innerHTML=`<div class="nf-crew-identity"><div><div class="nf-crew-eyebrow">ATHLETE PROFILE</div><h3>${esc(p.display_name||'Athlete')}</h3><small>${p.sharing_activity?'Shares activity · ':''}Current equipment and achievements</small></div><div class="nf-crew-rank"><span>RANK</span><strong>${rank!==null?RANKS[rank]:'—'}</strong></div></div>
+  ${titlePanel}
   <div class="nf-crew-profile-layout"><div class="nf-crew-radar-wrap"><div class="nf-crew-label">Attribute radar</div>${radar}<div class="nf-crew-radar-note">Strength · Endurance · Discipline · Vitality · Athleticism</div></div>
   <div class="nf-crew-avatar-wrap"><div class="nf-crew-label">Equipped right now</div><div class="nf-crew-avatar">${outfit}</div><p class="nf-crew-outfit-label">${has?'Latest synced character and equipped gear':'Standard gear from their cloud save · additional outfits sync after they update'}</p></div></div>`;
 }
