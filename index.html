@@ -2524,6 +2524,27 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
 #insights .ypx-ai-ask{margin-top:18px}
 #insights .ypx-ai-ask label{font-size:12px}
 @media(max-width:620px){#insights .ypx-continuity{padding:12px}#insights .ypx-coach-head{align-items:start}#insights .ypx-ai-state{font-size:9px}}
+
+#insights .ypx-time-section{margin:18px 0;padding:clamp(14px,3vw,22px);border:1px solid #45616e;border-radius:15px;background:rgba(9,27,39,.65);min-width:0}
+#insights .ypx-time-section h3{margin:4px 0 8px;font-size:clamp(21px,4vw,27px);color:#f0fff9;letter-spacing:-.03em}
+#insights .ypx-time-kicker{font-size:10px;font-weight:850;letter-spacing:.14em;color:#a9c6d0}
+#insights .ypx-today{border-color:#70c4b4;background:linear-gradient(145deg,rgba(27,76,72,.35),rgba(9,27,39,.75))}
+#insights .ypx-today .ypx-time-kicker{color:#91e7c7}
+#insights .ypx-forward .ypx-time-kicker{color:#b9b7f4}
+#insights .ypx-time-window{font-size:11px;color:#b2c9d0;margin:0 0 13px;line-height:1.5}
+#insights .ypx-time-copy{color:#d6eee9;font-size:14px;line-height:1.7;white-space:pre-line;margin:10px 0}
+#insights .ypx-time-action{margin-top:14px;padding:13px;border-left:3px solid #83ddc7;border-radius:0 9px 9px 0;background:rgba(55,103,99,.22)}
+#insights .ypx-forward .ypx-time-action{border-left-color:#a9a9eb}
+#insights .ypx-time-action small{color:#b8dcd7;font-size:10px;font-weight:800;letter-spacing:.08em}
+#insights .ypx-time-action p{color:#edf9f4;font-size:14px;line-height:1.6;margin:7px 0 0;white-space:pre-line}
+#insights .ypx-recent-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+#insights .ypx-recent-tile{border:1px solid #496975;background:#122e3a;border-radius:10px;padding:10px;min-width:0;overflow-wrap:anywhere}
+#insights .ypx-recent-tile small{display:block;font-size:10px;color:#b5cdd2}
+#insights .ypx-recent-tile strong{display:block;color:#e6fff4;font-size:16px;margin:5px 0}
+#insights .ypx-recent-tile span{display:block;font-size:11px;color:#b8d1d6;line-height:1.45}
+#insights .ypx-forward-details{margin-top:16px}#insights .ypx-forward-details>summary{cursor:pointer}
+#insights [hidden]{display:none!important}
+@media(max-width:560px){#insights .ypx-recent-grid{grid-template-columns:1fr}#insights .ypx-time-section{padding:13px}#insights .ypx-forward-details .ypx-orbits{grid-template-columns:1fr}}
 </style>
 <main id="insights" class="hidden" aria-labelledby="ypInsightsTitle">
  <div class="ypx-shell">
@@ -2531,34 +2552,45 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
    <div class="ypx-hero-grid" aria-hidden="true"></div>
    <div class="ypx-eyebrow"><span class="ypx-emblem">✦</span> THE SYSTEM <span class="ypx-slash">/</span> BODY INTELLIGENCE <span class="ypx-live"><i></i> YOUR CHECK-IN</span></div>
    <h2 id="ypInsightsTitle">Your training.<br><em>Your real life.</em></h2>
-   <p class="ypx-subtitle">Tell me how things are going. I’ll look at your recovery, food, lifting and cardio together, then give you one clear thought for the week — without turning it into a report card.</p>
+   <p class="ypx-subtitle">Review your previous advice, get a practical check-in for today, and choose a focus for the next two weeks.</p>
    <div class="ypx-flow" aria-label="Four parts of your wellbeing"><span>RECOVER</span><b>→</b><span>FUEL</span><b>→</b><span>STRENGTHEN</span><b>→</b><span>ENDURE</span></div>
   </section>
 
   <section id="ypxCoach" class="panel ypx-coach" aria-labelledby="ypxCoachHeading">
-   <div class="ypx-coach-head"><div><div class="ypx-kicker">✦ THE SYSTEM / OUR CHECK-IN</div><h3 id="ypxCoachHeading">How are things going?</h3></div><div class="ypx-ai-state" id="ypxAIState"><span class="ypx-state-dot"></span> Waiting for data</div></div>
+   <div class="ypx-coach-head"><div><div class="ypx-kicker">✦ THE SYSTEM / OUR CHECK-IN</div><h3 id="ypxCoachHeading">Your coaching check-in</h3></div><div class="ypx-ai-state" id="ypxAIState"><span class="ypx-state-dot"></span> Waiting for data</div></div>
    <div id="ypxAIConsent" class="ypx-consent" hidden>
     <strong>Want some advice that actually fits your week?</strong>
-    <p>If you’re happy to share your summary trends, I can spot patterns across recovery, food, strength, cardio and weight, and remember the last thing we agreed to work on. I’ll keep up to eight short private coaching notes in your account. I won’t send individual meals or your full workout diary; you can turn this off or erase those notes in Privacy.</p>
+    <p>If you’re happy to share your summary trends, I can review your past three recorded days, look ahead two weeks, and remember the last thing we agreed to work on. I’ll keep up to eight short private coaching notes in your account. I won’t send individual meals or your full workout diary; you can turn this off or erase those notes in Privacy.</p>
     <button type="button" id="ypxAIActivate" class="ypx-primary">Start checking in <span>✦</span></button>
    </div>
-   <div id="ypxAINotice" class="ypx-notice" role="status" aria-live="polite">Getting a feel for your week…</div>
-   <div id="ypxContinuityCard" class="ypx-continuity" hidden>
-    <div class="ypx-continuity-overline"><span class="ypx-continuity-pulse">◉</span> LAST TIME WE CHATTED</div>
-    <strong id="ypxContinuityTitle">Here’s where we left off</strong>
-    <p id="ypxContinuityBody"></p>
-   </div>
-   <div id="ypxAIStory" class="ypx-story" hidden aria-live="polite">
-    <h4 id="ypxAIHeadline">Here’s what I’m thinking</h4><p id="ypxAIAssessment"></p>
-    <div class="ypx-focus-label">ONE THING I’D TRY THIS WEEK</div><div id="ypxAISteps" class="ypx-steps"></div>
-    <details class="ypx-supporting-evidence"><summary>What I’m basing this on <span>⌄</span></summary><div id="ypxAIFindings" class="ypx-findings"></div><p id="ypxAICaveat" class="ypx-caveat"></p></details>
-   </div>
-   <details id="ypxCoachingHistory" class="ypx-coaching-history" hidden><summary>OUR PAST CONVERSATIONS <span>⌄</span></summary><div id="ypxMemoryList" class="ypx-memory-list"></div></details>
-   <div class="ypx-ai-ask"><label for="ypxQuestion">Anything on your mind?</label><div class="ypx-question-row"><input id="ypxQuestion" maxlength="420" placeholder="I felt pretty flat after my run — any thoughts?" autocomplete="off"/><button type="button" id="ypxAsk" aria-label="Send question">↗</button></div><div id="ypxAnswer" class="ypx-answer" hidden></div></div>
-   <div class="ypx-coach-foot"><span id="ypxFreshness">Recovery · nutrition · strength · cardio · auto-updated</span><button type="button" id="ypxRefresh" title="Refresh AI briefing" aria-label="Refresh AI briefing">↻</button></div>
-  </section>
-
-  <section class="ypx-orbit-section panel" aria-labelledby="ypxSignalsHeading">
+   <div id="ypxAINotice" class="ypx-notice" role="status" aria-live="polite">Loading your coaching check-in…</div>
+   <section class="ypx-time-section ypx-previous" aria-labelledby="ypxPreviousHeading">
+    <div class="ypx-time-kicker">01 / YOUR LAST CHECK-IN</div><h3 id="ypxPreviousHeading">Previous advice</h3>
+    <p id="ypxPreviousEmpty" class="ypx-time-copy">No previous coaching advice loaded yet.</p>
+    <div id="ypxContinuityCard" class="ypx-continuity" hidden>
+     <div class="ypx-continuity-overline" id="ypxPreviousDate"></div>
+     <strong id="ypxContinuityTitle"></strong><p id="ypxContinuityBody"></p>
+     <p id="ypxPreviousFollowup" hidden></p>
+    </div>
+    <details id="ypxCoachingHistory" class="ypx-coaching-history" hidden><summary>EARLIER CHECK-INS <span>⌄</span></summary><div id="ypxMemoryList" class="ypx-memory-list"></div></details>
+   </section>
+   <section class="ypx-time-section ypx-today" aria-labelledby="ypxTodayHeading">
+    <div class="ypx-time-kicker">02 / RECENT ACTIVITY</div><h3 id="ypxTodayHeading">Today</h3>
+    <p class="ypx-time-window" id="ypxTodayWindow">Past three recorded days, including today</p>
+    <div class="ypx-recent-grid" id="ypxRecentGrid" aria-live="polite"></div>
+    <div id="ypxTodayLocal"><h4 id="ypxTodayLocalHeadline">Reading your recent activity…</h4><p class="ypx-time-copy" id="ypxTodayLocalCopy"></p><div class="ypx-time-action"><small>ONE THING TO DO TODAY · LOCAL GUIDANCE</small><p id="ypxTodayLocalAction"></p></div></div>
+    <div id="ypxAIStory" class="ypx-story" hidden aria-live="polite">
+     <h4 id="ypxAIHeadline"></h4><p id="ypxAIAssessment"></p><div class="ypx-time-action"><small>ONE THING TO DO TODAY</small><p id="ypxAISteps"></p></div>
+    </div>
+   </section>
+   <section class="ypx-time-section ypx-forward" aria-labelledby="ypxForwardHeading">
+    <div class="ypx-time-kicker">03 / NEXT 14 DAYS</div><h3 id="ypxForwardHeading">Going Forward</h3>
+    <p class="ypx-time-window">Last 28 complete days compared with the preceding 28</p>
+    <div id="ypxForwardLocal"><p class="ypx-time-copy" id="ypxForwardLocalCopy"></p><div class="ypx-time-action"><small>FORTNIGHT FOCUS · LOCAL GUIDANCE</small><p id="ypxForwardLocalAction"></p></div></div>
+    <div id="ypxForwardAI" class="ypx-story" hidden aria-live="polite"><h4 id="ypxForwardHeadline"></h4><p id="ypxForwardAssessment"></p><div class="ypx-time-action"><small>YOUR FORTNIGHT FOCUS</small><p id="ypxForwardAction"></p></div>
+     <details class="ypx-supporting-evidence"><summary>What I’m basing this on <span>⌄</span></summary><div id="ypxAIFindings" class="ypx-findings"></div><p id="ypxAICaveat" class="ypx-caveat"></p></details>
+    </div>
+    <details class="ypx-evidence ypx-forward-details"><summary><span>VIEW LONGER-TERM TRENDS</span><span>⌄</span></summary>  <section class="ypx-orbit-section panel" aria-labelledby="ypxSignalsHeading">
    <div class="ypx-orbit-section-head"><div class="ypx-kicker">◈ IF YOU WANT TO SEE THE NUMBERS</div><h3 id="ypxSignalsHeading">What I’m looking at behind the scenes</h3></div>
    <div class="ypx-orbits" aria-label="Recovery, nutrition, strength and cardio signals">
     <article class="ypx-orbit" id="ypxRecoveryCard">
@@ -2603,7 +2635,13 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
     <section class="ypi-actions"><div class="ypi-eyebrow">LOCAL DATA RECOMMENDATION</div><strong id="ypInsightsActionTitle"></strong><p id="ypInsightsActionText"></p><small id="ypInsightsMethodDetail"></small></section>
    </div>
   </details>
-  <details class="ypx-privacy"><summary>AI data use &amp; privacy</summary><p>With your authorisation, the AI receives aggregated logged training, nutrition, weight and Oura recovery values. YOUR PATH stores up to eight small coaching notes in a private per-athlete Supabase table so THE SYSTEM can follow up across signed-in devices; notes are not raw food or workout logs. The latest briefing is also cached locally to limit repeated AI use. No training or nutrition targets change automatically.</p><div class="ypx-privacy-actions"><button type="button" id="ypxAIDisable" class="ypx-quiet">Pause personal coaching</button><button type="button" id="ypxMemoryDelete" class="ypx-quiet ypx-delete-memory">Delete saved coaching memory</button></div><p class="ypx-privacy-status" id="ypxPrivacyStatus" role="status" aria-live="polite"></p><p>THE SYSTEM measures recorded trends; it cannot diagnose health, prove muscle or fat gain, or infer VO₂ max without validated measurements.</p></details>
+</details>
+   </section>
+   <div class="ypx-ai-ask"><label for="ypxQuestion">Anything on your mind?</label><div class="ypx-question-row"><input id="ypxQuestion" maxlength="420" placeholder="I felt pretty flat after my run — any thoughts?" autocomplete="off"/><button type="button" id="ypxAsk" aria-label="Send question">↗</button></div><div id="ypxAnswer" class="ypx-answer" hidden></div></div>
+   <div class="ypx-coach-foot"><span id="ypxFreshness">Recovery · nutrition · strength · cardio · auto-updated</span><button type="button" id="ypxRefresh" title="Refresh AI briefing" aria-label="Refresh AI briefing">↻</button></div>
+  </section>
+
+  <details class="ypx-privacy"><summary>AI data use &amp; privacy</summary><p>With your authorisation, the AI receives aggregated logged training, recent exercise names and set counts, approved session titles, nutrition, weight and Oura recovery values. YOUR PATH stores up to eight small coaching notes in a private per-athlete Supabase table so THE SYSTEM can follow up across signed-in devices; notes are not raw food or workout logs. The latest briefing is also cached locally to limit repeated AI use. No training or nutrition targets change automatically.</p><div class="ypx-privacy-actions"><button type="button" id="ypxAIDisable" class="ypx-quiet">Pause personal coaching</button><button type="button" id="ypxMemoryDelete" class="ypx-quiet ypx-delete-memory">Delete saved coaching memory</button></div><p class="ypx-privacy-status" id="ypxPrivacyStatus" role="status" aria-live="polite"></p><p>THE SYSTEM measures recorded trends; it cannot diagnose health, prove muscle or fat gain, or infer VO₂ max without validated measurements.</p></details>
  </div>
 </main>
 
@@ -8797,6 +8835,40 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   if(/overhead press|military press|strict press/.test(s))return 'Overhead press';
   return null;
  }
+ function computeRecent(source,now=date()){
+  const d=new Date(now+'T12:00:00');d.setDate(d.getDate()-2);
+  const from=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+  const within=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&x>=from&&x<=now;
+  const avg=xs=>xs.length?xs.reduce((a,b)=>a+b,0)/xs.length:null;
+  const sessions=new Set(),exerciseMap=new Map();let strengthSets=0,lowerBodySets=0,totalReps=0,todayStrength=0;
+  for(const w of Array.isArray(source.workouts)?source.workouts:[]){if(!within(w?.date)||!Array.isArray(w.sets))continue;
+   const sets=w.sets.filter(x=>num(x?.reps,1,1000)!==null&&num(x?.kg,0,1000)!==null);if(!sets.length)continue;
+   const key=[w.date,w.sessionId||w.id||w.name||w.day||'Strength'].join('|');if(sessions.has(key))continue;sessions.add(key);if(w.date===now)todayStrength++;
+   for(const set of sets){const name=String(set.exercise||'').trim().slice(0,75);strengthSets++;totalReps+=Number(set.reps);if(/squat|deadlift|lunge|leg press|leg curl|leg extension|hip thrust|calf|step.up|glute|hamstring/i.test(name))lowerBodySets++;if(name)exerciseMap.set(name,(exerciseMap.get(name)||0)+1);}
+  }
+  let cardioSessions=0,cardioMinutes=0,runKm=0,rideKm=0,todayCardio=0;const seen=new Set();
+  for(const a of Array.isArray(source.cardio)?source.cardio:[]){if(!within(a?.date)||!['run','cycle','walk','exercise'].includes(a.type))continue;const key=a.stravaId?'strava:'+a.stravaId:a.ouraId?'oura:'+a.ouraId:a.id?'id:'+a.id:[a.date,a.type,a.minutes,a.distance,a.startTime||''].join('|');if(seen.has(key))continue;seen.add(key);cardioSessions++;cardioMinutes+=num(a.minutes,0,4320)||0;if(a.date===now)todayCardio++;if(a.type==='run')runKm+=num(a.distance,0,250)||0;if(a.type==='cycle')rideKm+=num(a.distance,0,600)||0;}
+  const food=source.nfNutrition||{},groups=new Map();for(const e of Array.isArray(food.entries)?food.entries:[]){if(!within(e?.date))continue;const rows=groups.get(e.date)||[];rows.push(e);groups.set(e.date,rows);}
+  const kcal=[],protein=[];let partialToday=false,todayKcal=null,todayProtein=null,todayFoodEntries=0;
+  for(const [day,rows] of groups){const totals=rows.filter(x=>x.mode==='daily_total').sort((a,b)=>String(b.loggedAt||'').localeCompare(String(a.loggedAt||'')));const chosen=totals.length?[totals[0]]:rows;const full=(totals.length>0||food.completeDays?.[day]===true)&&chosen.every(x=>num(x.kcal,0,10000)!==null);if(day===now){partialToday=!full;todayFoodEntries=chosen.length;todayKcal=chosen.every(x=>num(x.kcal,0,10000)!==null)?chosen.reduce((a,x)=>a+Number(x.kcal),0):null;todayProtein=chosen.every(x=>num(x.protein,0,800)!==null)?chosen.reduce((a,x)=>a+Number(x.protein),0):null;}if(!full)continue;kcal.push(chosen.reduce((a,x)=>a+Number(x.kcal),0));if(chosen.every(x=>num(x.protein,0,800)!==null))protein.push(chosen.reduce((a,x)=>a+Number(x.protein),0));}
+  const recMap=new Map();for(const r of Object.values(source.ouraRecovery||{})){if(within(r?.date)&&[num(r.readiness,0,100),num(r.sleepHours,0,24)].some(x=>x!==null))recMap.set(r.date,r);}
+  const records=[...recMap.values()].sort((a,b)=>b.date.localeCompare(a.date)),ready=records.filter(x=>num(x.readiness,0,100)!==null),latest=ready[0];
+  const scheduledToday=[];try{const week=source.nfAIPlans?.[nfWeekMonday(now)];const item=week?.approved===true&&week.days?.find(x=>x.date===now);for(const a of item?.sessions||[]){if(!['strength','run','cycle'].includes(a.kind))continue;if(a.kind==='strength'&&todayStrength||a.kind!=='strength'&&(source.cardio||[]).some(c=>c.date===now&&c.type===a.kind))continue;scheduledToday.push({kind:a.kind,title:String(a.title||a.kind).slice(0,75),minutes:num(a.minutes,0,300)});}}catch(_){}
+  return {from,to:now,strengthSessions:sessions.size,strengthSets,lowerBodySets,totalReps,exercises:[...exerciseMap].sort((a,b)=>b[1]-a[1]).slice(0,7).map(([name,sets])=>({name,sets})),cardioSessions,cardioMinutes,runKm,rideKm,todayStrength,todayCardio,todayKcal,todayProtein,todayFoodEntries,nutrition:{loggedDays:groups.size,completeDays:kcal.length,partialToday,averageKcal:avg(kcal),proteinDays:protein.length,averageProteinG:avg(protein),calorieGoal:num(food.targets?.kcal,900,9000),proteinGoalG:num(food.targets?.protein,0,700)},recovery:{readingDays:records.length,readinessAvg:avg(ready.map(x=>Number(x.readiness))),latestReadiness:latest?Number(latest.readiness):null,latestDate:latest?.date||null,sleepAvgHours:avg(records.map(x=>num(x.sleepHours,0,24)).filter(x=>x!==null))},scheduledToday:scheduledToday.slice(0,3)};
+ }
+ window.ypxComputeRecent=computeRecent;
+ function drawRecent(x){
+  const r=x.recent72,n=r.nutrition,o=r.recovery;
+  $('ypxTodayWindow').textContent='Past three recorded calendar days · '+r.from+' to '+r.to+' (including today; not an exact 72-hour clock)';
+  const tiles=[['TRAINING',r.strengthSessions+' lift · '+r.cardioSessions+' cardio',r.strengthSets+' logged sets · '+fmt(r.cardioMinutes,0)+' cardio min'],['NUTRITION',n.completeDays+'/3 complete days',n.completeDays?fmt(n.averageKcal,0)+' kcal/day'+(n.proteinDays?' · '+fmt(n.averageProteinG,0)+' g protein':'')+(n.partialToday?' · today partial':''):(n.partialToday?'Today’s food log is partial':'No complete food totals')],['RECOVERY',o.latestReadiness===null?'No readiness reading':fmt(o.latestReadiness,0)+'/100',o.latestDate?'Oura · '+o.latestDate+(o.sleepAvgHours===null?'':' · '+fmt(o.sleepAvgHours,1)+' h avg sleep'):(o.sleepAvgHours===null?'Sync Oura for recent data':fmt(o.sleepAvgHours,1)+' h avg sleep')]];
+  $('ypxRecentGrid').innerHTML=tiles.map(t=>'<div class="ypx-recent-tile"><small>'+esc(t[0])+'</small><strong>'+esc(t[1])+'</strong><span>'+esc(t[2])+'</span></div>').join('');
+  const done=r.todayStrength+r.todayCardio,low=o.latestDate===r.to&&o.latestReadiness!==null&&o.latestReadiness<70;
+  $('ypxTodayLocalHeadline').textContent=low?'Make recovery the priority':done?'Build on what you’ve already done today':'Choose a manageable day';
+  $('ypxTodayLocalCopy').textContent=(r.strengthSessions+r.cardioSessions?'Your recent logs show '+r.strengthSessions+' strength and '+r.cardioSessions+' cardio session(s). ':'No completed training is recorded in this window. ')+(done?'You have already logged activity today. ':'')+(n.completeDays?'Food averages use complete days only. ':'Food intake is not known from complete logs. ')+(o.latestReadiness===null?'Recovery data is missing.':o.latestDate!==r.to?'The latest readiness reading is not from today.':'Today’s Oura readiness is '+o.latestReadiness+'/100.')+(r.scheduledToday.length?' Remaining approved plan: '+r.scheduledToday.map(a=>a.title).join(', ')+'.':'');
+  $('ypxTodayLocalAction').textContent=low?'Keep any remaining session easy if you feel fatigued; prioritise sleep and normal fuelling.':done?'Finish the day with regular meals, hydration and recovery rather than adding training just to meet a target.':n.completeDays===0?'Log your meals and complete the day’s food record when finished; check how you feel before deciding training intensity.':'Check how you feel and follow your planned session if recovered, keeping effort manageable.';
+  $('ypxForwardLocalCopy').textContent=x.signal;
+  $('ypxForwardLocalAction').textContent=!x.foodReliable?'Over the next fortnight, aim to complete your food log on most days so future advice has a reliable baseline.':x.readinessDiff!==null&&x.readinessDiff<=-8?'For the next two weeks, keep training manageable and track sleep and readiness to see whether recovery improves.':'Keep training consistent over the next two weeks and compare the same lifts, cardio workload and recovery readings before adding load.';
+ }
  function computeSignals(){
   if(!canRead())return null;
   const d=window.ypInsightsAnalyse(db,28),n=d.nutrition||{},c=d.cardio||{},l=d.lifts||{};
@@ -8869,11 +8941,11 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
    recovery:{ouraReadiness:oura?.readiness==null?null:num(oura.readiness,0,100),ouraSleepHours:oura?.sleepHours==null?null:num(oura.sleepHours,0,24),ouraAgeDays:oura?.age==null?null:num(oura.age,0,45),ouraFresh:!!oura?.fresh,readinessAverage7:num(readinessAverage,0,100),readinessCount7:recs.length,readinessPrevious7:num(priorReadinessAverage,0,100),readinessChangePoints:num(readinessDiff,-100,100),recentSleepAverage7:num(recentSleepAverage,0,24),hrvVsBaselinePercent:oura?.hrv&&oura?.hrvBaseline?num((oura.hrv/oura.hrvBaseline-1)*100,-90,300):null,restingHrAboveBaseline:oura?.restingHR&&oura?.hrBaseline?num(oura.restingHR-oura.hrBaseline,-80,80):null},
    weekly:(d.weekSeries||[]).slice(-6).map(x=>({week:x.week,cardioMinutes:x.cardio,strengthSessions:x.lifts,completeFoodDays:x.food}))
   };
-  return {d,oura,latestReady,readinessAverage,readinessDiff,recentSleepAverage,foodReliable,proteinReliable,foodCoverage,foodDays,proteinDays,proteinGap,calorieGap,readinessCount:recs.length,ratio,primaryLift,lifts,weightFresh,weightAge,weightKg,weeklyMin,cardioChange,runPace,signal,previous1RM,strengthChange,payload};
+  return {recent72:computeRecent(db,now),d,oura,latestReady,readinessAverage,readinessDiff,recentSleepAverage,foodReliable,proteinReliable,foodCoverage,foodDays,proteinDays,proteinGap,calorieGap,readinessCount:recs.length,ratio,primaryLift,lifts,weightFresh,weightAge,weightKg,weeklyMin,cardioChange,runPace,signal,previous1RM,strengthChange,payload};
  }
  window.ypxComputeSignals=computeSignals;
  function draw(signals){
-  const x=signals;if(!x)return;
+  const x=signals;if(!x)return;drawRecent(x);
   const recVal=x.latestReady;
   $('ypxRecoveryNumber').textContent=recVal===null?'—':String(Math.round(recVal));
   $('ypxRecoveryState').textContent=recVal===null?(x.oura?'Oura needs sync':'Connect Oura'):recVal>=85?'Ready for more':recVal>=70?'Steady recovery':'Recovery first';
@@ -8905,24 +8977,40 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
  }
  function ctx(){try{return window.nfSocialCloudContext?.()||null}catch(_){return null}}
  function consentKey(user){return 'yourpath.insights.auto.v2.memory.'+user}
- function cacheKey(user){return 'yourpath.insights.brief.v4.friendvoice.'+user}
+ function cacheKey(user){return 'yourpath.insights.brief.v5.threeviews.'+user}
+ function clearCache(user){localStorage.removeItem(cacheKey(user));localStorage.removeItem('yourpath.insights.brief.v4.friendvoice.'+user)}
  function active(user){try{return localStorage.getItem(consentKey(user))==='yes'}catch(_){return false}}
  function fingerprint(payload){const str=JSON.stringify(payload),N=str.length;let h=2166136261;for(let i=0;i<N;i++)h=Math.imul(h^str.charCodeAt(i),16777619);return (h>>>0).toString(36)}
  function getCache(uid){try{return JSON.parse(localStorage.getItem(cacheKey(uid))||'null')}catch(_){return null}}
  function setCache(uid,obj){try{localStorage.setItem(cacheKey(uid),JSON.stringify(obj))}catch(_){}}
- let busy=false,doneFor=null,questionHistory=[],seenUser=null,queued=false,earliestNext=0;
+ let busy=false,doneFor=null,questionHistory=[],seenUser=null,queued=false,earliestNext=0,failed=false;
+ // Use meaningful changes, rather than clock minutes, to trigger new coaching.
+ const dayPart=()=>{const h=new Date().getHours();return h<12?'morning':h<17?'afternoon':'evening'};
+ const coachStamp=m=>fingerprint({summary:m.payload,recent72:m.recent72,part:dayPart()});
+ const cooldown=20*60*1000,autoLimit=6;
+ const autoKey=uid=>'ypx-coach-auto-v2:'+uid;
+ function autoHistory(uid){try{const h=JSON.parse(localStorage.getItem(autoKey(uid))||'[]');return Array.isArray(h)?h.filter(t=>Number.isFinite(t)&&Date.now()-t<86400000&&t<=Date.now()):[]}catch(_){return []}}
+ function reserveAuto(uid){try{localStorage.setItem(autoKey(uid),JSON.stringify([...autoHistory(uid),Date.now()]))}catch(_){}}
+ function eligible(uid){const h=autoHistory(uid);return h.length<autoLimit&&(!h.length||Date.now()-h.at(-1)>=cooldown);}
+ function coachContext(r){const time=new Date().toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});const k=r.todayKcal===null?'?':Math.round(r.todayKcal),p=r.todayProtein===null?'?':Math.round(r.todayProtein);return `Local ${time}. Today logged: ${r.todayStrength} lift, ${r.todayCardio} cardio; food ${k} kcal, ${p}g protein (${r.todayFoodEntries?r.nutrition.partialToday?'partial':'complete':'no logs'}). Plan excludes logged matches. Advise for rest of today; missing logs unknown.`.slice(0,220);}
+
  const memories=new Map(),memoLoaded=new Set(),memoLoading=new Set();
  const recentReview=uid=>(memories.get(uid)||[]).filter(x=>x?.type==='review').slice(-1)[0]||null;
- function displayMemories(uid,continuity=''){
+ function displayMemories(uid,result=null){
   const records=(memories.get(uid)||[]).filter(x=>x?.type==='review');
-  const latest=records[records.length-1];
-  const card=$('ypxContinuityCard');
-  if(continuity){card.hidden=false;$('ypxContinuityTitle').textContent='Since we last chatted';$('ypxContinuityBody').textContent=continuity;}
-  else if(latest){card.hidden=false;$('ypxContinuityTitle').textContent='Last time, we were working on…';$('ypxContinuityBody').textContent=String(latest.focus||latest.assessment||'Small steps that fit your week.').slice(0,260);}
-  else card.hidden=true;
-  const holder=$('ypxCoachingHistory');holder.hidden=!records.length;
-  $('ypxMemoryList').innerHTML=records.slice(-5).reverse().map(x=>'<div class="ypx-memory-entry"><small>'+esc(new Date(x.at).toLocaleDateString('en-AU',{day:'numeric',month:'short'}))+'</small><strong>'+esc(x.headline||'Our last check-in')+'</strong><p>'+esc(x.focus||x.note||'')+'</p></div>').join('');
+  // The server returns the note that preceded this briefing, not the newly saved note.
+  const previous=result?result.previousAdvice:records.at(-1);
+  $('ypxContinuityCard').hidden=!previous;$('ypxPreviousEmpty').hidden=!!previous;
+  $('ypxPreviousEmpty').textContent='No earlier coaching check-in is available yet.';
+  if(previous){$('ypxPreviousDate').textContent=previous.at?new Date(previous.at).toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'}):'Previous check-in';$('ypxContinuityTitle').textContent=previous.headline||'Last time, we were working on…';$('ypxContinuityBody').textContent=[previous.assessment,previous.focus?'Focus: '+previous.focus:previous.note].filter(Boolean).join('\n\n');}
+  const follow=result?.continuity||'';$('ypxPreviousFollowup').hidden=!previous||!follow;$('ypxPreviousFollowup').textContent=follow;
+  const earlier=previous?.at?records.filter(x=>x.at<previous.at):[];
+  $('ypxCoachingHistory').hidden=!earlier.length;
+  $('ypxMemoryList').innerHTML=earlier.slice(-7).reverse().map(x=>'<div class="ypx-memory-entry"><small>'+esc(new Date(x.at).toLocaleDateString('en-AU',{day:'numeric',month:'short'}))+'</small><strong>'+esc(x.headline||'Earlier check-in')+'</strong><p>'+esc(x.focus||x.note||'')+'</p></div>').join('');
  }
+ let displayedResult=null;
+ function clearBrief(){displayedResult=null;$('ypxAIStory').hidden=true;$('ypxForwardAI').hidden=true;$('ypxTodayLocal').hidden=false;$('ypxForwardLocal').hidden=false;}
+ function renderPrior(uid){displayMemories(uid,displayedResult);}
  async function loadMemory(uid,client,renew=false){
   if(!uid||!client||memoLoading.has(uid)||(!renew&&memoLoaded.has(uid)))return;
   memoLoading.add(uid);
@@ -8932,22 +9020,19 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
    const history=Array.isArray(data?.timeline)?data.timeline.filter(x=>x&&typeof x==='object'&&typeof x.at==='string').slice(-8):[];
    if(ctx()?.user?.id!==uid)return;
    memories.set(uid,history);memoLoaded.add(uid);
-   const keepContinuity=(!$('ypxAIStory').hidden&&$('ypxContinuityTitle').textContent==='Since we last chatted')?$('ypxContinuityBody').textContent:'';
-   displayMemories(uid,keepContinuity);
+   renderPrior(uid);
   }catch(e){console.warn('Coaching memory could not be loaded',e);memoLoaded.add(uid)}
   finally{memoLoading.delete(uid);queue()}
  }
- function rememberedBrief(r){return r?{headline:r.headline||'Where we left off',assessment:r.assessment||'Your previous coaching note is ready. Your next assessment will refresh when due.',nextSteps:r.focus?[{title:'Our most recent focus',action:r.focus,why:'From our last check-in'}]:[],drivers:[],caveat:'Previous coaching note saved in your account. New evidence will be reviewed in your next check-in.'}:null;}
-
+ function isBrief(r){return r&&typeof r.today==='string'&&r.today.trim()&&typeof r.forward==='string'&&r.forward.trim()&&typeof r.todayAction==='string'&&typeof r.forwardAction==='string';}
  function renderAI(r){
-  $('ypxAIStory').hidden=false;$('ypxAINotice').hidden=true;
-  $('ypxAIHeadline').textContent=r.headline||'Here’s what I’m thinking';
-  displayMemories(ctx()?.user?.id||'',String(r.continuity||'').slice(0,300));
-  $('ypxAIAssessment').textContent=r.assessment||'';
-  const steps=Array.isArray(r.nextSteps)?r.nextSteps:[];
-  $('ypxAISteps').innerHTML=steps.slice(0,1).map((s,i)=>'<article class="ypx-step"><span class="ypx-step-index">'+(i+1)+'</span><div><strong>'+esc(s.title||'')+'</strong><p>'+esc(s.action||'')+'</p><small>'+esc(s.why||'')+'</small></div></article>').join('');
-  $('ypxAIFindings').innerHTML=(Array.isArray(r.drivers)?r.drivers:[]).slice(0,4).map(x=>'<span class="ypx-finding"><strong>'+esc(x.area||'')+':</strong>'+esc(x.finding||'')+'</span>').join('');
-  $('ypxAICaveat').textContent=r.caveat||'Patterns are associations, not proof of cause. This is not a medical diagnosis.';
+  if(!isBrief(r))return false;
+  displayedResult=r;$('ypxAIStory').hidden=false;$('ypxForwardAI').hidden=false;$('ypxTodayLocal').hidden=true;$('ypxForwardLocal').hidden=true;$('ypxAINotice').hidden=true;
+  $('ypxAIHeadline').textContent=r.todayHeadline||'Your check-in for today';$('ypxAIAssessment').textContent=r.today;$('ypxAISteps').textContent=r.todayAction;
+  $('ypxForwardHeadline').textContent=r.forwardHeadline||'Your next two weeks';$('ypxForwardAssessment').textContent=r.forward;$('ypxForwardAction').textContent=r.forwardAction;
+  renderPrior(ctx()?.user?.id||'');
+  $('ypxAIFindings').innerHTML=(Array.isArray(r.drivers)?r.drivers:[]).slice(0,4).map(x=>'<span class="ypx-finding"><strong>'+esc(x.area||'')+':</strong> '+esc(x.finding||'')+'</span>').join('');
+  $('ypxAICaveat').textContent=r.caveat||'Patterns are associations, not proof of cause. This is not a medical diagnosis.';return true;
  }
  async function requestAI(question='',force=false){
   if(busy||Date.now()<earliestNext&&!force)return;
@@ -8955,26 +9040,28 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   if(!user?.id||!client)return;
   if(!active(user.id))return;
   const metrics=computeSignals();if(!metrics)return;
-  const stamp=fingerprint(metrics.payload),cache=getCache(user.id),now=Date.now();
-  const fresh=cache?.fingerprint===stamp&&cache?.result&&now-cache.time<12*3600e3;
-  if(!question&&!force&&fresh){renderAI(cache.result);state('COACH · READY');$('ypxFreshness').textContent='Analysed '+new Date(cache.time).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' · auto-updated';return}
-  if(!question&&!force&&cache&&now-cache.time<6*3600e3){renderAI(cache.result);state('COACH · RECENT');$('ypxFreshness').textContent='Last chat is still useful · I’ll check again when things change';return}
+  const stamp=coachStamp(metrics),cache=getCache(user.id),now=Date.now();
+  const fresh=cache?.day===date()&&cache?.fingerprint===stamp&&isBrief(cache.result)&&now-cache.time<12*3600e3;
+  if(!question&&!force&&fresh){failed=false;renderAI(cache.result);state('COACH · READY');$('ypxFreshness').textContent='Analysed '+new Date(cache.time).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' · auto-updated';return}
+  if(!question&&!force&&!eligible(user.id))return;
+  if(!question&&!force)reserveAuto(user.id);
+  failed=false;
   busy=true;$('ypxAsk').disabled=true;$('ypxRefresh').disabled=true;
-  state('ANALYSING','busy');notice(question?'Thinking through what you told me…':'Looking at how training, food and recovery are fitting together for you…');
+  state('ANALYSING','busy');notice(question?'Thinking through what you told me…':'Reviewing the past three days and your longer-term trends…');
   const sentUser=user.id;
-  const requestBody={consent:true,recoveryConsent:true,period:28,focus:'performance',question:question.slice(0,420),conversation:questionHistory.slice(-3),summary:metrics.payload};
+  const requestBody={consent:true,recoveryConsent:true,period:28,focus:'performance',question:question.slice(0,420),conversation:questionHistory.slice(-3),summary:metrics.payload,recent72:metrics.recent72,context:coachContext(metrics.recent72)};
   try{
    const {data,error}=await client.functions.invoke('nextform-insights-coach',{body:requestBody});
    if(error){let details=null;try{details=await error.context?.clone()?.json()}catch(_){}throw new Error(details?.error||error.message||'Your AI connection is currently unavailable.')}
    if(data?.error)throw new Error(data.error);
-   if(typeof data?.assessment!=='string')throw new Error('The AI response was incomplete.');
+   if(!isBrief(data))throw new Error('The AI response did not contain both new coaching sections. Local guidance remains available.');
    if(ctx()?.user?.id!==sentUser||!active(sentUser))return;
-   doneFor=stamp;state(data.memoryStored?'COACH · REMEMBERING':'COACH · READY');
+   failed=false;doneFor=stamp;state(data.memoryStored?'COACH · REMEMBERING':'COACH · READY');
    $('ypxFreshness').textContent='Checked in '+new Date().toLocaleString('en-AU',{hour:'numeric',minute:'2-digit'})+(data.memoryStored?' · remembered across devices':' · could not save memory');
    if(question){$('ypxAnswer').hidden=false;$('ypxAnswer').textContent=data.answer||data.assessment;questionHistory.push({question:question.slice(0,240),answer:String(data.answer||data.assessment).slice(0,450)});questionHistory=questionHistory.slice(-3);$('ypxQuestion').value='';}
-   else{renderAI(data);setCache(sentUser,{fingerprint:stamp,result:data,time:Date.now()});}
+   else{renderAI(data);setCache(sentUser,{fingerprint:stamp,result:data,time:Date.now(),day:metrics.recent72.to});}
    if(data.memoryStored)loadMemory(sentUser,client,true);
-  }catch(e){if(ctx()?.user?.id!==sentUser)return;state('AI · OFFLINE','error');notice((e?.message||'AI temporarily unavailable.')+' Live performance signals above continue to work.',true);earliestNext=Date.now()+90*1000}
+  }catch(e){if(ctx()?.user?.id!==sentUser)return;failed=true;clearBrief();renderPrior(sentUser);state('AI · OFFLINE','error');notice((e?.message||'AI temporarily unavailable.')+' Showing local guidance until the next successful AI check-in.',true);$('ypxFreshness').textContent='Local fallback · AI unavailable';earliestNext=Date.now()+(/limit|429/i.test(e?.message||'')?60*60*1000:5*60*1000)}
   finally{busy=false;$('ypxAsk').disabled=false;$('ypxRefresh').disabled=false}
  }
  function refresh(trigger=false){
@@ -8982,33 +9069,33 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   if(!canRead()){notice('Your activity is loading. Insights will appear when your data is ready.');return;}
   let metrics=null;try{metrics=computeSignals();draw(metrics)}catch(e){console.warn('Orbit Insights failed to read a signal',e);notice('Some training data could not be analysed. No records were changed.',true);return;}
   const cloud=ctx(),user=cloud?.user;
-  if(!user?.id){$('ypxAIConsent').hidden=true;state('SIGN IN TO SYNC');notice('Sign in under Profile & Cloud Sync to continue your private coaching story. Your recovery, nutrition, strength and cardio signals still work offline.');$('ypxAIStory').hidden=true;return}
-  if(seenUser!==user.id){questionHistory=[];seenUser=user.id;$('ypxAnswer').hidden=true;$('ypxAIStory').hidden=true}
-  if(!active(user.id)){$('ypxAIConsent').hidden=false;state('COACH · NOT ACTIVE');notice('Activate once to start your ongoing coaching story. THE SYSTEM only remembers after you approve.');$('ypxAIStory').hidden=true;return}
+  if(!user?.id){seenUser=null;doneFor=null;questionHistory=[];clearBrief();displayMemories('');$('ypxAnswer').hidden=true;$('ypxAIConsent').hidden=true;state('SIGN IN TO SYNC');notice('Sign in under Profile & Cloud Sync for private coaching. Local guidance and recorded trends remain available.');return}
+  if(seenUser!==user.id){questionHistory=[];seenUser=user.id;doneFor=null;earliestNext=0;failed=false;$('ypxAnswer').hidden=true;clearBrief();displayMemories(user.id)}
+  if(!active(user.id)){$('ypxAIConsent').hidden=false;state('COACH · NOT ACTIVE');notice('Activate once to start your ongoing coaching story. Local guidance remains available.');clearBrief();if(!memoLoaded.has(user.id)&&!memoLoading.has(user.id))loadMemory(user.id,cloud.client);renderPrior(user.id);return}
   $('ypxAIConsent').hidden=true;
   if(!memoLoaded.has(user.id)){if(!memoLoading.has(user.id))loadMemory(user.id,cloud.client);state('RECALLING YOUR HISTORY','busy');notice('Retrieving your last check-in…');return;}
-  const cached=getCache(user.id),prior=recentReview(user.id);
-  if(cached?.result&&$('ypxAIStory').hidden){renderAI(cached.result);state('COACH · READY')}
-  else if(!cached?.result&&prior&&$('ypxAIStory').hidden){renderAI(rememberedBrief(prior));state('COACH · REMEMBERED');$('ypxFreshness').textContent='Last check-in · '+new Date(prior.at).toLocaleDateString('en-AU',{day:'numeric',month:'short'})}
-  const fp=fingerprint(metrics.payload),now=Date.now();
-  const lastReviewTime=prior?Date.parse(prior.at):0;
-  const lastReviewRecent=Number.isFinite(lastReviewTime)&&lastReviewTime>0&&now-lastReviewTime<6*3600e3;
-  const cacheRecent=cached?.time&&now-cached.time<6*3600e3;
-  // New version: one refreshed whole-health review even when an older strength-first check-in exists.
-  if(trigger||(!busy&&!cacheRecent&&fp!==doneFor&&(!lastReviewRecent||!cached?.result)))requestAI();
-  else if(cached?.result){state('COACH · READY');$('ypxFreshness').textContent='Last check-in '+new Date(cached.time).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
-  else if(prior){state('COACH · REMEMBERED');$('ypxAINotice').hidden=true;}
+  const cached=getCache(user.id),now=Date.now(),fp=coachStamp(metrics);
+  const sameDay=cached?.day===date()&&isBrief(cached.result),current=sameDay&&cached.fingerprint===fp&&now-cached.time<12*3600e3;
+  if(busy)return;
+  if(!failed&&sameDay){if(!displayedResult||$('ypxAIStory').hidden)renderAI(cached.result);$('ypxFreshness').textContent='Last AI check-in '+new Date(cached.time).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+(current?'':' · awaiting updated check-in');}
+  else{clearBrief();renderPrior(user.id);$('ypxFreshness').textContent=failed?'Local fallback · AI unavailable':'Local guidance · awaiting first AI check-in today';}
+  if(!current&&now>=earliestNext&&eligible(user.id)){requestAI();return;}
+  if(failed)return;
+  if(current){state('COACH · READY');$('ypxAINotice').hidden=true;}
+  else {state(sameDay?'COACH · LAST CHECK-IN':'LOCAL GUIDANCE');notice(autoHistory(user.id).length>=autoLimit?'Automatic check-ins are paused to reserve capacity for your questions. Tap refresh if needed.':'New context is available. I’ll update when the next automatic check-in is due; tap refresh for an immediate review.');}
+
+
  }
  function queue(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})}
  $('ypxAIActivate').addEventListener('click',()=>{const user=ctx()?.user?.id;if(!user)return;try{localStorage.setItem(consentKey(user),'yes')}catch(_){notice('Your browser is blocking local preferences.',true);return}refresh(true)});
- $('ypxAIDisable').addEventListener('click',()=>{const user=ctx()?.user?.id;if(!user)return;try{localStorage.removeItem(consentKey(user));localStorage.removeItem(cacheKey(user))}catch(_){}doneFor=null;$('ypxPrivacyStatus').textContent='Coaching paused. Your previous private notes remain available until you delete them.';refresh()});
+ $('ypxAIDisable').addEventListener('click',()=>{const user=ctx()?.user?.id;if(!user)return;try{localStorage.removeItem(consentKey(user));clearCache(user)}catch(_){}doneFor=null;$('ypxPrivacyStatus').textContent='Coaching paused. Your previous private notes remain available until you delete them.';refresh()});
  $('ypxMemoryDelete').addEventListener('click',async()=>{
   const cloud=ctx(),uid=cloud?.user?.id;if(!uid||!cloud.client){$('ypxPrivacyStatus').textContent='Sign in to delete saved notes.';return;}
   if(busy){$('ypxPrivacyStatus').textContent='Finish the current AI reply before deleting your memory.';return;}
   if(!window.confirm('Permanently delete your saved THE SYSTEM coaching notes across devices? This cannot be undone.'))return;
   const button=$('ypxMemoryDelete');button.disabled=true;$('ypxPrivacyStatus').textContent='Deleting saved notes…';
   try{const {error}=await cloud.client.from('nf_ai_coach_memory').delete().eq('user_id',uid);if(error)throw error;
-    memories.delete(uid);memoLoaded.delete(uid);try{localStorage.removeItem(consentKey(uid));localStorage.removeItem(cacheKey(uid))}catch(_){}
+    memories.delete(uid);memoLoaded.delete(uid);try{localStorage.removeItem(consentKey(uid));clearCache(uid)}catch(_){}
     doneFor=null;questionHistory=[];$('ypxAIStory').hidden=true;$('ypxAnswer').hidden=true;$('ypxCoachingHistory').hidden=true;$('ypxContinuityCard').hidden=true;
     $('ypxPrivacyStatus').textContent='Saved coaching memory deleted. Automatic AI is paused; activate again if you want to restart.';
     refresh();
@@ -9020,6 +9107,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
  $('ypxQuestion').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ypxAsk').click()}});
  document.querySelectorAll('[data-nf-menu="insights"],[data-tab="insights"]').forEach(b=>b.addEventListener('click',()=>setTimeout(queue,50)));
  window.addEventListener('nf:cloud-save-loaded',()=>setTimeout(queue,80));window.addEventListener('nf:oura-synced',()=>setTimeout(queue,70));window.addEventListener('nf:local-saved',()=>setTimeout(queue,150));
+ window.addEventListener('focus',queue);window.addEventListener('online',queue);document.addEventListener('visibilitychange',()=>{if(!document.hidden)queue()});setInterval(()=>{if(!document.hidden&&!root.classList.contains('hidden'))queue()},60000);
  new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['class']});
  if(!root.classList.contains('hidden'))queue();
 })();
