@@ -2219,6 +2219,23 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
 #friends .nf-crew-title-unset{margin:0 0 13px;padding:10px 13px;border:1px solid rgba(81,128,128,.3);border-radius:12px;color:#9ebfbd;font-size:12px;background:rgba(19,49,53,.32)}
 @media(max-width:430px){#friends .nf-crew-title-award{gap:10px;padding:12px}#friends .nf-crew-title-emblem{width:39px;height:39px}}
 </style>
+<style id="nf-apple-nutrition-layout">
+#nfNutritionInputPanel [hidden]{display:none!important}
+#nfNutritionInputPanel .nf-apple-food-status{display:flex;align-items:center;gap:10px;min-width:0}
+#nfNutritionInputPanel .nf-apple-food-status svg{flex:none;color:#e98da1}
+#nfNutritionInputPanel .nf-apple-food-copy{flex:1;min-width:0;overflow-wrap:anywhere}
+#nfNutritionInputPanel .nf-apple-food-copy strong{display:block;font-size:14px;line-height:1.35}
+#nfNutritionInputPanel .nf-apple-food-copy small,#nfNutritionFallbackSummary small{display:block;color:var(--nf-muted,#a6b3c5);font-size:12px;margin-top:3px;line-height:1.4}
+#nfAppleFoodSync{font-size:12px;white-space:nowrap;padding:7px 10px;flex:none}
+#nfNutritionFallbackSummary{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;cursor:pointer;padding:12px 0 0;margin-top:12px;border-top:1px solid var(--nf-line,rgba(140,160,185,.22));font-size:14px}
+#nfNutritionFallbackSummary::-webkit-details-marker,#nfAppleNutrition>details>summary::-webkit-details-marker{display:none}
+#nfNutritionFallback[open] .nf-apple-chevron{transform:rotate(180deg)}
+#nfNutritionFallback .nf-nutro-manual-body{margin-top:12px}
+#nfNutritionFallback .nf-nutro-manual-entries{margin-top:18px;padding-top:12px;border-top:1px solid var(--nf-line,rgba(140,160,185,.22))}
+#nfAppleManualHelp{margin-top:10px}
+#nfAppleNutrition{margin-top:12px}
+@media(max-width:360px){#nfNutritionInputPanel .nf-apple-food-status{flex-wrap:wrap}#nfAppleFoodSync{margin-left:auto}}
+</style>
 </head><body><div id="nfStartupSplash" role="status" aria-live="polite" aria-label="YOUR PATH loading">
  <div class="nf-startup-content">
   <div class="nf-startup-symbol" aria-hidden="true"><img src="./your-path-mark.svg" alt="" decoding="async"></div>
@@ -2286,7 +2303,7 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
       <div class="nf-menu-group"><div class="nf-menu-section-heading">GETTING STARTED</div><button class="nf-menu-link" data-nf-menu="tour" type="button"><span class="nf-menu-glyph">?</span><span><strong>Quick app walkthrough</strong><small>See the 5 essentials of YOUR PATH</small></span><span class="nf-menu-arrow">›</span></button></div>
       <div class="nf-menu-group"><div class="nf-menu-section-heading">PREFERENCES &amp; ACCOUNT</div>
         <label class="nf-menu-preference"><span><strong>Simple view</strong><small>Show only essentials by default</small></span><input type="checkbox" id="nfSimpleMode" checked aria-label="Use simplified view"></label>
-        <button class="nf-menu-link" data-nf-menu="integrations" type="button"><span class="nf-menu-glyph">↗</span><span><strong>Connect Strava &amp; Oura</strong><small>Optional activity and recovery sync</small></span><span class="nf-menu-arrow">›</span></button>
+        <button class="nf-menu-link" data-nf-menu="integrations" type="button"><span class="nf-menu-glyph">↗</span><span><strong>Integrations</strong><small>Strava, Oura &amp; Apple Health</small></span><span class="nf-menu-arrow">›</span></button>
         <button class="nf-menu-link" data-nf-menu="settings" type="button"><span class="nf-menu-glyph">⚙</span><span><strong>Settings &amp; integrations</strong><small>Account, cloud sync and appearance</small></span><span class="nf-menu-arrow">›</span></button>
         <button class="nf-menu-link" data-nf-menu="datahealth" type="button"><span class="nf-menu-glyph">▤</span><span><strong>Sync &amp; Data Health</strong><small>Duplicate checks, backups and recovery</small></span><span class="nf-menu-arrow">›</span></button>
         <button class="nf-menu-link" data-nf-menu="backup" type="button"><span class="nf-menu-glyph">↓</span><span><strong>Export save backup</strong><small>Download a copy of your progress</small></span><span class="nf-menu-arrow">›</span></button>
@@ -2332,18 +2349,17 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
   <p class="nf-nutro-help" id="nfNutritionProteinQuestStatus" aria-live="polite">Protein quest: your logged protein counts automatically toward today's daily quest.</p>
   <p class="nf-nutro-help">Estimates are approximate. Nutrition-app screenshots showing an entire day are recorded as a single daily summary to avoid double-counting individual meals.</p>
  </section>
- <section class="panel" id="nfAppleNutrition" aria-label="Apple Health nutrition">
-  <details>
-   <summary style="cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" style="flex:none;color:#e98da1"><path d="M18 30S4 22 4 13a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 9-14 17-14 17Z"/><path d="M8 18h6l2-5 4 10 2-5h6"/></svg><span style="flex:1"><strong>Apple Health</strong><small style="display:block;opacity:.7;font-size:12px" id="nfAppleConnection">Not connected</small></span><span aria-hidden="true">⌄</span></summary>
-   <p class="muted" style="font-size:13px">Sync today's nutrition when you leave Lifesum, or import yesterday's final totals via Apple Shortcuts. Existing manual entries stay as they are.</p>
-   <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="nfAppleCreate" class="primary">Connect Apple Health</button><button type="button" id="nfAppleSync" class="secondary">Sync now</button><button type="button" id="nfAppleRevoke" class="secondary" disabled>Disconnect</button></div>
-   <p id="nfAppleLast" class="muted" style="font-size:12px">No nutrition received yet.</p>
-   <div id="nfAppleTokenArea" hidden><label for="nfAppleToken">Private connection token · shown only now</label><input id="nfAppleToken" type="password" readonly autocomplete="off" spellcheck="false" style="width:100%"><button type="button" id="nfAppleCopy" class="secondary">Copy token</button><p class="muted" style="font-size:12px">Keep this private. Anyone with the token can submit nutrition to your account until you disconnect or replace it.</p></div>
-   <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Shortcut setup</summary><p class="muted">In Shortcuts, find today's Dietary Energy, Protein, Carbohydrates and Total Fat from Lifesum only. Sum energy in kcal (divide cal by 1,000 if needed) and macros in grams. If calories are missing, stop; leave unavailable macros blank. Format the date as yyyy-MM-dd. Retain a separate yesterday shortcut for final totals.</p><label for="nfAppleURL">POST import URL</label><input id="nfAppleURL" readonly type="text" style="width:100%"><button type="button" id="nfAppleCopyURL" class="secondary">Copy URL</button><p class="muted">Get Contents of URL → POST → Headers: x-ascension-token = your private token. JSON body: date, kcal, protein, carbs, fat. Use a single nutrition source to avoid duplicates. Run once while unlocked. Automate the live Shortcut when Lifesum is closed, and run the yesterday Shortcut each morning as a backup.</p></details>
-   <p id="nfAppleMessage" role="status" aria-live="polite" style="font-size:12px;overflow-wrap:anywhere"></p>
-  </details>
- </section>
- <section class="panel">
+
+ <section class="panel" id="nfNutritionInputPanel">
+  <div id="nfAppleFoodStatus" hidden aria-live="polite" class="nf-apple-food-status">
+   <svg aria-hidden="true" width="30" height="30" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 30S4 22 4 13a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 9-14 17-14 17Z"/><path d="M8 18h6l2-5 4 10 2-5h6"/></svg>
+   <div class="nf-apple-food-copy"><strong id="nfAppleFoodTitle">Food imported from Apple Health</strong><small id="nfAppleFoodDetail">Waiting for nutrition data for this date.</small></div>
+   <button type="button" class="secondary" id="nfAppleFoodSync" aria-label="Refresh imported Apple Health nutrition">Sync now</button>
+  </div>
+  <details id="nfNutritionFallback" open>
+   <summary id="nfNutritionFallbackSummary" hidden><span><strong>Edit nutrition manually</strong><small>Use if an import is missing or incorrect</small></span><span class="nf-apple-chevron" aria-hidden="true">⌄</span></summary>
+   <div id="nfAppleManualHelp" hidden><p class="nf-nutro-help">Manual corrections take priority over automatic imports for this date, so later syncs will not overwrite your correction.</p><button type="button" class="secondary" id="nfNutritionEditDay">Edit daily totals</button></div>
+ <div class="nf-nutro-manual-body">
   <div class="tag">ADD FOOD / CHATGPT ESTIMATE</div><h2>Log what you ate</h2>
   <div class="nf-nutro-fields" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="nf-nutro-field"><label for="nfNutritionLogDate">Date eaten</label><input id="nfNutritionLogDate" type="date"></div><div class="nf-nutro-field"><label for="nfNutritionMode">What are you logging?</label><select id="nfNutritionMode"><option value="auto" selected>Auto-detect (recommended)</option><option value="daily_total">Full-day summary — top of screenshot</option><option value="meal">One meal or food photo</option></select></div></div>
   <p class="nf-nutro-help" style="margin:-2px 0 10px">For screenshots showing both daily totals and meals, YOUR PATH will read the <strong>Consumed</strong> calories and macro totals at the top — not the individual meals, goal or over-goal figure.</p>
@@ -2357,6 +2373,9 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
    <div class="nf-nutro-fields"><div class="nf-nutro-field"><label for="nfNutritionReviewKcal">Calories (kcal)</label><input type="number" min="0" max="10000" step="1" id="nfNutritionReviewKcal"></div><div class="nf-nutro-field"><label for="nfNutritionReviewProtein">Protein (g)</label><input type="number" min="0" max="10000" step="0.1" id="nfNutritionReviewProtein"></div><div class="nf-nutro-field"><label for="nfNutritionReviewCarbs">Carbs (g)</label><input type="number" min="0" max="10000" step="0.1" id="nfNutritionReviewCarbs"></div><div class="nf-nutro-field"><label for="nfNutritionReviewFat">Fat (g)</label><input type="number" min="0" max="10000" step="0.1" id="nfNutritionReviewFat"></div></div>
    <p id="nfNutritionSourceHint" class="nf-nutro-review-source" role="status"></p><p id="nfNutritionReviewNotes" class="nf-nutro-help"></p><div class="nf-nutro-actions"><button class="primary" id="nfNutritionSaveEntry" type="button">Save reviewed entry</button><button class="secondary" id="nfNutritionReviewCancel" type="button">Discard</button></div>
   </div>
+ </div>
+   <div class="nf-nutro-manual-entries"><div class="tag">THIS DAY / LOGGED FOOD</div><h3>Entries</h3><div id="nfNutritionEntries"></div></div>
+  </details>
  </section>
 <section class="panel" id="nfNutritionIntelligence" aria-label="Nutrition Intelligence">
  <div class="tag">THE SYSTEM / NUTRITION INTELLIGENCE</div>
@@ -2390,7 +2409,7 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
 </section>
 
 
- <section class="panel"><div class="tag">THIS DAY / LOGGED FOOD</div><h2>Entries</h2><div id="nfNutritionEntries"></div></section>
+
  <section class="panel"><details><summary><strong>Set personal calorie and macro targets</strong></summary><p class="nf-nutro-help">Optional targets only; leave any blank to use the app default. Your protein target is also used to automatically complete today's protein Daily Quest when your logged food reaches it.</p><div class="nf-nutro-fields"><div class="nf-nutro-field"><label for="nfNutritionGoalKcal">Calories</label><input id="nfNutritionGoalKcal" type="number" min="1" max="10000" placeholder="e.g. 2400"></div><div class="nf-nutro-field"><label for="nfNutritionGoalProtein">Protein (g)</label><input id="nfNutritionGoalProtein" type="number" min="1" max="10000" placeholder="e.g. 180"></div><div class="nf-nutro-field"><label for="nfNutritionGoalCarbs">Carbs (g)</label><input id="nfNutritionGoalCarbs" type="number" min="1" max="10000" placeholder="e.g. 235"></div><div class="nf-nutro-field"><label for="nfNutritionGoalFat">Fat (g)</label><input id="nfNutritionGoalFat" type="number" min="1" max="10000" placeholder="e.g. 80"></div></div><button class="secondary" type="button" id="nfNutritionSaveTargets">Save targets</button></details></section>
 </main>
 <main id="datahealth" class="hidden"><div class="panel"><div class="tag">YOUR PATH / TOOLS</div><h2>Explore</h2><p class="muted">Additional tools and account settings.</p><div class="nf-shortcuts"><button onclick="nfGo('quests')">Daily Habits</button><button onclick="nfGo('progress')">Body & Recovery</button><button onclick="nfGo('ranks')">Ranks & Achievements</button><button onclick="nfGo('analytics')">Analytics</button><button onclick="nfGo('calendar')">Training Calendar</button><button onclick="nfGo('friends')">Friends &amp; Leaderboards</button><button onclick="nfGo('settings')">Settings</button></div></div><section class="panel" id="nfDataHealthPanel"><div class="tag">RELIABILITY / BACKUPS</div><h2>Sync &amp; Data Health</h2><p class="muted">Review possible duplicate Oura/Strava workouts, record completeness and recent import outcomes. Checks never delete workouts or change XP.</p><div id="nfDataHealthSummary"></div><div class="nf-social-actions"><button type="button" class="secondary" id="nfDataHealthCheck">Check data again</button><button type="button" class="secondary" id="nfDataHealthBackup">Export save backup</button><button type="button" class="secondary" id="nfDataHealthRecovery">Download recovery copy</button></div><p class="muted">When devices disagree, the existing cloud conflict backup protects local data. Export a backup before manually resolving conflicts.</p></section></main><main id="friends" class="hidden">
@@ -2703,7 +2722,17 @@ body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="fores
 
 
 <main id="calendar" class="hidden"><div class="panel"><div class="tag">TRAINING HISTORY</div><h2>Training Calendar</h2><p class="muted">Select a date to inspect logged strength sessions, runs, rides, walks and body metrics.</p><div class="calendar-controls"><button onclick="ascCalMove(-1)">← Previous</button><strong id="calMonth"></strong><button onclick="ascCalMove(1)">Next →</button></div><div class="cal-grid" id="calGrid"></div><div id="calDetail" class="exercise"></div></div></main>
-<main id="records" class="hidden"><section class="panel"><div class="tag">YOUR WEEK / PERFORMANCE REVIEW</div><h2>Weekly performance review</h2><p class="muted">Your saved activity and progress, with a concise next-week recommendation.</p><div id="nfV3WeeklyReview"></div></section><div class="panel"><div class="tag">PERFORMANCE RECORDS</div><h2>Personal Bests</h2><p class="muted">Strength records use estimated 1RM from sets of 1–10 reps. Cardio pace records are based on completed sessions within ±10% of the stated distance.</p><div id="recordContent"></div></div><div class="panel"><div class="tag">PROGRESSIVE OVERLOAD</div><h2>Next Session Targets</h2><p class="muted">Recommendations use your last completed session. When every set reaches the top of its prescribed rep range, a small weight increase is suggested. Adjust for technique, recovery and comfort.</p><div id="overloadContent"></div></div></main><main id="settings" class="hidden"><section class="panel nf-appearance"><div class="tag">YOUR PATH / APPEARANCE</div><h2>Make it yours</h2><p class="muted">Switch the appearance of YOUR PATH. Your training data, accounts and connections stay unchanged.</p><div class="nf-theme-options" role="group" aria-label="Visual theme"><button type="button" class="nf-theme-option" data-nf-theme="path" aria-pressed="true"><span class="nf-swatch yp-swatch-path"></span><strong>YOUR PATH · Midnight</strong><small>Signature · Mint &amp; lavender</small></button><button type="button" class="nf-theme-option" data-nf-theme="tactical" aria-pressed="false"><span class="nf-swatch nf-swatch-dark"></span><strong>Legacy Dark</strong><small>Original · Deep forest</small></button><button type="button" class="nf-theme-option" data-nf-theme="lavender" aria-pressed="false"><span class="nf-swatch nf-swatch-lavender"></span><strong>Bounty &amp; Rosewood</strong><small>Cool white · Rich crimson · Rosewood</small></button><button type="button" class="nf-theme-option" data-nf-theme="forest" aria-pressed="false"><span class="nf-swatch nf-swatch-forest"></span><strong>Avocado &amp; Lemon Cake</strong><small>Avocado green · Light lemon cream</small></button><button type="button" class="nf-theme-option" data-nf-theme="blush" aria-pressed="false"><span class="nf-swatch nf-swatch-blush"></span><strong>Lemon Grove</strong><small>Soft sky blue · Lemon yellow · Honey brown</small></button></div></section><section class="panel" id="ascConnectedApps"><div class="tag">INTEGRATIONS</div><h2>Connected Apps</h2><p class="muted">Connect Strava to import cardio activities and Oura to view recovery. Sign in to YOUR PATH first. Imported activities earn XP once, and your existing records are retained.</p><div class="grid2"><div class="exercise"><h3>Strava</h3><div id="ascStravaStatus" class="muted">Checking connection…</div><div class="actions"><button type="button" id="ascStravaConnect">Connect Strava</button><button type="button" id="ascStravaSync">Sync activities</button><button type="button" id="ascStravaDisconnect" class="secondary">Disconnect</button></div></div><div class="exercise"><h3>Oura</h3><div id="ascOuraStatus" class="muted">Checking connection…</div><p class="muted">To display your connected Oura email, reconnect once to approve profile permissions. YOUR PATH only displays your email to you.</p><div class="actions"><button type="button" id="ascOuraConnect">Connect Oura</button><button type="button" id="ascOuraSync">Sync recovery</button><button type="button" id="ascOuraDisconnect" class="secondary">Disconnect</button></div></div></div><div id="ascIntegrationMessage" class="muted" role="status"></div><div id="ascOuraRecovery" class="exercise"><h3>Recovery overview</h3><p class="muted">Connect Oura and sync to see recent measurements.</p></div></section><section class="panel cloud-profile" id="cloudProfile"><div class="tag">YOUR ACCOUNT</div><h2>Profile & Cloud Sync</h2><p class="muted">Sign in on your phone or desktop to access the same YOUR PATH progress. Your cloud save is automatically downloaded when you sign in or reopen the app. Changes automatically upload after saving.</p><div id="cloudStatus" class="muted" role="status" aria-live="polite">Checking cloud configuration…</div>
+<main id="records" class="hidden"><section class="panel"><div class="tag">YOUR WEEK / PERFORMANCE REVIEW</div><h2>Weekly performance review</h2><p class="muted">Your saved activity and progress, with a concise next-week recommendation.</p><div id="nfV3WeeklyReview"></div></section><div class="panel"><div class="tag">PERFORMANCE RECORDS</div><h2>Personal Bests</h2><p class="muted">Strength records use estimated 1RM from sets of 1–10 reps. Cardio pace records are based on completed sessions within ±10% of the stated distance.</p><div id="recordContent"></div></div><div class="panel"><div class="tag">PROGRESSIVE OVERLOAD</div><h2>Next Session Targets</h2><p class="muted">Recommendations use your last completed session. When every set reaches the top of its prescribed rep range, a small weight increase is suggested. Adjust for technique, recovery and comfort.</p><div id="overloadContent"></div></div></main><main id="settings" class="hidden"><section class="panel nf-appearance"><div class="tag">YOUR PATH / APPEARANCE</div><h2>Make it yours</h2><p class="muted">Switch the appearance of YOUR PATH. Your training data, accounts and connections stay unchanged.</p><div class="nf-theme-options" role="group" aria-label="Visual theme"><button type="button" class="nf-theme-option" data-nf-theme="path" aria-pressed="true"><span class="nf-swatch yp-swatch-path"></span><strong>YOUR PATH · Midnight</strong><small>Signature · Mint &amp; lavender</small></button><button type="button" class="nf-theme-option" data-nf-theme="tactical" aria-pressed="false"><span class="nf-swatch nf-swatch-dark"></span><strong>Legacy Dark</strong><small>Original · Deep forest</small></button><button type="button" class="nf-theme-option" data-nf-theme="lavender" aria-pressed="false"><span class="nf-swatch nf-swatch-lavender"></span><strong>Bounty &amp; Rosewood</strong><small>Cool white · Rich crimson · Rosewood</small></button><button type="button" class="nf-theme-option" data-nf-theme="forest" aria-pressed="false"><span class="nf-swatch nf-swatch-forest"></span><strong>Avocado &amp; Lemon Cake</strong><small>Avocado green · Light lemon cream</small></button><button type="button" class="nf-theme-option" data-nf-theme="blush" aria-pressed="false"><span class="nf-swatch nf-swatch-blush"></span><strong>Lemon Grove</strong><small>Soft sky blue · Lemon yellow · Honey brown</small></button></div></section><section class="panel" id="ascConnectedApps"><div class="tag">INTEGRATIONS</div><h2>Connected Apps</h2><p class="muted">Connect Strava for activity, Oura for recovery and Apple Health for nutrition. Sign in to YOUR PATH first. Existing records are retained.</p><div class="grid2"><div class="exercise"><h3>Strava</h3><div id="ascStravaStatus" class="muted">Checking connection…</div><div class="actions"><button type="button" id="ascStravaConnect">Connect Strava</button><button type="button" id="ascStravaSync">Sync activities</button><button type="button" id="ascStravaDisconnect" class="secondary">Disconnect</button></div></div><div class="exercise"><h3>Oura</h3><div id="ascOuraStatus" class="muted">Checking connection…</div><p class="muted">To display your connected Oura email, reconnect once to approve profile permissions. YOUR PATH only displays your email to you.</p><div class="actions"><button type="button" id="ascOuraConnect">Connect Oura</button><button type="button" id="ascOuraSync">Sync recovery</button><button type="button" id="ascOuraDisconnect" class="secondary">Disconnect</button></div></div></div><div class="exercise" id="nfAppleNutrition" aria-label="Apple Health nutrition">
+  <details>
+   <summary style="cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" style="flex:none;color:#e98da1"><path d="M18 30S4 22 4 13a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 9-14 17-14 17Z"/><path d="M8 18h6l2-5 4 10 2-5h6"/></svg><span style="flex:1"><strong>Apple Health</strong><small style="display:block;opacity:.7;font-size:12px" id="nfAppleConnection">Not connected</small></span><span aria-hidden="true">⌄</span></summary>
+   <p class="muted" style="font-size:13px">Sync today's nutrition when you leave Lifesum, or import yesterday's final totals via Apple Shortcuts. Existing manual entries stay as they are.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="nfAppleCreate" class="primary">Connect Apple Health</button><button type="button" id="nfAppleSync" class="secondary">Sync now</button><button type="button" id="nfAppleRevoke" class="secondary" disabled>Disconnect</button></div>
+   <p id="nfAppleLast" class="muted" style="font-size:12px">No nutrition received yet.</p>
+   <div id="nfAppleTokenArea" hidden><label for="nfAppleToken">Private connection token · shown only now</label><input id="nfAppleToken" type="password" readonly autocomplete="off" spellcheck="false" style="width:100%"><button type="button" id="nfAppleCopy" class="secondary">Copy token</button><p class="muted" style="font-size:12px">Keep this private. Anyone with the token can submit nutrition to your account until you disconnect or replace it.</p></div>
+   <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Shortcut setup</summary><p class="muted">In Shortcuts, find today's Dietary Energy, Protein, Carbohydrates and Total Fat from Lifesum only. Sum energy in kcal (divide cal by 1,000 if needed) and macros in grams. If calories are missing, stop; leave unavailable macros blank. Format the date as yyyy-MM-dd. Retain a separate yesterday shortcut for final totals.</p><label for="nfAppleURL">POST import URL</label><input id="nfAppleURL" readonly type="text" style="width:100%"><button type="button" id="nfAppleCopyURL" class="secondary">Copy URL</button><p class="muted">Get Contents of URL → POST → Headers: x-ascension-token = your private token. JSON body: date, kcal, protein, carbs, fat. Use a single nutrition source to avoid duplicates. Run once while unlocked. Automate the live Shortcut when Lifesum is closed, and run the yesterday Shortcut each morning as a backup.</p></details>
+   <p id="nfAppleMessage" role="status" aria-live="polite" style="font-size:12px;overflow-wrap:anywhere"></p>
+  </details>
+ </div><div id="ascIntegrationMessage" class="muted" role="status"></div><div id="ascOuraRecovery" class="exercise"><h3>Recovery overview</h3><p class="muted">Connect Oura and sync to see recent measurements.</p></div></section><section class="panel cloud-profile" id="cloudProfile"><div class="tag">YOUR ACCOUNT</div><h2>Profile & Cloud Sync</h2><p class="muted">Sign in on your phone or desktop to access the same YOUR PATH progress. Your cloud save is automatically downloaded when you sign in or reopen the app. Changes automatically upload after saving.</p><div id="cloudStatus" class="muted" role="status" aria-live="polite">Checking cloud configuration…</div>
 <div id="nfCloudConflict" class="nf-cloud-conflict hidden" role="region" aria-labelledby="nfCloudConflictTitle">
  <strong id="nfCloudConflictTitle">Two devices have different progress</strong>
  <p>Progress on this phone and in the cloud is different. Sync is paused to protect both. Download both backups before choosing a version.</p>
@@ -7987,6 +8016,15 @@ function reviewManual(){editingId=null;
  showCandidate(data,'manual');status('Enter known values in the review form, then save.');
 }
 $('nfNutritionManual').addEventListener('click',reviewManual);
+$('nfNutritionEditDay').addEventListener('click',()=>{
+ const day=formDate.value||today();if(!validDate(day))return;
+ const entries=ensure().entries.filter(e=>e.date===day);
+ const existing=entries.filter(e=>e.mode==='daily_total').sort((a,b)=>String(b.loggedAt||'').localeCompare(String(a.loggedAt||'')))[0];
+ const data={mode:'daily_total',label:'Manual daily nutrition',confidence:'app_total',notes:'Manually corrected daily nutrition.'};
+ for(const k of ['kcal','protein','carbs','fat'])data[k]=existing?existing[k]:entries.length&&entries.every(e=>e[k]!=null)?entries.reduce((sum,e)=>sum+n(e[k]),0):null;
+ editingId=existing?.id||null;$('nfNutritionFallback').open=true;$('nfNutritionLogDate').value=day;$('nfNutritionMode').value='daily_total';
+ showCandidate(data,'manual');status('Review and save the daily totals. Automatic imports will preserve your manual correction.');
+});
 const imageInput=$('nfNutritionImage');const preview=$('nfNutritionImagePreview');let uploadedImage=null;
 imageInput.addEventListener('change',()=>{
  const file=imageInput.files?.[0];uploadedImage=null;preview.hidden=true;
@@ -8054,7 +8092,7 @@ $('nfNutritionEntries').addEventListener('click',e=>{
  const edit=e.target.closest('[data-nf-nutro-edit]'),remove=e.target.closest('[data-nf-nutro-remove]');if(!edit&&!remove)return;
  const id=edit?.dataset.nfNutroEdit||remove?.dataset.nfNutroRemove;const obj=ensure().entries.find(x=>x.id===id);if(!obj)return;
  if(remove){if(!confirm('Delete nutrition entry "'+obj.label+'"?'))return;if(obj.source==='apple_health'){db.nfNutrition.appleReceipts??={};db.nfNutrition.appleReceipts[obj.date]='deleted';}db.nfNutrition.entries=db.nfNutrition.entries.filter(x=>x.id!==id);save();summary();status('Entry deleted.');return}
- editingId=obj.id;$('nfNutritionLogDate').value=obj.date;showCandidate(obj,obj.source==='apple_health'?'manual':obj.source||'manual');status('Editing an existing entry. Save to update it.');
+ editingId=obj.id;$('nfNutritionFallback').open=true;$('nfNutritionLogDate').value=obj.date;showCandidate(obj,obj.source==='apple_health'?'manual':obj.source||'manual');status(obj.source==='apple_health'?'Editing imported totals. Saving makes this a manual correction for the date.':'Editing an existing entry. Save to update it.');
 });
 $('nfNutritionLogDate').addEventListener('change',()=>{if(!validDate($('nfNutritionLogDate').value))$('nfNutritionLogDate').value=today()});
 window.addEventListener('nf:cloud-save-loaded',()=>{setTargets();summary();status('Nutrition reloaded from cloud save.');candidate=null;editingId=null;$('nfNutritionReview').hidden=true});
@@ -9191,8 +9229,25 @@ const ctx=()=>window.nfAppleCloudContext?.()||{};
 const localDay=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return localDay(d)};
 const msg=s=>{$('nfAppleMessage').textContent=s};
-let working=false,lastCheck=0,owner=null,tokenInMemory='';
-function authChanged(){owner=null;tokenInMemory='';$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;$('nfAppleConnection').textContent='Checking connection…';lastCheck=0;setTimeout(()=>sync(false),300)}
+let working=false,lastCheck=0,owner=null,tokenInMemory='',connected=false,foodSyncError='',latestRows=[];
+function renderFoodStatus(){
+ const block=$('nfAppleFoodStatus'),detail=$('nfAppleFoodDetail'),title=$('nfAppleFoodTitle');
+ if(!connected){block.hidden=true;return;}
+ const day=$('nfNutritionDate').value||localDay(),entries=ensure().entries.filter(e=>e.date===day),manual=entries.some(e=>e.source!=='apple_health'),imported=entries.find(e=>e.source==='apple_health'),row=latestRows.find(r=>r.day===day);
+ if(manual){title.textContent='Manual nutrition totals';detail.textContent='Apple Health connected · manual entries protected for this date.';}
+ else if(imported){title.textContent='Food imported from Apple Health';const at=imported.appleRevision||imported.loggedAt;detail.textContent=at?'Updated '+new Date(at).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'Daily totals imported.';}
+ else if(ensure().appleReceipts[day]==='deleted'){title.textContent='Apple Health connected';detail.textContent='Import removed for this date. Use manual editing if needed.';}
+ else{title.textContent='Food being imported from Apple Health';detail.textContent=row?'Import pending for this date.':'Waiting for nutrition for this date.';}
+ if(foodSyncError)detail.textContent+=' · Sync unavailable; try Sync now.';
+ block.hidden=false;
+}
+function setConnection(value){
+ const next=!!value,changed=connected!==next;connected=next;
+ $('nfAppleFoodStatus').hidden=!next;$('nfNutritionFallbackSummary').hidden=!next;$('nfAppleManualHelp').hidden=!next;
+ const fallback=$('nfNutritionFallback');if(!next)fallback.open=true;else if(changed&&!$('nfNutritionReview').hidden)fallback.open=true;else if(changed)fallback.open=false;
+ renderFoodStatus();
+}
+function authChanged(){owner=null;tokenInMemory='';latestRows=[];foodSyncError='';setConnection(false);$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;$('nfAppleConnection').textContent='Checking connection…';lastCheck=0;setTimeout(()=>sync(false),300)}
 function displayToken(token){tokenInMemory=token;$('nfAppleToken').value=token;$('nfAppleTokenArea').hidden=false;}
 const hex=bytes=>Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
 function checkedAccount(uid){const c=ctx();return c.user?.id===uid&&c.ready&&!c.busy&&!c.dirty;}
@@ -9213,20 +9268,20 @@ function merge(rows,nowDay=localDay()){
 }
 async function sync(manual=false,force=false){
  if(working)return;if(!manual&&!force&&Date.now()-lastCheck<20000)return;
- const c=ctx(),uid=c.user?.id;if(!uid||!c.client){$('nfAppleConnection').textContent='Sign in to connect';if(manual)msg('Sign in under Profile & Cloud Sync.');return;}
+ const c=ctx(),uid=c.user?.id;if(!uid||!c.client){setConnection(false);$('nfAppleConnection').textContent='Sign in to connect';if(manual)msg('Sign in under Profile & Cloud Sync.');return;}
  if(!checkedAccount(uid)){if(manual)msg('Waiting for your account cloud save to finish syncing. Try again shortly.');return;}
- if(owner!==uid){owner=uid;tokenInMemory='';$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;}
- working=true;lastCheck=Date.now();if(manual)msg('Checking Apple Health imports…');
+ if(owner!==uid){owner=uid;tokenInMemory='';latestRows=[];foodSyncError='';setConnection(false);$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;}
+ working=true;lastCheck=Date.now();$('nfAppleFoodSync').disabled=true;if(manual){msg('Checking Apple Health imports…');if(connected)$('nfAppleFoodDetail').textContent='Checking for new nutrition…';}
  try{
   const t=await c.client.from(TOKEN_TABLE).select('created_at,timezone').eq('user_id',uid).maybeSingle();if(t.error)throw t.error;
   if(!checkedAccount(uid))return;
   $('nfAppleConnection').textContent=t.data?'Connected · '+t.data.timezone:'Not connected';
-  $('nfAppleRevoke').disabled=!t.data;$('nfAppleCreate').textContent=t.data?'Replace connection token':'Connect Apple Health';
+  $('nfAppleRevoke').disabled=!t.data;$('nfAppleCreate').textContent=t.data?'Replace connection token':'Connect Apple Health';setConnection(!!t.data);
   if(!t.data){if(manual)msg('Create a connection token and set up your Shortcut first.');return;}
   const since=new Date();since.setDate(since.getDate()-90);
   const q=await c.client.from(DAY_TABLE).select('day,kcal,protein,carbs,fat,updated_at').eq('user_id',uid).gte('day',localDay(since)).lte('day',localDay()).order('day',{ascending:false});if(q.error)throw q.error;
   if(!checkedAccount(uid))return;
-  const rows=q.data||[],result=rows.length?merge(rows):{imported:0,skipped:0,changed:false};
+  const rows=q.data||[],result=rows.length?merge(rows):{imported:0,skipped:0,changed:false};latestRows=rows;foodSyncError='';
   if(result.changed){
    // Today's imported totals affect today's quest; only yesterday may earn delayed quest XP.
    const t=localDay();
@@ -9238,8 +9293,8 @@ async function sync(manual=false,force=false){
   }
   const latest=rows.map(r=>r.updated_at).sort().at(-1);$('nfAppleLast').textContent=latest?'Last received '+new Date(latest).toLocaleString('en-AU'):'No nutrition received yet.';
   if(manual||result.imported)msg(result.imported?`${result.imported} daily ${result.imported===1?'summary':'summaries'} imported. ${result.skipped?result.skipped+' existing or deleted day(s) preserved.':''}`:rows.length?'Nutrition is up to date. Existing manual entries are protected.':'Waiting for the first nutrition export from Shortcuts.');
- }catch(e){if(ctx().user?.id===uid)msg('Apple Health sync: '+String(e.message||e).slice(0,160));}
- finally{working=false;}
+ }catch(e){if(ctx().user?.id===uid){foodSyncError=String(e.message||e);msg('Apple Health sync: '+foodSyncError.slice(0,160));}}
+ finally{working=false;$('nfAppleFoodSync').disabled=false;renderFoodStatus();}
 }
 $('nfAppleCreate').addEventListener('click',async()=>{
  const c=ctx(),uid=c.user?.id;if(working)return;if(!uid||!c.client){msg('Sign in under Profile & Cloud Sync first.');return;}if(!checkedAccount(uid)){msg('Wait for cloud sync to finish first.');return;}
@@ -9248,13 +9303,17 @@ $('nfAppleCreate').addEventListener('click',async()=>{
   const token='ah_'+hex(crypto.getRandomValues(new Uint8Array(32))),hash=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))));
   const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Australia/Brisbane';
   const {error}=await c.client.from(TOKEN_TABLE).upsert({user_id:uid,token_hash:hash,timezone,created_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;
-  if(ctx().user?.id!==uid)return;owner=uid;displayToken(token);$('nfAppleConnection').textContent='Connected · '+timezone;$('nfAppleCreate').textContent='Replace connection token';$('nfAppleRevoke').disabled=false;msg('Copy your private token into Shortcuts. It is shown only now.');
+  if(ctx().user?.id!==uid)return;owner=uid;displayToken(token);$('nfAppleConnection').textContent='Connected · '+timezone;$('nfAppleCreate').textContent='Replace connection token';$('nfAppleRevoke').disabled=false;foodSyncError='';setConnection(true);msg('Copy your private token into Shortcuts. It is shown only now.');
  }catch(e){msg('Could not create connection: '+String(e.message||e).slice(0,160));}finally{working=false;}
 });
 $('nfAppleCopy').addEventListener('click',async()=>{if(!tokenInMemory||owner!==ctx().user?.id)return;try{await navigator.clipboard.writeText(tokenInMemory);msg('Private token copied. Paste it into the Shortcut header.');}catch{ $('nfAppleToken').type='text';$('nfAppleToken').select();msg('Copy the selected token manually.');}});
 $('nfAppleCopyURL').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ENDPOINT);msg('Import URL copied.');}catch{ $('nfAppleURL').select();msg('Copy the selected URL.');}});
-$('nfAppleRevoke').addEventListener('click',async()=>{const c=ctx(),uid=c.user?.id;if(!uid||working)return;if(!confirm('Disconnect Apple Health? Your Shortcut token will stop working. Existing imported nutrition stays in your log.'))return;working=true;try{const {error}=await c.client.from(TOKEN_TABLE).delete().eq('user_id',uid);if(error)throw error;if(ctx().user?.id!==uid)return;tokenInMemory='';$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;$('nfAppleConnection').textContent='Not connected';$('nfAppleRevoke').disabled=true;$('nfAppleCreate').textContent='Connect Apple Health';msg('Disconnected. Delete or disable the automation in Shortcuts too.');}catch(e){msg('Could not disconnect: '+String(e.message||e).slice(0,160))}finally{working=false}});
+$('nfAppleRevoke').addEventListener('click',async()=>{const c=ctx(),uid=c.user?.id;if(!uid||working)return;if(!confirm('Disconnect Apple Health? Your Shortcut token will stop working. Existing imported nutrition stays in your log.'))return;working=true;try{const {error}=await c.client.from(TOKEN_TABLE).delete().eq('user_id',uid);if(error)throw error;if(ctx().user?.id!==uid)return;tokenInMemory='';$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;$('nfAppleConnection').textContent='Not connected';latestRows=[];foodSyncError='';setConnection(false);$('nfAppleRevoke').disabled=true;$('nfAppleCreate').textContent='Connect Apple Health';msg('Disconnected. Delete or disable the automation in Shortcuts too.');}catch(e){msg('Could not disconnect: '+String(e.message||e).slice(0,160))}finally{working=false}});
 $('nfAppleSync').addEventListener('click',()=>sync(true));
+$('nfAppleFoodSync').addEventListener('click',()=>sync(true));
+$('nfNutritionDate').addEventListener('change',renderFoodStatus);
+window.addEventListener('nf:local-saved',renderFoodStatus);
+window.addEventListener('nf:cloud-save-loaded',renderFoodStatus);
 $('nfAppleURL').value=ENDPOINT;
 window.addEventListener('nf:social-auth-changed',authChanged);window.addEventListener('nf:apple-cloud-ready',()=>setTimeout(()=>sync(false),250));window.addEventListener('focus',()=>sync(false,true));window.addEventListener('online',()=>sync(false,true));document.querySelector('#tabs [data-tab="nutrition"]')?.addEventListener('click',()=>sync(true));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false,true)});setInterval(()=>{if(!document.hidden)sync(false)},20000);setTimeout(()=>sync(false),1000);
