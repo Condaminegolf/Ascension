@@ -2332,6 +2332,17 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
   <p class="nf-nutro-help" id="nfNutritionProteinQuestStatus" aria-live="polite">Protein quest: your logged protein counts automatically toward today's daily quest.</p>
   <p class="nf-nutro-help">Estimates are approximate. Nutrition-app screenshots showing an entire day are recorded as a single daily summary to avoid double-counting individual meals.</p>
  </section>
+ <section class="panel" id="nfAppleNutrition" aria-label="Apple Health nutrition">
+  <details>
+   <summary style="cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" style="flex:none;color:#e98da1"><path d="M18 30S4 22 4 13a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 9-14 17-14 17Z"/><path d="M8 18h6l2-5 4 10 2-5h6"/></svg><span style="flex:1"><strong>Apple Health</strong><small style="display:block;opacity:.7;font-size:12px" id="nfAppleConnection">Not connected</small></span><span aria-hidden="true">⌄</span></summary>
+   <p class="muted" style="font-size:13px">Import yesterday's completed nutrition via Apple Shortcuts. Calories, protein, carbs and fat only. Existing manual entries stay as they are.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="nfAppleCreate" class="primary">Connect Apple Health</button><button type="button" id="nfAppleSync" class="secondary">Sync now</button><button type="button" id="nfAppleRevoke" class="secondary" disabled>Disconnect</button></div>
+   <p id="nfAppleLast" class="muted" style="font-size:12px">No nutrition received yet.</p>
+   <div id="nfAppleTokenArea" hidden><label for="nfAppleToken">Private connection token · shown only now</label><input id="nfAppleToken" type="password" readonly autocomplete="off" spellcheck="false" style="width:100%"><button type="button" id="nfAppleCopy" class="secondary">Copy token</button><p class="muted" style="font-size:12px">Keep this private. Anyone with the token can submit nutrition to your account until you disconnect or replace it.</p></div>
+   <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600">Shortcut setup</summary><p class="muted">In Shortcuts, find yesterday's Dietary Energy, Protein, Carbohydrates and Total Fat samples from your food logging app. Sum each in kcal or grams. If calories are missing, stop; leave unavailable macros blank. Format yesterday as yyyy-MM-dd.</p><label for="nfAppleURL">POST import URL</label><input id="nfAppleURL" readonly type="text" style="width:100%"><button type="button" id="nfAppleCopyURL" class="secondary">Copy URL</button><p class="muted">Get Contents of URL → POST → Headers: x-ascension-token = your private token. JSON body: date, kcal, protein, carbs, fat. Use a single nutrition source to avoid duplicates. Run once while unlocked, then automate daily at a convenient morning time.</p></details>
+   <p id="nfAppleMessage" role="status" aria-live="polite" style="font-size:12px;overflow-wrap:anywhere"></p>
+  </details>
+ </section>
  <section class="panel">
   <div class="tag">ADD FOOD / CHATGPT ESTIMATE</div><h2>Log what you ate</h2>
   <div class="nf-nutro-fields" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="nf-nutro-field"><label for="nfNutritionLogDate">Date eaten</label><input id="nfNutritionLogDate" type="date"></div><div class="nf-nutro-field"><label for="nfNutritionMode">What are you logging?</label><select id="nfNutritionMode"><option value="auto" selected>Auto-detect (recommended)</option><option value="daily_total">Full-day summary — top of screenshot</option><option value="meal">One meal or food photo</option></select></div></div>
@@ -5647,6 +5658,7 @@ const el=id=>document.getElementById(id);
 const cfg=window.ASCENSION_CLOUD||{};
 let client=null,user=null,ready=false,syncTimer=null,syncBusy=false,pending=false,cloudStamp=0,cloudIso=null,applying=false,dirty=false,loadGeneration=0,cloudConflict=null;
 window.nfSocialCloudContext=()=>({client,user});
+window.nfAppleCloudContext=()=>({client,user,ready:ready&&!cloudConflict,busy:syncBusy,dirty});
  // First-launch onboarding shares the existing Supabase authentication session.
  const ow=id=>document.getElementById(id);
  let onboardingMode='create',onboardingStage='account',onboardingBusy=false,cloudAvailable=true,onboardingLocalMode=false;
@@ -5893,7 +5905,7 @@ function markSynced(iso,uploadedSnapshot=null){
   nfSyncBase=JSON.parse(JSON.stringify(uploadedSnapshot||localSnapshot()));nfCloudClearConflict();cloudIso=iso||null;cloudStamp=Date.parse(iso)||0;
   nfRememberCloudBase(cloudIso,nfSyncBase);
   localStorage.setItem(storageKey,String(cloudStamp));if(user)localStorage.setItem(cloudOwnerKey,user.id);
-  clearOfflinePending();dirty=false;ready=true;status('Cloud synced · '+new Date().toLocaleTimeString());
+  clearOfflinePending();dirty=false;ready=true;status('Cloud synced · '+new Date().toLocaleTimeString());window.dispatchEvent(new Event('nf:apple-cloud-ready'));
  }
 async function upload(force=false){
  if(!user||!ready||!dirty&&!force)return;
@@ -7941,7 +7953,7 @@ function summary(){
  if(!entries.length){host.innerHTML='<p class="muted">No nutrition entries for this date. Add a meal or import a daily summary.</p>';return}
  entries.slice().reverse().forEach(e=>{
   const d=document.createElement('div');d.className='nf-nutro-entry';
-  d.innerHTML=`<div class="nf-nutro-row"><div><strong>${esc(e.label||'Nutrition entry')}</strong> <span class="nf-nutro-pill">${e.mode==='daily_total'?'Day summary':'Meal'}</span><small>${esc(Math.round(n(e.kcal))+' kcal · '+(e.protein==null?'—':Math.round(n(e.protein)))+'g protein · '+(e.carbs==null?'—':Math.round(n(e.carbs)))+'g carbs · '+(e.fat==null?'—':Math.round(n(e.fat)))+'g fat')}<span> · ${e.source==='manual'?'Manually entered':({app_total:'Imported summary',label_read:'Read from screenshot',estimated:'AI estimate',uncertain:'AI estimate (uncertain)'}[e.confidence]||'AI estimate')}</span></small></div><div class="nf-nutro-actions"><button type="button" class="secondary" data-nf-nutro-edit="${esc(e.id)}">Edit</button><button type="button" class="secondary" data-nf-nutro-remove="${esc(e.id)}">Delete</button></div></div>`;
+  d.innerHTML=`<div class="nf-nutro-row"><div><strong>${esc(e.label||'Nutrition entry')}</strong> <span class="nf-nutro-pill">${e.mode==='daily_total'?'Day summary':'Meal'}</span><small>${esc(Math.round(n(e.kcal))+' kcal · '+(e.protein==null?'—':Math.round(n(e.protein)))+'g protein · '+(e.carbs==null?'—':Math.round(n(e.carbs)))+'g carbs · '+(e.fat==null?'—':Math.round(n(e.fat)))+'g fat')}<span> · ${e.source==='apple_health'?'Apple Health':e.source==='manual'?'Manually entered':({app_total:'Imported summary',label_read:'Read from screenshot',estimated:'AI estimate',uncertain:'AI estimate (uncertain)'}[e.confidence]||'AI estimate')}</span></small></div><div class="nf-nutro-actions"><button type="button" class="secondary" data-nf-nutro-edit="${esc(e.id)}">Edit</button><button type="button" class="secondary" data-nf-nutro-remove="${esc(e.id)}">Delete</button></div></div>`;
   if(e.notes){const p=document.createElement('small');p.textContent=e.notes;d.append(p)}
   host.appendChild(d);
  });
@@ -8041,8 +8053,8 @@ $('nfNutritionSaveEntry').addEventListener('click',()=>{
 $('nfNutritionEntries').addEventListener('click',e=>{
  const edit=e.target.closest('[data-nf-nutro-edit]'),remove=e.target.closest('[data-nf-nutro-remove]');if(!edit&&!remove)return;
  const id=edit?.dataset.nfNutroEdit||remove?.dataset.nfNutroRemove;const obj=ensure().entries.find(x=>x.id===id);if(!obj)return;
- if(remove){if(!confirm('Delete nutrition entry "'+obj.label+'"?'))return;db.nfNutrition.entries=db.nfNutrition.entries.filter(x=>x.id!==id);save();summary();status('Entry deleted.');return}
- editingId=obj.id;$('nfNutritionLogDate').value=obj.date;showCandidate(obj,obj.source||'manual');status('Editing an existing entry. Save to update it.');
+ if(remove){if(!confirm('Delete nutrition entry "'+obj.label+'"?'))return;if(obj.source==='apple_health'){db.nfNutrition.appleReceipts??={};db.nfNutrition.appleReceipts[obj.date]='deleted';}db.nfNutrition.entries=db.nfNutrition.entries.filter(x=>x.id!==id);save();summary();status('Entry deleted.');return}
+ editingId=obj.id;$('nfNutritionLogDate').value=obj.date;showCandidate(obj,obj.source==='apple_health'?'manual':obj.source||'manual');status('Editing an existing entry. Save to update it.');
 });
 $('nfNutritionLogDate').addEventListener('change',()=>{if(!validDate($('nfNutritionLogDate').value))$('nfNutritionLogDate').value=today()});
 window.addEventListener('nf:cloud-save-loaded',()=>{setTargets();summary();status('Nutrition reloaded from cloud save.');candidate=null;editingId=null;$('nfNutritionReview').hidden=true});
@@ -9169,4 +9181,81 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
 
 </script>
 
+<script id="nf-apple-nutrition-js">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),panel=$('nfAppleNutrition');if(!panel)return;
+const TOKEN_TABLE='nf_apple_nutrition_tokens',DAY_TABLE='nf_apple_nutrition_days';
+const ENDPOINT='https://wgoznposhwxhkgpzymnv.supabase.co/functions/v1/ascension-apple-nutrition';
+const ctx=()=>window.nfAppleCloudContext?.()||{};
+const localDay=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return localDay(d)};
+const msg=s=>{$('nfAppleMessage').textContent=s};
+let working=false,lastCheck=0,owner=null,tokenInMemory='';
+function authChanged(){owner=null;tokenInMemory='';$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;$('nfAppleConnection').textContent='Checking connection…';lastCheck=0;setTimeout(()=>sync(false),300)}
+function displayToken(token){tokenInMemory=token;$('nfAppleToken').value=token;$('nfAppleTokenArea').hidden=false;}
+const hex=bytes=>Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
+function checkedAccount(uid){const c=ctx();return c.user?.id===uid&&c.ready&&!c.busy&&!c.dirty;}
+function ensure(){db.nfNutrition??={entries:[],targets:{}};db.nfNutrition.entries??=[];db.nfNutrition.appleReceipts??={};return db.nfNutrition;}
+function merge(rows,nowDay=localDay()){
+ const state=ensure();let imported=0,skipped=0,changed=false;
+ for(const row of rows){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(row.day)||row.day>=nowDay||!Number.isFinite(Number(row.kcal))||Number(row.kcal)<=0||!row.updated_at)continue;
+  const records=state.entries.filter(e=>e.date===row.day),existing=records.find(e=>e.source==='apple_health');
+  if(state.appleReceipts[row.day]==='deleted'||records.some(e=>e.source!=='apple_health')){skipped++;continue;}
+  const receipt=String(row.updated_at);if(existing&&existing.appleRevision===receipt)continue;
+  if(!existing&&state.appleReceipts[row.day]===receipt)continue;
+  const norm=v=>v===null||v===undefined?null:Number(v);
+  const record={id:'apple-health-'+row.day,date:row.day,mode:'daily_total',label:'Apple Health · daily nutrition',kcal:Number(row.kcal),protein:norm(row.protein),carbs:norm(row.carbs),fat:norm(row.fat),source:'apple_health',confidence:'app_total',notes:'Imported from Apple Health by your Shortcut. Completed calendar-day totals.',loggedAt:receipt,appleRevision:receipt};
+  state.entries=state.entries.filter(e=>!(e.date===row.day&&e.source==='apple_health'));state.entries.push(record);state.appleReceipts[row.day]=receipt;imported++;changed=true;
+ }
+ return {imported,skipped,changed};
+}
+async function sync(manual=false){
+ if(working)return;if(!manual&&Date.now()-lastCheck<60000)return;
+ const c=ctx(),uid=c.user?.id;if(!uid||!c.client){$('nfAppleConnection').textContent='Sign in to connect';if(manual)msg('Sign in under Profile & Cloud Sync.');return;}
+ if(!checkedAccount(uid)){if(manual)msg('Waiting for your account cloud save to finish syncing. Try again shortly.');return;}
+ if(owner!==uid){owner=uid;tokenInMemory='';$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;}
+ working=true;lastCheck=Date.now();if(manual)msg('Checking Apple Health imports…');
+ try{
+  const t=await c.client.from(TOKEN_TABLE).select('created_at,timezone').eq('user_id',uid).maybeSingle();if(t.error)throw t.error;
+  if(!checkedAccount(uid))return;
+  $('nfAppleConnection').textContent=t.data?'Connected · '+t.data.timezone:'Not connected';
+  $('nfAppleRevoke').disabled=!t.data;$('nfAppleCreate').textContent=t.data?'Replace connection token':'Connect Apple Health';
+  if(!t.data){if(manual)msg('Create a connection token and set up your Shortcut first.');return;}
+  const since=new Date();since.setDate(since.getDate()-90);
+  const q=await c.client.from(DAY_TABLE).select('day,kcal,protein,carbs,fat,updated_at').eq('user_id',uid).gte('day',localDay(since)).lt('day',localDay()).order('day',{ascending:false});if(q.error)throw q.error;
+  if(!checkedAccount(uid))return;
+  const rows=q.data||[],result=rows.length?merge(rows):{imported:0,skipped:0,changed:false};
+  if(result.changed){
+   // Only yesterday may earn delayed quest XP; never credit a historic backfill or a pre-promotion day.
+   const y=yesterday(),promotion=db.nfRankLedgerV1?.promotions?.at(-1)?.date;
+   if(rows.some(r=>r.day===y)&&(!promotion||promotion<y)&&db.nfNutrition.entries.some(e=>e.date===y&&e.source==='apple_health'))nfSyncProteinQuest(y);
+   save();
+  }
+  const latest=rows.map(r=>r.updated_at).sort().at(-1);$('nfAppleLast').textContent=latest?'Last received '+new Date(latest).toLocaleString('en-AU'):'No nutrition received yet.';
+  if(manual||result.imported)msg(result.imported?`${result.imported} daily ${result.imported===1?'summary':'summaries'} imported. ${result.skipped?result.skipped+' existing or deleted day(s) preserved.':''}`:rows.length?'Nutrition is up to date. Existing manual entries are protected.':'Waiting for the first completed-day export from Shortcuts.');
+ }catch(e){if(ctx().user?.id===uid)msg('Apple Health sync: '+String(e.message||e).slice(0,160));}
+ finally{working=false;}
+}
+$('nfAppleCreate').addEventListener('click',async()=>{
+ const c=ctx(),uid=c.user?.id;if(working)return;if(!uid||!c.client){msg('Sign in under Profile & Cloud Sync first.');return;}if(!checkedAccount(uid)){msg('Wait for cloud sync to finish first.');return;}
+ if(!confirm('Allow Apple Shortcuts to send completed daily calories and macros to your account? Creating a new token replaces the previous token.'))return;
+ working=true;try{
+  const token='ah_'+hex(crypto.getRandomValues(new Uint8Array(32))),hash=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))));
+  const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Australia/Brisbane';
+  const {error}=await c.client.from(TOKEN_TABLE).upsert({user_id:uid,token_hash:hash,timezone,created_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;
+  if(ctx().user?.id!==uid)return;owner=uid;displayToken(token);$('nfAppleConnection').textContent='Connected · '+timezone;$('nfAppleCreate').textContent='Replace connection token';$('nfAppleRevoke').disabled=false;msg('Copy your private token into Shortcuts. It is shown only now.');
+ }catch(e){msg('Could not create connection: '+String(e.message||e).slice(0,160));}finally{working=false;}
+});
+$('nfAppleCopy').addEventListener('click',async()=>{if(!tokenInMemory||owner!==ctx().user?.id)return;try{await navigator.clipboard.writeText(tokenInMemory);msg('Private token copied. Paste it into the Shortcut header.');}catch{ $('nfAppleToken').type='text';$('nfAppleToken').select();msg('Copy the selected token manually.');}});
+$('nfAppleCopyURL').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ENDPOINT);msg('Import URL copied.');}catch{ $('nfAppleURL').select();msg('Copy the selected URL.');}});
+$('nfAppleRevoke').addEventListener('click',async()=>{const c=ctx(),uid=c.user?.id;if(!uid||working)return;if(!confirm('Disconnect Apple Health? Your Shortcut token will stop working. Existing imported nutrition stays in your log.'))return;working=true;try{const {error}=await c.client.from(TOKEN_TABLE).delete().eq('user_id',uid);if(error)throw error;if(ctx().user?.id!==uid)return;tokenInMemory='';$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;$('nfAppleConnection').textContent='Not connected';$('nfAppleRevoke').disabled=true;$('nfAppleCreate').textContent='Connect Apple Health';msg('Disconnected. Delete or disable the automation in Shortcuts too.');}catch(e){msg('Could not disconnect: '+String(e.message||e).slice(0,160))}finally{working=false}});
+$('nfAppleSync').addEventListener('click',()=>sync(true));
+$('nfAppleURL').value=ENDPOINT;
+window.addEventListener('nf:social-auth-changed',authChanged);window.addEventListener('nf:apple-cloud-ready',()=>setTimeout(()=>sync(false),250));window.addEventListener('focus',()=>sync(false));window.addEventListener('online',()=>sync(false));document.querySelector('#tabs [data-tab="nutrition"]')?.addEventListener('click',()=>sync(true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false)});setInterval(()=>{if(!document.hidden)sync(false)},60000);setTimeout(()=>sync(false),1000);
+})();
+
+</script>
 </body></html>
