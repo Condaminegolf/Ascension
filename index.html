@@ -2358,7 +2358,7 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
   </div>
   <details id="nfNutritionFallback" open>
    <summary id="nfNutritionFallbackSummary" hidden><span><strong>Edit nutrition manually</strong><small>Use if an import is missing or incorrect</small></span><span class="nf-apple-chevron" aria-hidden="true">⌄</span></summary>
-   <div id="nfAppleManualHelp" hidden><p class="nf-nutro-help">Manual corrections take priority over automatic imports for this date, so later syncs will not overwrite your correction.</p><button type="button" class="secondary" id="nfNutritionEditDay">Edit daily totals</button></div>
+   <div id="nfAppleManualHelp" hidden><p class="nf-nutro-help">Manual corrections take priority over automatic imports for this date, so later syncs will not overwrite your correction.</p><button type="button" class="secondary" id="nfNutritionEditDay">Edit daily totals</button> <button type="button" class="secondary" id="nfAppleRestore" hidden>Restore Apple Health import</button></div>
  <div class="nf-nutro-manual-body">
   <div class="tag">ADD FOOD / CHATGPT ESTIMATE</div><h2>Log what you ate</h2>
   <div class="nf-nutro-fields" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="nf-nutro-field"><label for="nfNutritionLogDate">Date eaten</label><input id="nfNutritionLogDate" type="date"></div><div class="nf-nutro-field"><label for="nfNutritionMode">What are you logging?</label><select id="nfNutritionMode"><option value="auto" selected>Auto-detect (recommended)</option><option value="daily_total">Full-day summary — top of screenshot</option><option value="meal">One meal or food photo</option></select></div></div>
@@ -2722,7 +2722,7 @@ body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="fores
 
 
 <main id="calendar" class="hidden"><div class="panel"><div class="tag">TRAINING HISTORY</div><h2>Training Calendar</h2><p class="muted">Select a date to inspect logged strength sessions, runs, rides, walks and body metrics.</p><div class="calendar-controls"><button onclick="ascCalMove(-1)">← Previous</button><strong id="calMonth"></strong><button onclick="ascCalMove(1)">Next →</button></div><div class="cal-grid" id="calGrid"></div><div id="calDetail" class="exercise"></div></div></main>
-<main id="records" class="hidden"><section class="panel"><div class="tag">YOUR WEEK / PERFORMANCE REVIEW</div><h2>Weekly performance review</h2><p class="muted">Your saved activity and progress, with a concise next-week recommendation.</p><div id="nfV3WeeklyReview"></div></section><div class="panel"><div class="tag">PERFORMANCE RECORDS</div><h2>Personal Bests</h2><p class="muted">Strength records use estimated 1RM from sets of 1–10 reps. Cardio pace records are based on completed sessions within ±10% of the stated distance.</p><div id="recordContent"></div></div><div class="panel"><div class="tag">PROGRESSIVE OVERLOAD</div><h2>Next Session Targets</h2><p class="muted">Recommendations use your last completed session. When every set reaches the top of its prescribed rep range, a small weight increase is suggested. Adjust for technique, recovery and comfort.</p><div id="overloadContent"></div></div></main><main id="settings" class="hidden"><section class="panel nf-appearance"><div class="tag">YOUR PATH / APPEARANCE</div><h2>Make it yours</h2><p class="muted">Switch the appearance of YOUR PATH. Your training data, accounts and connections stay unchanged.</p><div class="nf-theme-options" role="group" aria-label="Visual theme"><button type="button" class="nf-theme-option" data-nf-theme="path" aria-pressed="true"><span class="nf-swatch yp-swatch-path"></span><strong>YOUR PATH · Midnight</strong><small>Signature · Mint &amp; lavender</small></button><button type="button" class="nf-theme-option" data-nf-theme="tactical" aria-pressed="false"><span class="nf-swatch nf-swatch-dark"></span><strong>Legacy Dark</strong><small>Original · Deep forest</small></button><button type="button" class="nf-theme-option" data-nf-theme="lavender" aria-pressed="false"><span class="nf-swatch nf-swatch-lavender"></span><strong>Bounty &amp; Rosewood</strong><small>Cool white · Rich crimson · Rosewood</small></button><button type="button" class="nf-theme-option" data-nf-theme="forest" aria-pressed="false"><span class="nf-swatch nf-swatch-forest"></span><strong>Avocado &amp; Lemon Cake</strong><small>Avocado green · Light lemon cream</small></button><button type="button" class="nf-theme-option" data-nf-theme="blush" aria-pressed="false"><span class="nf-swatch nf-swatch-blush"></span><strong>Lemon Grove</strong><small>Soft sky blue · Lemon yellow · Honey brown</small></button></div></section><section class="panel" id="ascConnectedApps"><div class="tag">INTEGRATIONS</div><h2>Connected Apps</h2><p class="muted">Connect Strava for activity, Oura for recovery and Apple Health for nutrition. Sign in to YOUR PATH first. Existing records are retained.</p><div class="grid2"><div class="exercise"><h3>Strava</h3><div id="ascStravaStatus" class="muted">Checking connection…</div><div class="actions"><button type="button" id="ascStravaConnect">Connect Strava</button><button type="button" id="ascStravaSync">Sync activities</button><button type="button" id="ascStravaDisconnect" class="secondary">Disconnect</button></div></div><div class="exercise"><h3>Oura</h3><div id="ascOuraStatus" class="muted">Checking connection…</div><p class="muted">To display your connected Oura email, reconnect once to approve profile permissions. YOUR PATH only displays your email to you.</p><div class="actions"><button type="button" id="ascOuraConnect">Connect Oura</button><button type="button" id="ascOuraSync">Sync recovery</button><button type="button" id="ascOuraDisconnect" class="secondary">Disconnect</button></div></div></div><div class="exercise" id="nfAppleNutrition" aria-label="Apple Health nutrition">
+<main id="records" class="hidden"><section class="panel"><div class="tag">YOUR WEEK / PERFORMANCE REVIEW</div><h2>Weekly performance review</h2><p class="muted">Your saved activity and progress, with a concise next-week recommendation.</p><div id="nfV3WeeklyReview"></div></section><div class="panel"><div class="tag">PERFORMANCE RECORDS</div><h2>Personal Bests</h2><p class="muted">Strength records use estimated 1RM from sets of 1–10 reps. Cardio pace records are based on completed sessions within ±10% of the stated distance.</p><div id="recordContent"></div></div><div class="panel"><div class="tag">PROGRESSIVE OVERLOAD</div><h2>Next Session Targets</h2><p class="muted">Recommendations use your last completed session. When every set reaches the top of its prescribed rep range, a small weight increase is suggested. Adjust for technique, recovery and comfort.</p><div id="overloadContent"></div></div></main><main id="settings" class="hidden"><section class="panel nf-appearance"><div class="tag">YOUR PATH / APPEARANCE</div><h2>Make it yours</h2><p class="muted">Switch the appearance of YOUR PATH. Your training data, accounts and connections stay unchanged.</p><div class="nf-theme-options" role="group" aria-label="Visual theme"><button type="button" class="nf-theme-option" data-nf-theme="path" aria-pressed="true"><span class="nf-swatch yp-swatch-path"></span><strong>YOUR PATH · Midnight</strong><small>Signature · Mint &amp; lavender</small></button><button type="button" class="nf-theme-option" data-nf-theme="tactical" aria-pressed="false"><span class="nf-swatch nf-swatch-dark"></span><strong>Legacy Dark</strong><small>Original · Deep forest</small></button><button type="button" class="nf-theme-option" data-nf-theme="lavender" aria-pressed="false"><span class="nf-swatch nf-swatch-lavender"></span><strong>Bounty &amp; Rosewood</strong><small>Cool white · Rich crimson · Rosewood</small></button><button type="button" class="nf-theme-option" data-nf-theme="forest" aria-pressed="false"><span class="nf-swatch nf-swatch-forest"></span><strong>Avocado &amp; Lemon Cake</strong><small>Avocado green · Light lemon cream</small></button><button type="button" class="nf-theme-option" data-nf-theme="blush" aria-pressed="false"><span class="nf-swatch nf-swatch-blush"></span><strong>Lemon Grove</strong><small>Soft sky blue · Lemon yellow · Honey brown</small></button></div></section><section class="panel" id="ascConnectedApps"><div class="tag">INTEGRATIONS</div><h2>Connected Apps</h2><p class="muted">Connect Strava for activity, Oura for recovery and Apple Health for nutrition. Sign in to YOUR PATH first. Existing records are retained.</p><div class="grid2"><div class="exercise"><h3>Strava</h3><div id="ascStravaStatus" class="muted">Checking connection…</div><p id="nfStravaFreshness" class="muted" style="font-size:12px;margin:6px 0" aria-live="polite">No successful sync recorded on this device yet.</p><div class="actions"><button type="button" id="ascStravaConnect">Connect Strava</button><button type="button" id="ascStravaSync">Sync activities</button><button type="button" id="ascStravaDisconnect" class="secondary">Disconnect</button></div></div><div class="exercise"><h3>Oura</h3><div id="ascOuraStatus" class="muted">Checking connection…</div><p id="nfOuraFreshness" class="muted" style="font-size:12px;margin:6px 0" aria-live="polite">No successful sync recorded on this device yet.</p><p class="muted">To display your connected Oura email, reconnect once to approve profile permissions. YOUR PATH only displays your email to you.</p><div class="actions"><button type="button" id="ascOuraConnect">Connect Oura</button><button type="button" id="ascOuraSync">Sync recovery</button><button type="button" id="ascOuraDisconnect" class="secondary">Disconnect</button></div></div></div><div class="exercise" id="nfAppleNutrition" aria-label="Apple Health nutrition">
   <details>
    <summary style="cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" style="flex:none;color:#e98da1"><path d="M18 30S4 22 4 13a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 9-14 17-14 17Z"/><path d="M8 18h6l2-5 4 10 2-5h6"/></svg><span style="flex:1"><strong>Apple Health</strong><small style="display:block;opacity:.7;font-size:12px" id="nfAppleConnection">Not connected</small></span><span aria-hidden="true">⌄</span></summary>
    <p class="muted" style="font-size:13px">Sync today's nutrition when you leave Lifesum, or import yesterday's final totals via Apple Shortcuts. Existing manual entries stay as they are.</p>
@@ -2912,6 +2912,17 @@ function ascFirstEarnedRankDate(){
    .filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=today()).sort();
  return dates[0]||null;
 }
+function nfPlannedRestOn(day){return (Array.isArray(db.nfPlannedRestV1)?db.nfPlannedRestV1:[]).some(x=>x&&x.from<=day&&day<=x.to);}
+function nfRankGapDays(from,to){
+ const a=new Date(from+'T12:00:00Z'),b=new Date(to+'T12:00:00Z');if(!Number.isFinite(+a)||!Number.isFinite(+b)||b<a)return 0;
+ const gap=Math.round((b-a)/86400000),covered=new Set();
+ for(const x of (Array.isArray(db.nfPlannedRestV1)?db.nfPlannedRestV1:[])){
+  if(!x||!/^\d{4}-\d{2}-\d{2}$/.test(x.from)||!/^\d{4}-\d{2}-\d{2}$/.test(x.to))continue;
+  const start=new Date(x.from+'T12:00:00Z'),end=new Date(x.to+'T12:00:00Z');
+  for(let i=0;i<14;i++){const d=new Date(+start+i*86400000);if(d>end||d>b)break;if(d>a)covered.add(d.toISOString().slice(0,10));}
+ }
+ return Math.max(0,gap-covered.size);
+}
 function ascRankRecovery(){
  const firstEarned=ascFirstEarnedRankDate();
  const noDebt={penalty:0,lost:0,recovered:0,activeDays:0,sessionDays:0,inactiveDays:0,returning:false};
@@ -2920,12 +2931,12 @@ function ascRankRecovery(){
  // historical workout to penalise. Discard every pre-promotion activity date.
  const dates=[...new Set([firstEarned,...ascActiveDates().filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(String(d))&&d>=firstEarned&&d<=today())])].sort();
  const sessionDates=new Set([...(db.workouts||[]).map(w=>w.date),...(db.cardio||[]).map(w=>w.date)]);
- const current=ascDaysSince(dates.at(-1));
+ const current=nfRankGapDays(dates.at(-1),today());
  const inactivePenalty=Math.floor(Math.max(0,current-7)/14);
  // Rebuild recovery from the latest qualifying inactivity gap. Historical records remain immutable.
  let start=-1,debt=0;
  for(let i=1;i<dates.length;i++){
-   const gap=Math.round((new Date(dates[i]+'T12:00:00')-new Date(dates[i-1]+'T12:00:00'))/86400000);
+   const gap=nfRankGapDays(dates[i-1],dates[i]);
    const loss=Math.floor(Math.max(0,gap-7)/14);
    if(loss>0){start=i;debt=loss;}
  }
@@ -3860,13 +3871,23 @@ function ouraHabitMode(id,date=today()){
 }
 // Activity and food quests are derived from logged records, not manual checkboxes.
 // Update today's records once per evidence change; deletion reverses earned quest XP.
+function nfMissionChoice(date=today()){
+ const saved=db.nfSystemMissionsV1?.[date];if(saved&&['training','recovery'].includes(saved.kind))return saved;
+ const base={kind:'training',label:'Record your planned session or 10 minutes of activity',reason:'Follow your plan; no extra session needed.'};
+ if(date!==today()||db.quests?.[date]?.activityLog)return base;
+ const done=(db.workouts||[]).some(w=>w.date===date&&(w.sets||[]).some(z=>Number(z.reps)>0))||(db.cardio||[]).some(c=>c.date===date&&Number(c.minutes)>=10);
+ const snap=window.nfOuraReadinessForCoach?.(date);let rest=false;
+ try{const week=db.nfAIPlans?.[nfWeekMonday(date)];const day=week?.days?.find(d=>d.date===date);rest=day?!(day.sessions||[]).some(x=>['strength','run','cycle','walk','exercise'].includes(x.kind)):new Date(date+'T12:00:00').getDay()%6===0;}catch(_){}
+ if(!done&&(nfPlannedRestOn(date)||rest||(snap?.date===date&&['caution','higher'].includes(snap.level))))return {kind:'recovery',label:'Review recovery and choose a manageable day',reason:nfPlannedRestOn(date)?'Protected rest day: prioritise recovery.':rest?'No scheduled session: rest is part of progress.':'Recovery signals suggest keeping today manageable.'};
+ return base;
+}
 function nfEvidenceQuestModes(date=today()){
  const foods=(db.nfNutrition?.entries||[]).filter(e=>String(e.date||'').slice(0,10)===date);
  const nutrition=foods.some(e=>Number.isFinite(Number(e.kcal)) && e.kcal!==null && e.kcal!=='' && Number(e.kcal)>0);
  const strength=(db.workouts||[]).some(w=>String(w.date||'').slice(0,10)===date && (w.sets||[]).some(set=>Number(set.reps)>0));
  const activeMinutes=(db.cardio||[]).filter(c=>String(c.date||'').slice(0,10)===date).reduce((sum,c)=>sum+Math.max(0,Number(c.minutes)||0),0);
  return {
-  activityLog:{automatic:true,qualifies:strength||activeMinutes>=10,detail:strength?'Strength workout logged':activeMinutes>0?Math.round(activeMinutes)+' activity minutes logged':'Auto-completes from Train or synced activity'},
+  activityLog:nfMissionChoice(date).kind==='recovery'?{automatic:false,manual:true,qualifies:!!db.quests?.[date]?.activityLog,detail:nfMissionChoice(date).reason}:{automatic:true,qualifies:strength||activeMinutes>=10,detail:strength?'Strength workout logged':activeMinutes>0?Math.round(activeMinutes)+' activity minutes logged':'Auto-completes from Train or synced activity'},
   nutritionLog:{automatic:true,qualifies:nutrition,detail:nutrition?'Food logged in Nutrition':'Auto-completes from Nutrition'}
  };
 }
@@ -3875,8 +3896,10 @@ function nfSyncEvidenceQuests(date=today()){
  const record=db.quests[date] ||= {};
  let changed=false;
  for(const [id,mode] of Object.entries(modes)){
+  if(mode.manual)continue;
   const prior=Boolean(record[id]);
   if(prior===mode.qualifies)continue;
+  if(id==='activityLog'&&mode.qualifies){db.nfSystemMissionsV1??={};db.nfSystemMissionsV1[date]=nfMissionChoice(date);}
   record[id]=mode.qualifies;
   const amount=quests.find(q=>q[0]===id)?.[2]||0;
   db.xp=Math.max(0,(Number(db.xp)||0)+(mode.qualifies?amount:-amount));
@@ -3931,7 +3954,7 @@ function renderQuests(){
   const evidence=nfEvidenceQuestModes()[id];
   const proteinMode=id==='protein'?nfProteinNutritionMode():null;
   const mode=isOura?ouraHabitMode(id):evidence||proteinMode||{automatic:false,value:null};
-  const displayLabel=id==='protein'?'Hit your protein target ('+(Number(db.nfNutrition?.targets?.protein)>0?Number(db.nfNutrition.targets.protein):190)+' g)':isOura?label.replace(' (Oura)',''):label;
+  const displayLabel=id==='activityLog'?'SYSTEM MISSION · '+nfMissionChoice().label:id==='protein'?'Hit your protein target ('+(Number(db.nfNutrition?.targets?.protein)>0?Number(db.nfNutrition.targets.protein):190)+' g)':isOura?label.replace(' (Oura)',''):label;
   const extra=evidence?` <span class="muted">(${evidence.detail})</span>`:
    proteinMode?` <span class="muted">(${proteinMode.detail})</span>`:
    isOura?` <span class="muted">(${mode.automatic?(id==='steps'?mode.value.toLocaleString()+' steps':' '+mode.value.toFixed(1)+' h')+' · Oura automatic':'manual · Oura unavailable or not synced'})</span>`:'';
@@ -3942,11 +3965,12 @@ function renderQuests(){
  $('weekly').innerHTML=`<p>${n}/5 workout sessions this week</p><div class="bar"><div class="fill" style="width:${Math.min(100,n/5*100)}%"></div></div><p class="muted">Train consistently across your five-day split.</p>`;
 }
 function claimQuest(id,checked){
- if(id==='activityLog'||id==='nutritionLog'||(id==='protein'&&nfProteinNutritionMode().automatic)||(id==='steps'||id==='sleep')&&ouraHabitMode(id).automatic)return;
+ if((id==='activityLog'&&nfMissionChoice().kind!=='recovery')||id==='nutritionLog'||(id==='protein'&&nfProteinNutritionMode().automatic)||(id==='steps'||id==='sleep')&&ouraHabitMode(id).automatic)return;
  const q=quests.find(x=>x[0]===id);if(!q)return;
  db.quests[today()]??={};
  const prior=!!db.quests[today()][id];
  if(prior===checked)return;
+ if(id==='activityLog'){if(checked&&!confirm('Have you reviewed how you feel and chosen a manageable recovery plan? Rest counts; no extra training required.')){renderQuests();return;}db.nfSystemMissionsV1??={};db.nfSystemMissionsV1[today()]=nfMissionChoice();}
  db.quests[today()][id]=checked;
  db.xp=Math.max(0,(Number(db.xp)||0)+(checked?q[2]:-q[2]));
  save();renderQuests();
@@ -4834,7 +4858,7 @@ function nfMaleEquipmentPanel(){
    const locked=!u.levels[i],selected=e[type]===rank&&!nfSelectedSpecialItem(type)&&!locked;
     const requirements=(rank==='ss'||rank==='s')?nfEquipmentTierChecklist(type,rank,u.progress,u.stages):[];
     const needs=requirements.filter(r=>!r.complete).map(r=>r.label+' '+Math.min(r.current,r.target)+'/'+r.target).join(' · ');
-   return `<button type="button" class="nf-equip-card ${selected?'selected':''} ${rank==='ss'?'nf-tier-ss':''}" ${locked?'disabled':''} data-nf-equip-type="${type}" data-nf-equip-rank="${rank}" aria-pressed="${selected}"><img class="nf-equip-inventory-thumbnail ${rank==='ss'?'nf-ss-preview-image':''}" src="${nfEquipmentInventoryThumbnail(type,rank,femaleAvatar)}" alt="${label} ${rank.toUpperCase()} tier" loading="lazy" onerror="this.onerror=null;this.src=nfEquipmentImage('${type}','${rank}')" ><span>${rank.toUpperCase()} ${selected?'✓ EQUIPPED':locked?'🔒 LOCKED':'EQUIP'}</span>${requirements.length?`<small class="nf-gear-requirements" title="${nfSafeText(needs)}">${requirements.filter(c=>c.complete).length}/${requirements.length} requirements</small>`:''}</button>`;
+   return `<button type="button" class="nf-equip-card ${selected?'selected':''} ${rank==='ss'?'nf-tier-ss':''}" ${locked?'disabled':''} data-nf-equip-type="${type}" data-nf-equip-rank="${rank}" aria-pressed="${selected}"><img loading="lazy" decoding="async" class="nf-equip-inventory-thumbnail ${rank==='ss'?'nf-ss-preview-image':''}" src="${nfEquipmentInventoryThumbnail(type,rank,femaleAvatar)}" alt="${label} ${rank.toUpperCase()} tier" loading="lazy" onerror="this.onerror=null;this.src=nfEquipmentImage('${type}','${rank}')" ><span>${rank.toUpperCase()} ${selected?'✓ EQUIPPED':locked?'🔒 LOCKED':'EQUIP'}</span>${requirements.length?`<small class="nf-gear-requirements" title="${nfSafeText(needs)}">${requirements.filter(c=>c.complete).length}/${requirements.length} requirements</small>`:''}</button>`;
   }).join('')}</div>${nfEquipmentTierChecklist(type,'ss',u.progress,u.stages).length?`<details class="nf-ss-progress"><summary>SS Masterwork progress · ${nfEquipmentTierChecklist(type,'ss',u.progress,u.stages).filter(c=>c.complete).length}/${nfEquipmentTierChecklist(type,'ss',u.progress,u.stages).length} requirements</summary>${nfEquipmentTierChecklist(type,'ss',u.progress,u.stages).map(c=>`<div class="nf-ss-check ${c.complete?'done':''}"><span>${c.complete?'✓':'◇'} ${nfSafeText(c.label)}</span><strong>${Math.min(c.current,c.target)}/${c.target}</strong></div>`).join('')}</details>`:''}</div>`;
  }).join('')}
  <p class="nf-equip-note">Equipment milestones are game achievements. They do not award extra XP. Gear appears on your avatar when equipped. Equipment uses calibrated positioning for all seven male and female character forms. Slight pose and artwork differences may still require future refinement.</p></section>`;
@@ -5402,10 +5426,14 @@ function renderCardioChart(){const el=$u('cardioChart');if(!el)return;const week
 }
 window.ascensionPower=power;
 const oldSave=save;
-save=function(){oldSave();try{renderAthlete();renderSkills();renderAnalytics();renderCardioChart();window.refreshAscensionOverview?.()}catch(e){console.warn(e)}};
+function nfViewVisible(id){const e=document.getElementById(id);return !!e&&!e.closest('.hidden,[hidden]');}
+function nfRenderVisibleHeavy(){if(nfViewVisible('hunter'))renderAthlete();if(nfViewVisible('skillTrees'))renderSkills();if(nfViewVisible('analytics'))renderAnalytics();if(nfViewVisible('cardioChart'))renderCardioChart();}
+window.nfGearPreview=()=>NF_MALE_EQUIPMENT_TYPES.map(([type,label])=>{const u=nfEquipmentUnlocks(type),cfg=NF_EQUIPMENT_REQUIREMENTS[type],i=u.levels.findIndex(x=>!x);return i<0?null:{label,tier:NF_MALE_EQUIPMENT_RANKS[i].toUpperCase(),progress:u.progress,target:cfg.levels[i],unit:cfg.unit,requirements:i>=6?nfEquipmentTierChecklist(type,NF_MALE_EQUIPMENT_RANKS[i],u.progress,u.stages).filter(c=>!c.complete).map(c=>c.label+' '+Math.min(c.current,c.target)+'/'+c.target):[]};}).filter(Boolean);
+save=function(){oldSave();try{nfCaptureEquipmentAchievements();nfEvaluateSpecialCollections();nfRenderVisibleHeavy();window.refreshAscensionOverview?.()}catch(e){console.warn(e)}};
 const oldRender=renderAll;
-renderAll=function(){oldRender();renderAthlete();renderSkills();renderAnalytics();renderCardioChart()};
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='hunter')renderAthlete();if(b.dataset.tab==='analytics')renderAnalytics()}));
+renderAll=function(){oldRender();nfCaptureEquipmentAchievements();nfEvaluateSpecialCollections();nfRenderVisibleHeavy()};
+document.querySelectorAll('main').forEach(m=>new MutationObserver(()=>{if(!m.classList.contains('hidden'))requestAnimationFrame(nfRenderVisibleHeavy)}).observe(m,{attributes:true,attributeFilter:['class']}));
+document.querySelectorAll('details').forEach(d=>{if(d.querySelector('#skillTrees'))d.addEventListener('toggle',()=>{if(d.open)renderSkills()})});
 window.nfSyncSkillUnlocks=()=>{nfSkillUnlockCounts();nfCaptureEquipmentAchievements();};
 /* Friends v3 public-safe character snapshot bridge.
    Runs inside the main private app closure so other athletes never receive raw save data. */
@@ -5847,7 +5875,7 @@ function nfCloudExport(data,kind='phone'){
  a.href=url;a.download='YOUR-PATH-'+kind+'-recovery-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-function activate(d){if(!validData(d))throw Error('Cloud save has an invalid format.');applying=true;try{db={...db,...d};if(!Object.prototype.hasOwnProperty.call(d,'nfRankLedgerV1'))delete db.nfRankLedgerV1;if(!Object.prototype.hasOwnProperty.call(d,'nfStrengthTrialAwardsV1'))delete db.nfStrengthTrialAwardsV1;localStorage.setItem(key,JSON.stringify(db));renderAll();window.nfSyncSkillUnlocks?.();nfActivateNoticeInbox();window.dispatchEvent(new Event('nf:cloud-save-loaded'))}finally{applying=false}}
+function activate(d){if(!validData(d))throw Error('Cloud save has an invalid format.');applying=true;try{db={...db,...d};if(!Object.prototype.hasOwnProperty.call(d,'nfRankLedgerV1'))delete db.nfRankLedgerV1;for(const field of ['nfSystemMissionsV1','nfPlannedRestV1'])if(!Object.prototype.hasOwnProperty.call(d,field))delete db[field];if(!Object.prototype.hasOwnProperty.call(d,'nfStrengthTrialAwardsV1'))delete db.nfStrengthTrialAwardsV1;localStorage.setItem(key,JSON.stringify(db));renderAll();window.nfSyncSkillUnlocks?.();nfActivateNoticeInbox();window.dispatchEvent(new Event('nf:cloud-save-loaded'))}finally{applying=false}}
 function nfMergeRecords(base,local,remote){
  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
  if(!validData(local)||!validData(remote))return null;
@@ -6207,7 +6235,7 @@ async function syncStrava(){
   const secretChanged=nfSecretRefreshProgress();
   if(added||corrected||reconciled||secretChanged)refreshViews();
   if(secretChanged)nfSecretMaybeReveal();
- window.nfAuditImport?.('Strava',{message:`${added} imported, ${corrected} corrected, ${reconciled} reconciled, ${skipped} skipped`});
+ window.nfAuditImport?.('Strava',{message:`${added} imported, ${corrected} corrected, ${reconciled} reconciled, ${skipped} skipped`});window.nfRecordProviderHealth?.('Strava',true);
  say('Strava: '+added+' activities imported (including Other Exercise), '+corrected+' distances corrected, '+reconciled+' overlapping Oura workouts reconciled, '+skipped+' skipped/already present. '+(r.activities||[]).length+' checked.');
 }
 function renderRecovery(){const items=Object.values(db.ouraRecovery||{}).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,7);
@@ -6276,7 +6304,7 @@ function importOuraWorkouts(rows){
 nfMigrateOuraExerciseSessions();
 const nfExistingRenderAll=renderAll;
 renderAll=function(...args){nfMigrateOuraExerciseSessions();return nfExistingRenderAll(...args);};
-async function syncOura(){const r=await api('sync',{provider:'oura',timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'Australia/Brisbane'});db.ouraConnected=true;db.ouraSyncFailed=false;db.ouraRecovery??={};for(const x of r.recovery||[])db.ouraRecovery[x.date]=x;applyOuraHabits(r.recovery||[]);const w=importOuraWorkouts(r.workouts||[]);save();renderRecovery();renderQuests();window.dispatchEvent(new Event('nf:oura-synced'));if(w.added||w.secretChanged)refreshViews();if(w.secretChanged)nfSecretMaybeReveal();window.nfAuditImport?.('Oura',{message:`${w.added} imported, ${w.duplicates} duplicates skipped, ${w.uncertain} uncertain`});const todayDate=typeof today==='function'?today():new Date().toLocaleDateString('en-CA');
+async function syncOura(){const r=await api('sync',{provider:'oura',timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'Australia/Brisbane'});db.ouraConnected=true;db.ouraSyncFailed=false;db.ouraRecovery??={};for(const x of r.recovery||[])db.ouraRecovery[x.date]=x;applyOuraHabits(r.recovery||[]);const w=importOuraWorkouts(r.workouts||[]);save();renderRecovery();renderQuests();window.dispatchEvent(new Event('nf:oura-synced'));if(w.added||w.secretChanged)refreshViews();if(w.secretChanged)nfSecretMaybeReveal();window.nfAuditImport?.('Oura',{message:`${w.added} imported, ${w.duplicates} duplicates skipped, ${w.uncertain} uncertain`});window.nfRecordProviderHealth?.('Oura',true);const todayDate=typeof today==='function'?today():new Date().toLocaleDateString('en-CA');
  const recent=(r.recovery||[]).filter(x=>x&&x.date).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
  const todayValues=(r.recovery||[]).find(x=>x?.date===todayDate);
  const readyToday=todayValues?.readiness!=null;
@@ -6303,13 +6331,13 @@ async function autoSync(force=false){
     const delay=limited?60*60*1000:Math.min(2*60*60*1000,Math.pow(2,providerFailures[provider])*5*60*1000);
     nextProviderRetry[provider]=Date.now()+delay;
     if(provider==='oura'){db.ouraSyncFailed=true;renderQuests()}
-    window.nfAuditImport?.(provider,{message:'Sync failed; automatic retry delayed: '+String(e.message).slice(0,110)});
+    window.nfAuditImport?.(provider,{message:'Sync failed; automatic retry delayed: '+String(e.message).slice(0,110)});window.nfRecordProviderHealth?.(provider,false);
     say(`${provider} sync unavailable. Automatic retries paused for ${Math.ceil(delay/60000)} min. You can retry manually from Connected Apps.`);
    }
   }
  }finally{autoSyncBusy=false}
 }
-async function action(provider,kind){if(working)return;working=true;try{say('Working…');if(kind==='connect')connect(provider);if(kind==='sync')await (provider==='strava'?syncStrava():syncOura());if(kind==='disconnect'){if(!confirm('Disconnect '+provider+'? Previously imported training data will remain in YOUR PATH.'))return;await api('disconnect',{provider});if(provider==='oura'){db.ouraConnected=false;save();renderQuests()}say(provider+' disconnected.');await statuses()}}catch(e){if(provider==='oura'&&kind==='sync'){db.ouraSyncFailed=true;renderQuests()}say('Could not '+kind+' '+provider+': '+e.message)}finally{working=false}}
+async function action(provider,kind){if(working)return;working=true;try{say('Working…');if(kind==='connect')connect(provider);if(kind==='sync')await (provider==='strava'?syncStrava():syncOura());if(kind==='disconnect'){if(!confirm('Disconnect '+provider+'? Previously imported training data will remain in YOUR PATH.'))return;await api('disconnect',{provider});if(provider==='oura'){db.ouraConnected=false;save();renderQuests()}say(provider+' disconnected.');await statuses()}}catch(e){if(provider==='oura'&&kind==='sync'){db.ouraSyncFailed=true;renderQuests()}if(kind==='sync')window.nfRecordProviderHealth?.(provider,false);say('Could not '+kind+' '+provider+': '+e.message)}finally{working=false}}
 async function init(){for(const p of ['strava','oura'])for(const kind of ['Connect','Sync','Disconnect'])$i('asc'+p[0].toUpperCase()+p.slice(1)+kind)?.addEventListener('click',()=>action(p,kind.toLowerCase()));renderRecovery();try{for(let n=0;n<40&&!window.supabase?.createClient;n++)await new Promise(r=>setTimeout(r,150));if(!window.supabase?.createClient)throw Error('Supabase authentication library unavailable');sup=window.supabase.createClient(PROJECT,PUB,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});await callback();await statuses();await autoSync(true);setInterval(()=>autoSync(),60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')autoSync()});window.addEventListener('focus',()=>autoSync());}catch(e){say(e.message)}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
@@ -8925,6 +8953,10 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
  function tileSummary(key,text){const value=String(text||'').replace(/\s+/g,' ').trim()||'Waiting for advice';const preview=$('ypx'+key+'Preview'),button=$('ypx'+key+'Toggle');if(preview.textContent!==value)preview.textContent=value;button.title=value;button.setAttribute('aria-label',tileNames[key]+': '+value);}
  function point(action,headline,fallback){const a=String(action||'').trim().replace(/\s+/g,' '),h=String(headline||'').trim();return a&&a.length<=66?a:h||a||fallback;}
  const localPoints={Today:'Reading your day…',Forward:'Reading your trends…'};
+ const homeVisible=()=>!document.getElementById('home')?.classList.contains('hidden');
+ const coachVisible=()=>!document.hidden&&(homeVisible()||!root.classList.contains('hidden'));
+ function publishHome(){window.dispatchEvent(new Event('nf:home-coach-updated'));}
+ window.nfHomeCoachRead=()=>{const uid=ctx()?.user?.id,c=uid&&active(uid)?getCache(uid):null;const valid=!!(c&&c.day===date()&&isBrief(c.result)&&!failed);return {headline:valid?point(c.result.todayAction,c.result.todayHeadline,'Your check-in'):localPoints.Today,detail:valid?c.result.today:($('ypxTodayLocalAction')?.textContent||''),source:valid?'AI check-in':'Local guidance',time:valid?c.time:null,active:!!(uid&&active(uid)),busy};};
  for(const key of Object.keys(tileNames))$('ypx'+key+'Toggle').addEventListener('click',()=>{const button=$('ypx'+key+'Toggle'),open=button.getAttribute('aria-expanded')!=='true';for(const k of Object.keys(tileNames)){const show=k===key&&open;$('ypx'+k+'Toggle').setAttribute('aria-expanded',String(show));$('ypx'+k+'Details').hidden=!show;}});
  const canRead=()=>typeof db!=='undefined'&&db&&typeof window.ypInsightsAnalyse==='function';
  function liftKind(name){
@@ -8962,7 +8994,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   $('ypxTodayWindow').textContent='Past three recorded calendar days · '+r.from+' to '+r.to+' (including today; not an exact 72-hour clock)';
   const tiles=[['TRAINING',r.strengthSessions+' lift · '+r.cardioSessions+' cardio',r.strengthSets+' logged sets · '+fmt(r.cardioMinutes,0)+' cardio min'],['PRIOR-DAY NUTRITION',n.completeDays+'/2 complete days',n.completeDays?fmt(n.averageKcal,0)+' kcal/day'+(n.proteinDays?' · '+fmt(n.averageProteinG,0)+' g protein':''):'No complete prior-day totals'],['RECOVERY',o.latestReadiness===null?'No readiness reading':fmt(o.latestReadiness,0)+'/100',o.latestDate?'Oura · '+o.latestDate+(o.sleepAvgHours===null?'':' · '+fmt(o.sleepAvgHours,1)+' h avg sleep'):(o.sleepAvgHours===null?'Sync Oura for recent data':fmt(o.sleepAvgHours,1)+' h avg sleep')]];
   $('ypxRecentGrid').innerHTML=tiles.map(t=>'<div class="ypx-recent-tile"><small>'+esc(t[0])+'</small><strong>'+esc(t[1])+'</strong><span>'+esc(t[2])+'</span></div>').join('');
-  const done=r.todayStrength+r.todayCardio,low=o.latestDate===r.to&&o.latestReadiness!==null&&o.latestReadiness<70;
+  const done=r.todayStrength+r.todayCardio,low=nfPlannedRestOn(r.to)||(o.latestDate===r.to&&o.latestReadiness!==null&&o.latestReadiness<70);
   $('ypxTodayLocalHeadline').textContent=low?'Make recovery the priority':done?'Build on what you’ve already done today':'Choose a manageable day';
   $('ypxTodayLocalCopy').textContent=(r.strengthSessions+r.cardioSessions?'Your recent logs show '+r.strengthSessions+' strength and '+r.cardioSessions+' cardio session(s). ':'No completed training is recorded in this window. ')+(done?'You have already logged activity today. ':'')+(o.latestReadiness===null?'Recovery data is missing.':o.latestDate!==r.to?'The latest readiness reading is not from today.':'Today’s Oura readiness is '+o.latestReadiness+'/100.')+(r.scheduledToday.length?' Remaining approved plan: '+r.scheduledToday.map(a=>a.title).join(', ')+'.':'');
   $('ypxTodayLocalAction').textContent=low?'Keep any remaining session easy if you feel fatigued; prioritise sleep and recovery.':done?'Allow time to recover rather than adding training just to meet a target.':'Check how you feel and follow your planned session if recovered, keeping effort manageable.';
@@ -9089,13 +9121,13 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
  let busy=false,doneFor=null,questionHistory=[],seenUser=null,queued=false,earliestNext=0,failed=false;
  // Use meaningful changes, rather than clock minutes, to trigger new coaching.
  const dayPart=()=>{const h=new Date().getHours();return h<12?'morning':h<17?'afternoon':'evening'};
- const coachStamp=m=>fingerprint({summary:m.payload,recent72:m.recent72,part:dayPart()});
+ const coachStamp=m=>fingerprint({summary:m.payload,recent72:m.recent72,part:dayPart(),rest:nfPlannedRestOn(date())});
  const cooldown=20*60*1000,autoLimit=6;
  const autoKey=uid=>'ypx-coach-auto-v2:'+uid;
  function autoHistory(uid){try{const h=JSON.parse(localStorage.getItem(autoKey(uid))||'[]');return Array.isArray(h)?h.filter(t=>Number.isFinite(t)&&Date.now()-t<86400000&&t<=Date.now()):[]}catch(_){return []}}
  function reserveAuto(uid){try{localStorage.setItem(autoKey(uid),JSON.stringify([...autoHistory(uid),Date.now()]))}catch(_){}}
  function eligible(uid){const h=autoHistory(uid);return h.length<autoLimit&&(!h.length||Date.now()-h.at(-1)>=cooldown);}
- function coachContext(r){const time=new Date().toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});return `Local ${time}. Today: ${r.todayStrength} lift, ${r.todayCardio} cardio logged. Nutrition is an end-of-day summary; today's food is excluded. Discuss food only for past completed days, never today's intake or missing logs. Plan excludes logged matches.`.slice(0,220);}
+ function coachContext(r){const time=new Date().toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});return `Local ${time}. ${nfPlannedRestOn(date())?'Planned rest today; respect recovery. ':''}Today: ${r.todayStrength} lift, ${r.todayCardio} cardio logged. Food is end-of-day; never assess today's intake or missing logs. Discuss historical food only. Plan excludes logged matches.`.slice(0,220);}
 
  const memories=new Map(),memoLoaded=new Set(),memoLoading=new Set();
  const recentReview=uid=>(memories.get(uid)||[]).filter(x=>x?.type==='review').slice(-1)[0]||null;
@@ -9144,6 +9176,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   const user=ctx()?.user,client=ctx()?.client;
   if(!user?.id||!client)return;
   if(!active(user.id))return;
+  const saveContext=window.nfAppleCloudContext?.();if(saveContext&&(!saveContext.ready||saveContext.user?.id!==user.id))return;
   const metrics=computeSignals();if(!metrics)return;
   const stamp=coachStamp(metrics),cache=getCache(user.id),now=Date.now();
   const fresh=cache?.day===date()&&cache?.fingerprint===stamp&&isBrief(cache.result)&&now-cache.time<12*3600e3;
@@ -9167,10 +9200,10 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
    else{renderAI(data);setCache(sentUser,{fingerprint:stamp,result:data,time:Date.now(),day:metrics.recent72.to});}
    if(data.memoryStored)loadMemory(sentUser,client,true);
   }catch(e){if(ctx()?.user?.id!==sentUser)return;failed=true;clearBrief();renderPrior(sentUser);state('AI · OFFLINE','error');notice((e?.message||'AI temporarily unavailable.')+' Showing local guidance until the next successful AI check-in.',true);$('ypxFreshness').textContent='Local fallback · AI unavailable';earliestNext=Date.now()+(/limit|429/i.test(e?.message||'')?60*60*1000:5*60*1000)}
-  finally{busy=false;$('ypxAsk').disabled=false;$('ypxRefresh').disabled=false}
+  finally{busy=false;$('ypxAsk').disabled=false;$('ypxRefresh').disabled=false;publishHome()}
  }
  function refresh(trigger=false){
-  if(root.classList.contains('hidden'))return;
+  if(!coachVisible())return;
   if(!canRead()){notice('Your activity is loading. Insights will appear when your data is ready.');return;}
   let metrics=null;try{metrics=computeSignals();draw(metrics)}catch(e){console.warn('Orbit Insights failed to read a signal',e);notice('Some training data could not be analysed. No records were changed.',true);return;}
   const cloud=ctx(),user=cloud?.user;
@@ -9191,7 +9224,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
 
 
  }
- function queue(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})}
+ function queue(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();publishHome()})}
  $('ypxAIActivate').addEventListener('click',()=>{const user=ctx()?.user?.id;if(!user)return;try{localStorage.setItem(consentKey(user),'yes')}catch(_){notice('Your browser is blocking local preferences.',true);return}refresh(true)});
  $('ypxAIDisable').addEventListener('click',()=>{const user=ctx()?.user?.id;if(!user)return;try{localStorage.removeItem(consentKey(user));clearCache(user)}catch(_){}doneFor=null;$('ypxPrivacyStatus').textContent='Coaching paused. Your previous private notes remain available until you delete them.';refresh()});
  $('ypxMemoryDelete').addEventListener('click',async()=>{
@@ -9212,9 +9245,10 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
  $('ypxQuestion').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ypxAsk').click()}});
  document.querySelectorAll('[data-nf-menu="insights"],[data-tab="insights"]').forEach(b=>b.addEventListener('click',()=>setTimeout(queue,50)));
  window.addEventListener('nf:cloud-save-loaded',()=>setTimeout(queue,80));window.addEventListener('nf:oura-synced',()=>setTimeout(queue,70));window.addEventListener('nf:local-saved',()=>setTimeout(queue,150));
- window.addEventListener('focus',queue);window.addEventListener('online',queue);document.addEventListener('visibilitychange',()=>{if(!document.hidden)queue()});setInterval(()=>{if(!document.hidden&&!root.classList.contains('hidden'))queue()},60000);
+ window.addEventListener('focus',queue);window.addEventListener('online',queue);document.addEventListener('visibilitychange',()=>{if(!document.hidden)queue()});setInterval(()=>{if(coachVisible())queue()},60000);
  new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['class']});
- if(!root.classList.contains('hidden'))queue();
+ new MutationObserver(queue).observe(document.getElementById('home'),{attributes:true,attributeFilter:['class']});
+ if(coachVisible())queue();
 })();
 
 </script>
@@ -9229,11 +9263,12 @@ const ctx=()=>window.nfAppleCloudContext?.()||{};
 const localDay=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return localDay(d)};
 const msg=s=>{$('nfAppleMessage').textContent=s};
-let working=false,lastCheck=0,owner=null,tokenInMemory='',connected=false,foodSyncError='',latestRows=[];
+let working=false,lastCheck=0,lastFull=0,lastVerified=0,retryAt=0,failures=0,owner=null,tokenInMemory='',connected=false,foodSyncError='',latestRows=[];
 function renderFoodStatus(){
  const block=$('nfAppleFoodStatus'),detail=$('nfAppleFoodDetail'),title=$('nfAppleFoodTitle');
- if(!connected){block.hidden=true;return;}
+ if(!connected){block.hidden=true;$('nfAppleRestore').hidden=true;return;}
  const day=$('nfNutritionDate').value||localDay(),entries=ensure().entries.filter(e=>e.date===day),manual=entries.some(e=>e.source!=='apple_health'),imported=entries.find(e=>e.source==='apple_health'),row=latestRows.find(r=>r.day===day);
+ $('nfAppleRestore').hidden=!(manual||ensure().appleReceipts[day]==='deleted');
  if(manual){title.textContent='Manual nutrition totals';detail.textContent='Apple Health connected · manual entries protected for this date.';}
  else if(imported){title.textContent='Food imported from Apple Health';const at=imported.appleRevision||imported.loggedAt;detail.textContent=at?'Updated '+new Date(at).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'Daily totals imported.';}
  else if(ensure().appleReceipts[day]==='deleted'){title.textContent='Apple Health connected';detail.textContent='Import removed for this date. Use manual editing if needed.';}
@@ -9247,7 +9282,7 @@ function setConnection(value){
  const fallback=$('nfNutritionFallback');if(!next)fallback.open=true;else if(changed&&!$('nfNutritionReview').hidden)fallback.open=true;else if(changed)fallback.open=false;
  renderFoodStatus();
 }
-function authChanged(){owner=null;tokenInMemory='';latestRows=[];foodSyncError='';setConnection(false);$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;$('nfAppleConnection').textContent='Checking connection…';lastCheck=0;setTimeout(()=>sync(false),300)}
+function authChanged(){owner=null;tokenInMemory='';latestRows=[];foodSyncError='';setConnection(false);$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;$('nfAppleConnection').textContent='Checking connection…';lastCheck=0;lastFull=0;lastVerified=0;retryAt=0;failures=0;setTimeout(()=>sync(false),300)}
 function displayToken(token){tokenInMemory=token;$('nfAppleToken').value=token;$('nfAppleTokenArea').hidden=false;}
 const hex=bytes=>Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');
 function checkedAccount(uid){const c=ctx();return c.user?.id===uid&&c.ready&&!c.busy&&!c.dirty;}
@@ -9267,21 +9302,25 @@ function merge(rows,nowDay=localDay()){
  return {imported,skipped,changed};
 }
 async function sync(manual=false,force=false){
- if(working)return;if(!manual&&!force&&Date.now()-lastCheck<20000)return;
+ if(working)return;if(!manual&&(Date.now()<retryAt||Date.now()-lastCheck<(force?8000:45000)))return;
  const c=ctx(),uid=c.user?.id;if(!uid||!c.client){setConnection(false);$('nfAppleConnection').textContent='Sign in to connect';if(manual)msg('Sign in under Profile & Cloud Sync.');return;}
  if(!checkedAccount(uid)){if(manual)msg('Waiting for your account cloud save to finish syncing. Try again shortly.');return;}
- if(owner!==uid){owner=uid;tokenInMemory='';latestRows=[];foodSyncError='';setConnection(false);$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;}
+ if(owner!==uid){owner=uid;lastFull=0;lastVerified=0;failures=0;retryAt=0;tokenInMemory='';latestRows=[];foodSyncError='';setConnection(false);$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;}
  working=true;lastCheck=Date.now();$('nfAppleFoodSync').disabled=true;if(manual){msg('Checking Apple Health imports…');if(connected)$('nfAppleFoodDetail').textContent='Checking for new nutrition…';}
  try{
-  const t=await c.client.from(TOKEN_TABLE).select('created_at,timezone').eq('user_id',uid).maybeSingle();if(t.error)throw t.error;
+  const full=manual||!lastFull||Date.now()-lastFull>=600000;
+  const t=full?await c.client.from(TOKEN_TABLE).select('created_at,timezone').eq('user_id',uid).maybeSingle():{data:connected?{timezone:panel.dataset.timezone}:null};if(t.error)throw t.error;
   if(!checkedAccount(uid))return;
+  if(t.data)panel.dataset.timezone=t.data.timezone||'';
   $('nfAppleConnection').textContent=t.data?'Connected · '+t.data.timezone:'Not connected';
   $('nfAppleRevoke').disabled=!t.data;$('nfAppleCreate').textContent=t.data?'Replace connection token':'Connect Apple Health';setConnection(!!t.data);
-  if(!t.data){if(manual)msg('Create a connection token and set up your Shortcut first.');return;}
+  if(!t.data){lastFull=Date.now();if(manual)msg('Create a connection token and set up your Shortcut first.');return;}
   const since=new Date();since.setDate(since.getDate()-90);
-  const q=await c.client.from(DAY_TABLE).select('day,kcal,protein,carbs,fat,updated_at').eq('user_id',uid).gte('day',localDay(since)).lte('day',localDay()).order('day',{ascending:false});if(q.error)throw q.error;
+  let query=c.client.from(DAY_TABLE).select('day,kcal,protein,carbs,fat,updated_at').eq('user_id',uid).gte('day',localDay(since)).lte('day',localDay());
+  const cursor=latestRows.map(r=>r.updated_at).sort().at(-1);if(!full&&cursor)query=query.gte('updated_at',cursor);
+  const q=await query.order('day',{ascending:false});if(q.error)throw q.error;
   if(!checkedAccount(uid))return;
-  const rows=q.data||[],result=rows.length?merge(rows):{imported:0,skipped:0,changed:false};latestRows=rows;foodSyncError='';
+  const rows=q.data||[],result=rows.length?merge(rows):{imported:0,skipped:0,changed:false};latestRows=full?rows:[...new Map([...latestRows,...rows].map(r=>[r.day,r])).values()];if(full)lastFull=Date.now();lastVerified=Date.now();failures=0;retryAt=0;foodSyncError='';
   if(result.changed){
    // Today's imported totals affect today's quest; only yesterday may earn delayed quest XP.
    const t=localDay();
@@ -9291,9 +9330,9 @@ async function sync(manual=false,force=false){
    if(rows.some(r=>r.day===y)&&(!promotion||promotion<y)&&db.nfNutrition.entries.some(e=>e.date===y&&e.source==='apple_health'))nfSyncProteinQuest(y);
    save();
   }
-  const latest=rows.map(r=>r.updated_at).sort().at(-1);$('nfAppleLast').textContent=latest?'Last received '+new Date(latest).toLocaleString('en-AU'):'No nutrition received yet.';
+  const latest=latestRows.map(r=>r.updated_at).sort().at(-1);$('nfAppleLast').textContent=(latest?'Last totals changed '+new Date(latest).toLocaleString('en-AU'):'No nutrition received yet.')+' · Server checked '+new Date(lastVerified).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'});$('nfAppleLast').title='A server check is not proof that Shortcuts ran. Identical exports do not change the stored totals.';
   if(manual||result.imported)msg(result.imported?`${result.imported} daily ${result.imported===1?'summary':'summaries'} imported. ${result.skipped?result.skipped+' existing or deleted day(s) preserved.':''}`:rows.length?'Nutrition is up to date. Existing manual entries are protected.':'Waiting for the first nutrition export from Shortcuts.');
- }catch(e){if(ctx().user?.id===uid){foodSyncError=String(e.message||e);msg('Apple Health sync: '+foodSyncError.slice(0,160));}}
+ }catch(e){if(ctx().user?.id===uid){foodSyncError=String(e.message||e);failures=Math.min(5,failures+1);retryAt=Date.now()+Math.min(900000,45000*2**failures);msg('Apple Health sync unavailable. Existing nutrition retained. '+foodSyncError.slice(0,120));}}
  finally{working=false;$('nfAppleFoodSync').disabled=false;renderFoodStatus();}
 }
 $('nfAppleCreate').addEventListener('click',async()=>{
@@ -9303,12 +9342,22 @@ $('nfAppleCreate').addEventListener('click',async()=>{
   const token='ah_'+hex(crypto.getRandomValues(new Uint8Array(32))),hash=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token))));
   const timezone=Intl.DateTimeFormat().resolvedOptions().timeZone||'Australia/Brisbane';
   const {error}=await c.client.from(TOKEN_TABLE).upsert({user_id:uid,token_hash:hash,timezone,created_at:new Date().toISOString()},{onConflict:'user_id'});if(error)throw error;
-  if(ctx().user?.id!==uid)return;owner=uid;displayToken(token);$('nfAppleConnection').textContent='Connected · '+timezone;$('nfAppleCreate').textContent='Replace connection token';$('nfAppleRevoke').disabled=false;foodSyncError='';setConnection(true);msg('Copy your private token into Shortcuts. It is shown only now.');
+  if(ctx().user?.id!==uid)return;owner=uid;lastFull=0;panel.dataset.timezone=timezone;displayToken(token);$('nfAppleConnection').textContent='Connected · '+timezone;$('nfAppleCreate').textContent='Replace connection token';$('nfAppleRevoke').disabled=false;foodSyncError='';setConnection(true);msg('Copy your private token into Shortcuts. It is shown only now.');
  }catch(e){msg('Could not create connection: '+String(e.message||e).slice(0,160));}finally{working=false;}
 });
 $('nfAppleCopy').addEventListener('click',async()=>{if(!tokenInMemory||owner!==ctx().user?.id)return;try{await navigator.clipboard.writeText(tokenInMemory);msg('Private token copied. Paste it into the Shortcut header.');}catch{ $('nfAppleToken').type='text';$('nfAppleToken').select();msg('Copy the selected token manually.');}});
 $('nfAppleCopyURL').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ENDPOINT);msg('Import URL copied.');}catch{ $('nfAppleURL').select();msg('Copy the selected URL.');}});
-$('nfAppleRevoke').addEventListener('click',async()=>{const c=ctx(),uid=c.user?.id;if(!uid||working)return;if(!confirm('Disconnect Apple Health? Your Shortcut token will stop working. Existing imported nutrition stays in your log.'))return;working=true;try{const {error}=await c.client.from(TOKEN_TABLE).delete().eq('user_id',uid);if(error)throw error;if(ctx().user?.id!==uid)return;tokenInMemory='';$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;$('nfAppleConnection').textContent='Not connected';latestRows=[];foodSyncError='';setConnection(false);$('nfAppleRevoke').disabled=true;$('nfAppleCreate').textContent='Connect Apple Health';msg('Disconnected. Delete or disable the automation in Shortcuts too.');}catch(e){msg('Could not disconnect: '+String(e.message||e).slice(0,160))}finally{working=false}});
+$('nfAppleRevoke').addEventListener('click',async()=>{const c=ctx(),uid=c.user?.id;if(!uid||working)return;if(!confirm('Disconnect Apple Health? Your Shortcut token will stop working. Existing imported nutrition stays in your log.'))return;working=true;try{const {error}=await c.client.from(TOKEN_TABLE).delete().eq('user_id',uid);if(error)throw error;if(ctx().user?.id!==uid)return;tokenInMemory='';$('nfAppleToken').value='';$('nfAppleTokenArea').hidden=true;$('nfAppleConnection').textContent='Not connected';latestRows=[];lastFull=0;lastVerified=0;foodSyncError='';setConnection(false);$('nfAppleRevoke').disabled=true;$('nfAppleCreate').textContent='Connect Apple Health';msg('Disconnected. Delete or disable the automation in Shortcuts too.');}catch(e){msg('Could not disconnect: '+String(e.message||e).slice(0,160))}finally{working=false}});
+$('nfAppleRestore').addEventListener('click',async()=>{
+ const c=ctx(),uid=c.user?.id,day=$('nfNutritionDate').value||localDay();if(working||!uid||!checkedAccount(uid)){msg('Wait for cloud sync, then try again.');return;}
+ working=true;try{const q=await c.client.from(DAY_TABLE).select('day,kcal,protein,carbs,fat,updated_at').eq('user_id',uid).eq('day',day).maybeSingle();if(q.error)throw q.error;
+ if(!q.data||!checkedAccount(uid)){alert('No saved Apple Health import is available for this date, or cloud sync is busy. Nothing changed.');return;}
+ if(!confirm('Replace your manual nutrition entries for '+day+' with the saved Apple Health total? This will restore automatic updates for this date.'))return;
+ if(!checkedAccount(uid)||$('nfNutritionDate').value!==day)return;
+ const state=ensure(),before=state.entries.slice(),receipt=state.appleReceipts[day];state.entries=state.entries.filter(e=>e.date!==day);delete state.appleReceipts[day];const result=merge([q.data]);if(!result.changed){state.entries=before;if(receipt!==undefined)state.appleReceipts[day]=receipt;return;}
+ if(day===localDay())nfSyncProteinQuest(day);save();latestRows=[...latestRows.filter(r=>r.day!==day),q.data];renderFoodStatus();msg('Apple Health totals restored.');
+ }catch(e){alert('Unable to restore Apple Health: '+String(e.message||e).slice(0,120));}finally{working=false;renderFoodStatus();}
+});
 $('nfAppleSync').addEventListener('click',()=>sync(true));
 $('nfAppleFoodSync').addEventListener('click',()=>sync(true));
 $('nfNutritionDate').addEventListener('change',renderFoodStatus);
@@ -9316,8 +9365,56 @@ window.addEventListener('nf:local-saved',renderFoodStatus);
 window.addEventListener('nf:cloud-save-loaded',renderFoodStatus);
 $('nfAppleURL').value=ENDPOINT;
 window.addEventListener('nf:social-auth-changed',authChanged);window.addEventListener('nf:apple-cloud-ready',()=>setTimeout(()=>sync(false),250));window.addEventListener('focus',()=>sync(false,true));window.addEventListener('online',()=>sync(false,true));document.querySelector('#tabs [data-tab="nutrition"]')?.addEventListener('click',()=>sync(true));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false,true)});setInterval(()=>{if(!document.hidden)sync(false)},20000);setTimeout(()=>sync(false),1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false,true)});setInterval(()=>{if(!document.hidden)sync(false)},45000);setTimeout(()=>sync(false),1000);
 })();
 
 </script>
+<style id="nf-awakening-style">
+#nfHomeSystem{display:grid!important;grid-template-columns:32px minmax(0,1fr) auto;gap:11px;align-items:center;width:100%;margin:0 0 12px;text-align:left;border:1px solid #567b7e;border-radius:17px;padding:12px;background:linear-gradient(145deg,#203d45,#19273b);color:#eaf5f6;box-shadow:0 6px 18px #0002;min-height:76px}#nfHomeSystem strong,#nfHomeSystem small{display:block;overflow-wrap:anywhere}#nfHomeSystem strong{font-size:14px;line-height:1.35}#nfHomeSystem small{font-size:10px;color:#add7d1;margin-bottom:4px;letter-spacing:.08em}#nfHomeSystem .nf-sys-mark{font-size:24px;color:#b6e4d4;text-align:center}#nfHomeSystem:focus-visible{outline:2px solid #9ce5cf}#nfHomeSystem .nf-system-open{font-size:19px;color:#a7c7c8}#nfRankExtras{margin-top:12px}#nfRankExtras details{margin-top:10px;padding:10px;border:1px solid var(--line,#456172);border-radius:12px}#nfRankExtras summary{cursor:pointer;font-weight:700}#nfRankExtras li{font-size:12px;margin:6px 0}#nfRestControls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}#nfRestControls select{width:auto;min-width:115px}#nfRankExtras button{padding:8px 11px;font-size:12px}#nfRankMilestone{font-size:13px;font-weight:700;color:var(--accent,#a6d9c8)}#nfRankCelebration{position:fixed;z-index:5000;inset:auto 12px calc(88px + env(safe-area-inset-bottom)) 12px;max-width:440px;margin:auto;background:#173644;border:1px solid #b6dbb4;box-shadow:0 12px 48px #0008;color:#fff;padding:16px;border-radius:18px;animation:nfRankRise .35s ease both}#nfRankCelebration[hidden]{display:none!important}#nfRankCelebration button{float:right;background:none;color:inherit;border:0;padding:4px 9px}#nfRankCelebration strong{display:block;font-size:22px;color:#e9c684}#nfRankCelebration p{margin:5px 0;font-size:13px}@keyframes nfRankRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){#nfRankCelebration{animation:none}}body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="forest"]) #nfHomeSystem{background:var(--nf-soft,#f5f6ee);border-color:var(--nf-border,#cbdacf);color:var(--nf-ink,#203630)}body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="forest"]) #nfHomeSystem small,body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="forest"]) #nfHomeSystem .nf-sys-mark{color:var(--nf-main,#138769)}
+</style>
+<script id="nf-provider-freshness-js">
+(()=>{
+ const stamp=t=>new Date(t).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+ const owner=()=>window.nfAppleCloudContext?.()?.user?.id;
+ const k=(uid,p)=>'nf.provider.receipt.v1:'+uid+':'+p;
+ function read(p){const u=owner();try{return u?JSON.parse(localStorage.getItem(k(u,p))||'{}'):{};}catch(_){return {}}}
+ function draw(){for(const p of ['Strava','Oura']){const node=document.getElementById('nf'+p+'Freshness');if(!node)continue;const r=read(p),u=owner();let latest=null;
+ if(u&&window.nfAppleCloudContext?.()?.ready){const dates=p==='Oura'?Object.keys(db.ouraRecovery||{}):(db.cardio||[]).filter(c=>c.stravaId).map(c=>c.date);latest=dates.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().at(-1);}
+ const text=(r.okAt?'Last successful sync '+stamp(r.okAt):'No successful sync recorded on this device yet.')+(latest?' · Latest '+(p==='Oura'?'recovery':'activity')+' '+latest:'')+(r.failedAt&&(!r.okAt||r.failedAt>r.okAt)?' · Last attempt failed; retry from Integrations.':'');if(node.textContent!==text)node.textContent=text;}}
+ window.nfRecordProviderHealth=(provider,success)=>{const u=owner(),p=String(provider).toLowerCase()==='oura'?'Oura':'Strava';if(!u)return;const r=read(p);r[success?'okAt':'failedAt']=Date.now();try{localStorage.setItem(k(u,p),JSON.stringify(r));}catch(_){}draw();};
+ ['nf:cloud-save-loaded','nf:social-auth-changed','nf:local-saved','nf:apple-cloud-ready','focus'].forEach(e=>window.addEventListener(e,draw));draw();
+})();
+</script>
+<script id="nf-awakening-js">
+(()=>{
+'use strict';const $=id=>document.getElementById(id),home=$('home'),rankDetails=$('nfHomeRankDetails');if(!home||!rankDetails)return;
+const el=(tag,txt)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;return x};const set=(id,value)=>{const x=$(id);if(x&&x.textContent!==value)x.textContent=value};
+const coach=el('button');coach.type='button';coach.id='nfHomeSystem';coach.innerHTML='<span class="nf-sys-mark" aria-hidden="true">✧</span><span><small id="nfHomeSystemSource">THE SYSTEM · TODAY</small><strong id="nfHomeSystemPoint">Reading your day…</strong></span><span class="nf-system-open" aria-hidden="true">›</span>';($('nfHomeRankRadar')||home.firstChild).after(coach);coach.addEventListener('click',()=>nfGo('insights'));
+const rankBox=el('section');rankBox.id='nfRankExtras';rankBox.className='panel';rankBox.innerHTML='<p id="nfRankMilestone"></p><details><summary>Rank history</summary><ul id="nfRankHistory"></ul></details><details><summary>Upcoming equipment</summary><p class="muted">Equipment unlocks through its own skill requirements, not rank promotion alone.</p><ul id="nfRankGear"></ul><button type="button" class="secondary" id="nfRankGearOpen">View Character</button></details><details><summary>Planned recovery / absence</summary><p class="muted">Protect rank from new inactivity penalties during planned rest, illness or holidays. No training XP or fake sessions. Previously incurred recovery debt still applies.</p><p id="nfRestStatus" role="status"></p><div id="nfRestControls"><select id="nfRestDays" aria-label="Number of protected calendar days"><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="14">14 days</option></select><button id="nfRestStart" type="button" class="secondary">Start protected rest</button><button id="nfRestEnd" type="button" class="secondary" hidden>End rest</button></div><p class="muted">Up to 14 protected days in a rolling 30-day window; no backdating.</p></details>';rankDetails.appendChild(rankBox);
+const toast=el('div');toast.id='nfRankCelebration';toast.hidden=true;toast.setAttribute('role','status');toast.innerHTML='<button type="button" aria-label="Dismiss rank celebration">×</button><small>RANK ASCENSION</small><strong id="nfRankCelebrationTitle"></strong><p>New rank earned. Your lifetime achievements remain unlocked.</p>';document.body.appendChild(toast);toast.querySelector('button').onclick=()=>toast.hidden=true;
+let lastRank=null,lastAccount=null,queued=false,timer=null;
+const localDate=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const periods=()=>Array.isArray(db.nfPlannedRestV1)?db.nfPlannedRestV1:[];
+const protectedCount=()=>{const used=new Set();for(let i=-29;i<=13;i++){const day=localDate(i);if(periods().some(r=>r.from<=day&&r.to>=day))used.add(day);}return used.size;};
+function list(id,rows){const box=$(id),sig=JSON.stringify(rows);if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren(...rows.map(x=>el('li',x)));}
+function draw(){queued=false;try{
+ const h=window.nfHomeCoachRead?.();if(h){set('nfHomeSystemSource','THE SYSTEM · '+(h.busy?'Updating':h.source)+(h.time?' · '+new Date(h.time).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}):''));set('nfHomeSystemPoint',h.headline);coach.title=h.detail||'Open Insights';}
+ const ledger=nfRankLedger(),uid=window.nfAppleCloudContext?.()?.user?.id||'local',rank=ledger.highestEarnedRank;
+ if(lastRank!==null&&uid===lastAccount&&rank>lastRank){set('nfRankCelebrationTitle',ranks[rank][0]+' Rank · '+ranks[rank][1]);toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,8000);}lastRank=rank;lastAccount=uid;
+ // Rank detail redraws are deferred until user opens the card; never promote from the preview itself.
+ if(!rankDetails.hidden){const p=nfRankReadiness(),pending=p.requirements.filter(x=>!x.completed).sort((a,b)=>a.fraction-b.fraction);set('nfRankMilestone',pending.length?'Next obstacle: '+pending[0].label+' · '+pending[0].note:'All current promotion requirements met.');
+ const dated=new Map();for(const r of ledger.promotions||[])if(r.rank&&r.date)dated.set(r.rank,r.date);for(const [id,r] of Object.entries(db.achievementTimeline||{}))if(/^rank-[EDCBAS]$/.test(id)&&r?.date&&!dated.has(id.slice(-1)))dated.set(id.slice(-1),r.date);list('nfRankHistory',dated.size?[...dated].sort((a,b)=>b[1].localeCompare(a[1])).map(([r,d])=>r+' Rank · '+d):['No dated promotions recorded yet.']);
+ if($('nfRankGear').closest('details').open){const gear=window.nfGearPreview?.()||[];list('nfRankGear',gear.length?gear.map(g=>`${g.label} · ${g.tier} tier — ${g.progress}/${g.target} ${g.unit}${g.requirements.length?' · '+g.requirements.join(' · '):''}`):['All standard equipment tiers unlocked.']);}
+ const active=periods().find(x=>x.from<=today()&&x.to>=today());set('nfRestStatus',active?'Protected through '+active.to:'Not active · '+Math.max(0,14-protectedCount())+' protected days available.');$('nfRestStart').disabled=!!active||protectedCount()>=14;$('nfRestEnd').hidden=!active;
+ }
+}catch(e){console.warn('Awakening view',e)}}
+function queue(){if(queued)return;queued=true;requestAnimationFrame(draw)}
+$('nfRankGearOpen').onclick=()=>document.querySelector('#tabs [data-tab="hunter"]')?.click();
+$('nfRestStart').onclick=()=>{const n=Number($('nfRestDays').value);if(![1,3,7,14].includes(n)||nfPlannedRestOn(today())||protectedCount()+n>14){alert('Choose a shorter period within your remaining protected days.');return;}if(!confirm('Start '+n+' protected calendar day(s), including today? Existing recovery debt will not be removed.'))return;db.nfPlannedRestV1??=[];db.nfPlannedRestV1.push({from:today(),to:localDate(n-1)});save();queue();};
+$('nfRestEnd').onclick=()=>{if(!confirm('End protected rest after today?'))return;const r=periods().find(x=>x.from<=today()&&x.to>=today());if(r){r.to=today();save();queue();}};
+new MutationObserver(queue).observe(rankDetails,{attributes:true,attributeFilter:['hidden']});rankBox.querySelectorAll('details').forEach(x=>x.addEventListener('toggle',queue));
+window.addEventListener('nf:home-coach-updated',queue);window.addEventListener('nf:local-saved',queue);window.addEventListener('nf:cloud-save-loaded',()=>{lastRank=null;queue()});window.addEventListener('nf:oura-synced',queue);window.addEventListener('focus',queue);queue();
+})();
+</script>
+
 </body></html>

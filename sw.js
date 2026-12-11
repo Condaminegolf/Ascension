@@ -1,5 +1,5 @@
 /* YOUR PATH: fast cached startup with background update check. Never cache account/API responses. */
-const VERSION='yp-apple-nutrition-integrations-20261209-v3';
+const VERSION='yp-awakening-20261211-v1';
 const CACHE='yourpath-shell-'+VERSION;
 const CORE=['./index.html','./cloud-config.js','./manifest.webmanifest'];
 const OPTIONAL=['./icon-192.png','./icon-512.png','./favicon.png','./apple-touch-icon.png','./your-path-mark.svg','./release-notes.json'];
@@ -35,12 +35,16 @@ async function refreshNavigation(request){
  if(inFlight.has(key))return inFlight.get(key);
  const work=(async()=>{
   try{
-   const fresh=await fetch(new Request(appUrl,{cache:'no-store'}));
-   if(!fresh.ok||!fresh.headers.get('content-type')?.includes('text/html'))return;
    const cache=await caches.open(CACHE);
    const old=await cache.match(appUrl);
    const etag=r=>r?.headers.get('etag')||null;
    const mod=r=>r?.headers.get('last-modified')||null;
+   const headers=new Headers();
+   if(etag(old))headers.set('If-None-Match',etag(old));
+   else if(mod(old))headers.set('If-Modified-Since',mod(old));
+   const fresh=await fetch(new Request(appUrl,{cache:'no-store',headers}));
+   if(fresh.status===304)return;
+   if(!fresh.ok||!fresh.headers.get('content-type')?.includes('text/html'))return;
    // The body comparison also handles GitHub hosting with absent or unchanged headers.
    let changed=false;
    if(old){
