@@ -1591,7 +1591,7 @@ html.nf-calm-ui #nfHomeRankDetails:not([hidden]) .nf-rank-home-foot{display:bloc
 
 <style id="your-path-brand-v1">
 /* YOUR PATH brand system; paint-only styling. All original storage/API identifiers retained. */
-body[data-nf-theme="path"]{
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]){
  --nf-accent:#8be8d2;--nf-main:#8be8d2;--nf-main-strong:#b2f5e7;--nf-text:#f3f4ff;
  --nf-bg:#0a1020;--nf-card:#121e30;--nf-edge:#32465b;--nf-border:#35485e;
  --nf-ink:#edf4ff;--nf-soft-ink:#a9b8d1;--nf-surface:#111d30;--nf-surface-alt:#1a2940;
@@ -1599,75 +1599,75 @@ body[data-nf-theme="path"]{
  background:radial-gradient(ellipse 62% 38% at 85% -5%,#32345b 0%,transparent 90%),radial-gradient(ellipse 42% 32% at 8% 11%,#153d4b 0%,transparent 90%),#0a1020!important;
  min-height:100svh;
 }
-body[data-nf-theme="path"]::before{
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"])::before{
  content:"";position:fixed;pointer-events:none;z-index:-1;inset:0;opacity:.38;
  background-image:radial-gradient(circle at 12% 14%,#d7dbff 0 1px,transparent 2px),radial-gradient(circle at 79% 19%,#b2efff 0 1px,transparent 2px),radial-gradient(circle at 63% 58%,#bbaff5 0 1px,transparent 2px),radial-gradient(circle at 31% 75%,#e2d7ff 0 1px,transparent 2px);
  background-size:550px 480px,600px 600px,700px 680px,500px 630px;
 }
-body[data-nf-theme="path"] .wrap{position:relative;z-index:0;max-width:990px}
-body[data-nf-theme="path"] header.top{padding:8px 2px 15px;margin:0 0 7px;border-bottom:1px solid #65738d30}
-body[data-nf-theme="path"] .brand{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:clamp(20px,3.3vw,28px);font-style:normal;font-weight:400;letter-spacing:.105em;text-shadow:none!important;color:#f5f5ff!important;white-space:nowrap;line-height:1.1}
-body[data-nf-theme="path"] .brand .yp-brand-accent{background:linear-gradient(105deg,#b0f7e4,#b9c9ff 55%,#d7bcfa);color:transparent;-webkit-background-clip:text;background-clip:text;font-weight:500}
-body[data-nf-theme="path"] .brand-mark{font-size:12px;vertical-align:top;line-height:1;color:#d2c4ff;margin-left:4px;text-shadow:0 0 9px #b9adff9e}
-body[data-nf-theme="path"] .yp-header-tag{font-size:9px;letter-spacing:.18em;color:#a6b4c7!important;margin-top:4px}
-body[data-nf-theme="path"] .yp-header-tag strong{color:#acebdc;font-weight:700}
-body[data-nf-theme="path"] .nf-header-logo{border-radius:13px;object-fit:cover;box-shadow:0 0 0 1px #8ee3d546,0 6px 24px #76cbe12c}
-body[data-nf-theme="path"] .tag,body[data-nf-theme="path"] .nf-train-mini-label,body[data-nf-theme="path"] .nf-coach-kicker,body[data-nf-theme="path"] .nf-menu-overline{color:#9ee5d7;letter-spacing:.13em}
-body[data-nf-theme="path"] :is(h1,h2,h3,h4,.nf-overview-value,.rank,.command-number){color:#f3f3ff;text-shadow:none}
-body[data-nf-theme="path"] :is(.muted,.foot,.field label,.nf-train-date-caption){color:#a8bad0}
-body[data-nf-theme="path"] :is(.panel,.exercise,.stat,.quest,.history,.milestone,.mini-stat,.cardio-target,.workout-builder,.nf-cardio-disclosure,.nf-train-session-chooser,.nf-train-session-editor,.nf-train-empty-prompt,.nf-train-saved-controls,.nf-train-past,.nf-ai-day,.nf-onboard-card){
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .wrap{position:relative;z-index:0;max-width:990px}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) header.top{padding:8px 2px 15px;margin:0 0 7px;border-bottom:1px solid #65738d30}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .brand{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:clamp(20px,3.3vw,28px);font-style:normal;font-weight:400;letter-spacing:.105em;text-shadow:none!important;color:#f5f5ff!important;white-space:nowrap;line-height:1.1}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .brand .yp-brand-accent{background:linear-gradient(105deg,#b0f7e4,#b9c9ff 55%,#d7bcfa);color:transparent;-webkit-background-clip:text;background-clip:text;font-weight:500}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .brand-mark{font-size:12px;vertical-align:top;line-height:1;color:#d2c4ff;margin-left:4px;text-shadow:0 0 9px #b9adff9e}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .yp-header-tag{font-size:9px;letter-spacing:.18em;color:#a6b4c7!important;margin-top:4px}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .yp-header-tag strong{color:#acebdc;font-weight:700}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-header-logo{border-radius:13px;object-fit:cover;box-shadow:0 0 0 1px #8ee3d546,0 6px 24px #76cbe12c}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .tag,body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-train-mini-label,body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-coach-kicker,body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-menu-overline{color:#9ee5d7;letter-spacing:.13em}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) :is(h1,h2,h3,h4,.nf-overview-value,.rank,.command-number){color:#f3f3ff;text-shadow:none}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) :is(.muted,.foot,.field label,.nf-train-date-caption){color:#a8bad0}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) :is(.panel,.exercise,.stat,.quest,.history,.milestone,.mini-stat,.cardio-target,.workout-builder,.nf-cardio-disclosure,.nf-train-session-chooser,.nf-train-session-editor,.nf-train-empty-prompt,.nf-train-saved-controls,.nf-train-past,.nf-ai-day,.nf-onboard-card){
  background:linear-gradient(151deg,rgba(27,40,62,.95),rgba(13,25,43,.98));border:1px solid #40536c!important;
  border-radius:18px;box-shadow:0 12px 35px #00000019;color:#eaf1fc;
 }
-body[data-nf-theme="path"] :is(.panel,.nf-today-primary,.nf-home-focus,.nf-overview-tile){backdrop-filter:blur(12px)}
-body[data-nf-theme="path"] :is(.primary,button.primary){background:linear-gradient(100deg,#acf0e0,#b7c7f3 63%,#d8bffa)!important;border:1px solid #e8f3ff5f!important;color:#142039!important;font-weight:800;box-shadow:0 5px 18px #91c7e337!important}
-body[data-nf-theme="path"] :is(.primary,button.primary):hover{filter:brightness(1.06)}
-body[data-nf-theme="path"] :is(.secondary,button.secondary,.nf-theme-option,.days button,.tabs button,.set button,.nf-home-shortcuts button,.nf-menu-toggle){background:#1a2a40;border-color:#3d536a;color:#daeafa}
-body[data-nf-theme="path"] :is(.tabs button.active,.days button.active,.nf-theme-option[aria-pressed="true"],.nf-bottom-nav button.active){color:#b5ffe6;background:#273b51;border-color:#85e2d0;box-shadow:inset 0 -2px 0 #a3eddd}
-body[data-nf-theme="path"] :is(input,select,textarea,.set input,.field input,.field select,.field textarea){background:#101d31;color:#f2f4ff;border-color:#486079}
-body[data-nf-theme="path"] :is(input,select,textarea):focus-visible,body[data-nf-theme="path"] button:focus-visible{outline:2px solid #9ef8df;outline-offset:3px}
-body[data-nf-theme="path"] .nf-bottom-nav{background:linear-gradient(155deg,#132039f5,#101b2ef7)!important;backdrop-filter:blur(22px);border-color:#52627a66!important;box-shadow:0 -7px 25px #080b1955!important}
-body[data-nf-theme="path"] .nf-bottom-nav button{color:#bccce2}
-body[data-nf-theme="path"] .nf-bottom-nav button.active span{color:#a9f5df}
-body[data-nf-theme="path"] .bar{background:#27384c}body[data-nf-theme="path"] .fill{background:linear-gradient(90deg,#71c9c3,#c1a7f2)}
-body[data-nf-theme="path"] .rank,body[data-nf-theme="path"] .command-number{color:#bcf4e3;text-shadow:0 0 16px #8dd4c84b}
-body[data-nf-theme="path"] :is(.pill,.nf-ai-badge){color:#b9f1df;border-color:#5e9c97;background:#25443b50}
-body[data-nf-theme="path"] .nf-home-focus{position:relative;overflow:hidden;border-color:#556684!important;background:linear-gradient(160deg,#22273e,#112333 67%,#102539)!important}
-body[data-nf-theme="path"] .nf-home-focus:before{content:"";position:absolute;pointer-events:none;right:-105px;top:-125px;width:320px;height:290px;border-radius:50%;background:radial-gradient(circle,#a9b0f037,transparent 67%)}
-body[data-nf-theme="path"] .yp-home-intro{display:flex;align-items:center;gap:10px;margin:0 0 17px;padding-bottom:12px;border-bottom:1px solid #b3caee29;color:#cfddf8;font-size:10px;font-weight:800;letter-spacing:.16em}
-body[data-nf-theme="path"] .yp-home-intro em{color:#a8eecf;font-style:normal;margin:0 5px}
-body[data-nf-theme="path"] .yp-home-orbit{width:34px;height:34px;display:grid;place-items:center;background:#a3cbef21;border:1px solid #abc4ef5e;border-radius:50%;font-size:22px;color:#cceee6;box-shadow:0 0 18px #96ead348}
-body[data-nf-theme="path"] .nf-home-focus h2{font-size:clamp(23px,4.8vw,31px);letter-spacing:-.035em}
-body[data-nf-theme="path"] .nf-home-focus-mark{background:linear-gradient(145deg,#2c4662,#263455);color:#cbbefa;border-color:#7379a2;box-shadow:0 0 16px #bfaaff33}
-body[data-nf-theme="path"] .nf-today-primary{background:linear-gradient(125deg,#263e4b,#192d46 70%,#282e4e)!important;border-color:#577a89!important}
-body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile{border:1px solid #556582;background:linear-gradient(146deg,#24334a,#121f32 80%);color:#edf4ff;box-shadow:0 14px 28px #060d1d55;border-radius:17px}
-body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile:first-child{background:radial-gradient(circle at 95% 0%,#bfaaff1d,transparent 55%),linear-gradient(150deg,#29304e,#121f32)}
-body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile:last-child{background:radial-gradient(circle at 95% 0%,#81e5c923,transparent 55%),linear-gradient(150deg,#183e44,#121f32)}
-body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile[aria-expanded="true"]{border-color:#a7e8db;box-shadow:0 0 0 1px #94e9d74a,0 10px 27px #05091966}
-body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-label,body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-kicker{color:#aee8e5}
-body[data-nf-theme="path"] .nf-menu-drawer{background:linear-gradient(165deg,#1d2a46,#0e192d 77%);border-color:#65749a}
-body[data-nf-theme="path"] .nf-menu-link:hover{background:#2b3b58}
-body[data-nf-theme="path"] .nf-menu-glyph{color:#c1e8dd;background:#253752;border-color:#526482}
-body[data-nf-theme="path"] .nf-menu-preference{background:#1d2c43;border-color:#455b73}
-body[data-nf-theme="path"] .nf-menu-overline,body[data-nf-theme="path"] .nf-menu-section-heading{color:#adefdd}
-body[data-nf-theme="path"] .nf-onboard-brand{color:#dfebfc;letter-spacing:.16em}
-body[data-nf-theme="path"] .nf-theme-option[aria-pressed="true"]{box-shadow:0 0 0 1px #a6f4d64a}
-body[data-nf-theme="path"] .nf-theme-option small{color:#aebfdb}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) :is(.panel,.nf-today-primary,.nf-home-focus,.nf-overview-tile){backdrop-filter:blur(12px)}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) :is(.primary,button.primary){background:linear-gradient(100deg,#acf0e0,#b7c7f3 63%,#d8bffa)!important;border:1px solid #e8f3ff5f!important;color:#142039!important;font-weight:800;box-shadow:0 5px 18px #91c7e337!important}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) :is(.primary,button.primary):hover{filter:brightness(1.06)}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) :is(.secondary,button.secondary,.nf-theme-option,.days button,.tabs button,.set button,.nf-home-shortcuts button,.nf-menu-toggle){background:#1a2a40;border-color:#3d536a;color:#daeafa}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) :is(.tabs button.active,.days button.active,.nf-theme-option[aria-pressed="true"],.nf-bottom-nav button.active){color:#b5ffe6;background:#273b51;border-color:#85e2d0;box-shadow:inset 0 -2px 0 #a3eddd}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) :is(input,select,textarea,.set input,.field input,.field select,.field textarea){background:#101d31;color:#f2f4ff;border-color:#486079}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) :is(input,select,textarea):focus-visible,body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) button:focus-visible{outline:2px solid #9ef8df;outline-offset:3px}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-bottom-nav{background:linear-gradient(155deg,#132039f5,#101b2ef7)!important;backdrop-filter:blur(22px);border-color:#52627a66!important;box-shadow:0 -7px 25px #080b1955!important}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-bottom-nav button{color:#bccce2}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-bottom-nav button.active span{color:#a9f5df}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .bar{background:#27384c}body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .fill{background:linear-gradient(90deg,#71c9c3,#c1a7f2)}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .rank,body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .command-number{color:#bcf4e3;text-shadow:0 0 16px #8dd4c84b}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) :is(.pill,.nf-ai-badge){color:#b9f1df;border-color:#5e9c97;background:#25443b50}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-home-focus{position:relative;overflow:hidden;border-color:#556684!important;background:linear-gradient(160deg,#22273e,#112333 67%,#102539)!important}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-home-focus:before{content:"";position:absolute;pointer-events:none;right:-105px;top:-125px;width:320px;height:290px;border-radius:50%;background:radial-gradient(circle,#a9b0f037,transparent 67%)}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .yp-home-intro{display:flex;align-items:center;gap:10px;margin:0 0 17px;padding-bottom:12px;border-bottom:1px solid #b3caee29;color:#cfddf8;font-size:10px;font-weight:800;letter-spacing:.16em}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .yp-home-intro em{color:#a8eecf;font-style:normal;margin:0 5px}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .yp-home-orbit{width:34px;height:34px;display:grid;place-items:center;background:#a3cbef21;border:1px solid #abc4ef5e;border-radius:50%;font-size:22px;color:#cceee6;box-shadow:0 0 18px #96ead348}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-home-focus h2{font-size:clamp(23px,4.8vw,31px);letter-spacing:-.035em}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-home-focus-mark{background:linear-gradient(145deg,#2c4662,#263455);color:#cbbefa;border-color:#7379a2;box-shadow:0 0 16px #bfaaff33}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-today-primary{background:linear-gradient(125deg,#263e4b,#192d46 70%,#282e4e)!important;border-color:#577a89!important}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) #nfHomeRankRadar .nf-overview-tile{border:1px solid #556582;background:linear-gradient(146deg,#24334a,#121f32 80%);color:#edf4ff;box-shadow:0 14px 28px #060d1d55;border-radius:17px}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) #nfHomeRankRadar .nf-overview-tile:first-child{background:radial-gradient(circle at 95% 0%,#bfaaff1d,transparent 55%),linear-gradient(150deg,#29304e,#121f32)}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) #nfHomeRankRadar .nf-overview-tile:last-child{background:radial-gradient(circle at 95% 0%,#81e5c923,transparent 55%),linear-gradient(150deg,#183e44,#121f32)}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) #nfHomeRankRadar .nf-overview-tile[aria-expanded="true"]{border-color:#a7e8db;box-shadow:0 0 0 1px #94e9d74a,0 10px 27px #05091966}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) #nfHomeRankRadar .nf-overview-label,body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) #nfHomeRankRadar .nf-overview-kicker{color:#aee8e5}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-menu-drawer{background:linear-gradient(165deg,#1d2a46,#0e192d 77%);border-color:#65749a}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-menu-link:hover{background:#2b3b58}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-menu-glyph{color:#c1e8dd;background:#253752;border-color:#526482}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-menu-preference{background:#1d2c43;border-color:#455b73}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-menu-overline,body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-menu-section-heading{color:#adefdd}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-onboard-brand{color:#dfebfc;letter-spacing:.16em}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-theme-option[aria-pressed="true"]{box-shadow:0 0 0 1px #a6f4d64a}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-theme-option small{color:#aebfdb}
 .yp-swatch-path{display:block;min-height:48px;border-radius:10px;background:radial-gradient(circle at 85% 30%,#bbaeff,transparent 36%),radial-gradient(circle at 17% 78%,#70d7c4,transparent 42%),linear-gradient(110deg,#0a1020,#1a2a46)!important;box-shadow:inset 0 0 0 1px #a5bed65b}
-body[data-nf-theme="path"] #nfAIPlanner .nf-ai-day{background:linear-gradient(155deg,#1e3349,#14263b);border-color:#496c7b}
-body[data-nf-theme="path"] .nf-daily-coach{border-color:#619b9d!important;background:linear-gradient(135deg,#1a3744,#202947)!important}
-body[data-nf-theme="path"] .nf-daily-coach-spark{color:#c9c3ff}
-body[data-nf-theme="path"] :is(.nf-nutro-summary,.nf-intelligence-card,.nf-intel-card,.nf-nutro-card){border-color:#4f647c;background:linear-gradient(145deg,#1b3246,#151f35);color:#ecf2fd}
-body[data-nf-theme="path"] .nf-radial-tree{background:radial-gradient(circle at center,#1d424852,transparent 62%),#0e1a2d}
-body[data-nf-theme="path"] .asc-unified-tree{border-color:#506582;background:radial-gradient(ellipse at 50% 80%,#263453,#0a1223 73%)}
-body[data-nf-theme="path"] .nf-tree-forest-head{background:linear-gradient(138deg,#1d3f46,#202744);border-color:#657c91}
-body[data-nf-theme="path"] .nf-tree-goals{background:linear-gradient(130deg,#1c3a43,#252947);border-color:#49657f}
-body[data-nf-theme="path"] .nf-tree-goal-card{background:#1c2b41;color:#e7f0fc;border-color:#425d76}
-body[data-nf-theme="path"] .nf-theme-options{grid-template-columns:repeat(5,minmax(0,1fr))}
-@media(max-width:750px){body[data-nf-theme="path"] .nf-theme-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){body[data-nf-theme="path"] .nf-theme-options{grid-template-columns:1fr}body[data-nf-theme="path"] .brand{font-size:clamp(18px,5.2vw,22px);letter-spacing:.07em}body[data-nf-theme="path"] .yp-header-tag{font-size:8px;letter-spacing:.1em}body[data-nf-theme="path"] .yp-home-intro{font-size:9px;letter-spacing:.10em}}
-@media(max-width:360px){body[data-nf-theme="path"] .nf-header-logo{width:34px!important;height:34px!important}body[data-nf-theme="path"] .brand{font-size:17px!important;letter-spacing:.035em!important}body[data-nf-theme="path"] .yp-home-intro{font-size:8px}}
-@media(prefers-reduced-motion:reduce){body[data-nf-theme="path"] *{scroll-behavior:auto!important}}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) #nfAIPlanner .nf-ai-day{background:linear-gradient(155deg,#1e3349,#14263b);border-color:#496c7b}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-daily-coach{border-color:#619b9d!important;background:linear-gradient(135deg,#1a3744,#202947)!important}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-daily-coach-spark{color:#c9c3ff}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) :is(.nf-nutro-summary,.nf-intelligence-card,.nf-intel-card,.nf-nutro-card){border-color:#4f647c;background:linear-gradient(145deg,#1b3246,#151f35);color:#ecf2fd}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-radial-tree{background:radial-gradient(circle at center,#1d424852,transparent 62%),#0e1a2d}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .asc-unified-tree{border-color:#506582;background:radial-gradient(ellipse at 50% 80%,#263453,#0a1223 73%)}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-tree-forest-head{background:linear-gradient(138deg,#1d3f46,#202744);border-color:#657c91}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-tree-goals{background:linear-gradient(130deg,#1c3a43,#252947);border-color:#49657f}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-tree-goal-card{background:#1c2b41;color:#e7f0fc;border-color:#425d76}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-theme-options{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:750px){body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-theme-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-theme-options{grid-template-columns:1fr}body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .brand{font-size:clamp(18px,5.2vw,22px);letter-spacing:.07em}body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .yp-header-tag{font-size:8px;letter-spacing:.1em}body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .yp-home-intro{font-size:9px;letter-spacing:.10em}}
+@media(max-width:360px){body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-header-logo{width:34px!important;height:34px!important}body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .brand{font-size:17px!important;letter-spacing:.035em!important}body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .yp-home-intro{font-size:8px}}
+@media(prefers-reduced-motion:reduce){body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) *{scroll-behavior:auto!important}}
 </style>
 <style id="yp-release-notices-style">
 /* System Administrator updates share the existing inbox and unread menu badge. */
@@ -2302,7 +2302,7 @@ body:has(#hunter.nch-skills-active:not(.hidden)) #hunter{margin-top:0!important}
 #nfAHToday[hidden],#nfAHTrain[hidden]{display:none!important}.nf-ah-today{display:flex;gap:10px;align-items:center;border:1px solid #49645e;border-radius:12px;padding:10px 12px;margin:8px 0;background:rgba(72,152,121,.08)}.nf-ah-today>div{flex:1;min-width:0}.nf-ah-today strong,.nf-ah-today small{display:block}.nf-ah-today small{font-size:11px;opacity:.72}.nf-ah-foot{font-size:25px;color:#80cdb4}.nf-ah-today button{font-size:11px;white-space:nowrap}.nf-ah-train{border:1px solid #49645e;border-radius:12px;padding:10px;margin:10px 0}.nf-ah-train summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-weight:650;list-style:none}.nf-ah-train summary:after{content:'⌄';opacity:.7}.nf-ah-train summary span:first-child{flex:1}.nf-ah-train label{display:block;margin-top:10px;font-size:12px}.nf-ah-train input{max-width:100%}.nf-ah-record{padding:10px 0;border-bottom:1px solid rgba(130,160,160,.25);display:flex;gap:8px;align-items:center;justify-content:space-between}.nf-ah-record>div{min-width:0;flex:1;overflow-wrap:anywhere}.nf-ah-record small{display:block;opacity:.72;font-size:11px}.nf-ah-record button{font-size:11px;flex:none;max-width:45%;white-space:normal}.nf-ah-activity-settings{margin-top:14px;padding-top:10px;border-top:1px solid rgba(130,160,160,.3)}.nf-ah-activity-settings p{font-size:12px;overflow-wrap:anywhere}.nf-ah-activity-settings input{width:100%}.nf-ah-activity-settings pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;padding:8px;border:1px solid rgba(130,160,160,.3);border-radius:8px}.nf-ah-activity-settings summary{cursor:pointer}.nf-ah-activity-settings details{margin-top:10px}
 </style><style id="ascension-atelier-v1">
 /* ASCENSION / ATELIER — cohesive presentation layer, no training or storage changes. */
-body[data-nf-theme="path"] {
+body[data-nf-theme="atelier"] {
  --nf-accent:#d5b987; --nf-main:#d5b987; --nf-main-strong:#f0d9ac;
  --nf-text:#f3efe7; --nf-bg:#101111; --nf-card:#191b1c; --nf-edge:#383a36; --nf-border:#3c3e38;
  --nf-ink:#f3efe7; --nf-soft-ink:#aaa9a0; --nf-surface:#181a1a; --nf-surface-alt:#222421; --nf-glow:#d5b98710;
@@ -2310,64 +2310,128 @@ body[data-nf-theme="path"] {
  color:#f3efe7; background:radial-gradient(ellipse at 50% 0%,#262722 0%,#101111 62%)!important;
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased;
 }
-html:has(body[data-nf-theme="path"]){background:#101111!important}
+html:has(body[data-nf-theme="atelier"]){background:#101111!important}
+body[data-nf-theme="atelier"]::before{display:none}
+body[data-nf-theme="atelier"] .wrap{max-width:920px}
+body[data-nf-theme="atelier"] header.top{border-bottom-color:#ffffff12;padding-bottom:15px}
+body[data-nf-theme="atelier"] .brand{color:#f4f0e7!important;letter-spacing:.13em;font-weight:500}
+body[data-nf-theme="atelier"] .brand .yp-brand-accent{background:none;color:#d9bf91;-webkit-text-fill-color:#d9bf91}
+body[data-nf-theme="atelier"] .brand-mark,body[data-nf-theme="atelier"] .yp-header-tag strong{color:#d9bf91;text-shadow:none}
+body[data-nf-theme="atelier"] .nf-header-logo{box-shadow:0 0 0 1px #cbb28a30;border-radius:11px}
+body[data-nf-theme="atelier"] :is(h1,h2,h3,h4){color:#f3efe7;letter-spacing:-.025em;font-weight:650;text-shadow:none}
+body[data-nf-theme="atelier"] :is(.tag,.nf-train-mini-label,.nf-coach-kicker,.nf-menu-overline,.ng-header .muted){color:#cdb58c;letter-spacing:.12em}
+body[data-nf-theme="atelier"] :is(.muted,.foot,.field label,.nf-train-date-caption){color:#b2b1a8}
+body[data-nf-theme="atelier"] :is(.panel,.exercise,.stat,.mini-stat,.cardio-target,.workout-builder,.nf-cardio-disclosure,.nf-train-session-chooser,.nf-train-session-editor,.nf-train-empty-prompt,.nf-train-saved-controls,.nf-train-past,.nf-ai-day,.nf-onboard-card,.nf-nutro-summary,.nf-intelligence-card,.nf-intel-card,.nf-nutro-card){background:linear-gradient(155deg,#20221f,#181a1b);border-color:#3c3e38!important;border-radius:18px;box-shadow:0 5px 20px #00000012;color:#f3efe7;backdrop-filter:none}
+body[data-nf-theme="atelier"] :is(.quest,.history,.milestone){background:transparent;border-color:#ffffff13!important;box-shadow:none;color:#e9e5dc;border-radius:0}
+body[data-nf-theme="atelier"] :is(.primary,button.primary){background:linear-gradient(110deg,#e1c99e,#c7a875)!important;color:#222018!important;border:1px solid #e2cda2!important;box-shadow:none!important;font-weight:700;border-radius:12px}
+body[data-nf-theme="atelier"] :is(.secondary,button.secondary,.nf-theme-option,.days button,.tabs button,.set button,.nf-home-shortcuts button,.nf-menu-toggle){background:#222421;border-color:#45463f;color:#e7e3d9;box-shadow:none}
+body[data-nf-theme="atelier"] :is(.tabs button.active,.days button.active,.nf-theme-option[aria-pressed="true"]){background:#3a3429;color:#f0d5a3;border-color:#a28b66;box-shadow:none}
+body[data-nf-theme="atelier"] :is(input,select,textarea,.set input,.field input,.field select,.field textarea){background:#121413;color:#f3efe7;border-color:#4b4b43;accent-color:#d5b987;border-radius:10px}
+body[data-nf-theme="atelier"] :is(button,input,select,textarea):focus-visible{outline:2px solid #e0c69a;outline-offset:3px}
+body[data-nf-theme="atelier"] .set button.done{background:#2d4d40;color:#dcf2e6;border-color:#6b9a83}
+body[data-nf-theme="atelier"] .bar{background:#373b35}body[data-nf-theme="atelier"] .fill{background:linear-gradient(90deg,#b39b70,#e0c99c)}
+body[data-nf-theme="atelier"] .nf-bottom-nav{background:#191b1bf5!important;border-color:#44453d!important;box-shadow:0 -6px 24px #0003!important;backdrop-filter:blur(14px)}
+body[data-nf-theme="atelier"] .nf-bottom-nav button{background:transparent!important;color:#b1b2a9;border-color:transparent!important;box-shadow:none!important}
+body[data-nf-theme="atelier"] .nf-bottom-nav button.active{background:#d8be8b13!important;color:#e0c797;border-color:#d8be8b38!important;box-shadow:none!important}
+body[data-nf-theme="atelier"] .nf-bottom-nav button.active span{color:#e0c797}
+body[data-nf-theme="atelier"] .nf-menu-drawer{background:#1b1d1c;border-color:#47483f;box-shadow:-10px 0 36px #0005}
+body[data-nf-theme="atelier"] .nf-menu-link:hover{background:#ffffff09}
+body[data-nf-theme="atelier"] .nf-menu-link strong{font-weight:600;color:#f0ece3}
+body[data-nf-theme="atelier"] :is(.nf-menu-link small,.nf-menu-heading p,.nf-menu-preference small){color:#b2b1a8}
+body[data-nf-theme="atelier"] .nf-menu-glyph{color:#d9bf91;background:#d9bf9110;border-color:#d9bf9125}
+body[data-nf-theme="atelier"] #nfHomeRankRadar .nf-overview-tile{background:linear-gradient(145deg,#262823,#1a1c1b);border-color:#484940;box-shadow:0 5px 16px #0002;backdrop-filter:none}
+body[data-nf-theme="atelier"] #nfHomeRankRadar .nf-overview-tile[aria-expanded="true"]{background:#292c25;border-color:#b69f77;box-shadow:none}
+body[data-nf-theme="atelier"] #nfHomeRankRadar .nf-overview-rank-glyph{color:#e4c99b;text-shadow:none;font-weight:650}
+body[data-nf-theme="atelier"] #nfHomeRankRadar :is(.nf-overview-kicker,.nf-overview-sub,.nf-overview-radar-bottom){color:#c2bdb0}
+body[data-nf-theme="atelier"] #nfHomeRankRadar .nf-overview-arrow{color:#d5b987;border-color:#5e5544}
+body[data-nf-theme="atelier"] #nfHomeSystem{background:linear-gradient(140deg,#222921,#1b201d);border-color:#556252;box-shadow:none;border-radius:16px}
+body[data-nf-theme="atelier"] #nfHomeSystem :is(small,.nf-sys-mark,.nf-system-open){color:#b0cbb5}
+body[data-nf-theme="atelier"] #nfHomeSystem strong{font-weight:600}
+body[data-nf-theme="atelier"] :is(.nf-ah-today,.nf-ah-train){background:#1b211e;border-color:#46564b;box-shadow:none}
+body[data-nf-theme="atelier"] :is(#game,#hunter) .ng-tab-sticky{background:#101111}
+body[data-nf-theme="atelier"] :is(#game,#hunter) .ng-tab-row button{background:#1b1d1c;color:#c6c3b9;border-color:#41423b;min-height:40px;box-shadow:none}
+body[data-nf-theme="atelier"] :is(#game,#hunter) .ng-tab-row button[aria-selected="true"]{background:#d9c298;color:#252019;border-color:#d9c298;box-shadow:none}
+body[data-nf-theme="atelier"] #game .ng-overview-card{background:linear-gradient(150deg,#252621,#191b1b);border-color:#45463e;color:#f2eee5;box-shadow:none;border-radius:16px}
+body[data-nf-theme="atelier"] #game .ng-overview-card small{color:#b7b5a9}
+body[data-nf-theme="atelier"] #game .ng-overview-card b{font-weight:650}
+body[data-nf-theme="atelier"] #nutrition .nf-nutro-stat{background:#222421;border-color:#40423a;border-radius:12px}
+body[data-nf-theme="atelier"] #nutrition .nf-nutro-stat strong{font-variant-numeric:tabular-nums;font-weight:650}
+body[data-nf-theme="atelier"] #nfNutritionInputPanel .nf-apple-food-status svg{color:#d6a8a8}
+body[data-nf-theme="atelier"] #hunter .nf-tree-explore .nf-organic-toolbar button,body[data-nf-theme="atelier"] #hunter .nf-tree-explore .asc-tree-zoom-readout{background:#202723f2!important;border-color:#566154!important;box-shadow:none}
+/* Keep the organic canvas, its animation and all rank-specific artwork unchanged. */
+@media (max-width:520px){body[data-nf-theme="atelier"] .wrap{padding-left:14px;padding-right:14px}body[data-nf-theme="atelier"] header.top{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){body[data-nf-theme="atelier"] #nfHomeRankRadar .nf-overview-tile{transition:none}}
+
+
+/* Midnight Luxe */
+
+/* ASCENSION / ATELIER — cohesive presentation layer, no training or storage changes. */
+body[data-nf-theme="path"] {
+ --nf-accent:#8be8d2; --nf-main:#8be8d2; --nf-main-strong:#b2f5e7;
+ --nf-text:#edf4ff; --nf-bg:#0a1020; --nf-card:#121e30; --nf-edge:#32465b; --nf-border:#35485e;
+ --nf-ink:#edf4ff; --nf-soft-ink:#a9b8d1; --nf-surface:#121e30; --nf-surface-alt:#1a2940; --nf-glow:#8be8d210;
+ --bg:#0a1020; --line:#35485e; --muted:#a9b8d1; --accent:#8be8d2;
+ color:#edf4ff; background:radial-gradient(ellipse at 50% 0%,#18233a 0%,#0a1020 62%)!important;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased;
+}
+html:has(body[data-nf-theme="path"]){background:#0a1020!important}
 body[data-nf-theme="path"]::before{display:none}
 body[data-nf-theme="path"] .wrap{max-width:920px}
 body[data-nf-theme="path"] header.top{border-bottom-color:#ffffff12;padding-bottom:15px}
-body[data-nf-theme="path"] .brand{color:#f4f0e7!important;letter-spacing:.13em;font-weight:500}
-body[data-nf-theme="path"] .brand .yp-brand-accent{background:none;color:#d9bf91;-webkit-text-fill-color:#d9bf91}
-body[data-nf-theme="path"] .brand-mark,body[data-nf-theme="path"] .yp-header-tag strong{color:#d9bf91;text-shadow:none}
-body[data-nf-theme="path"] .nf-header-logo{box-shadow:0 0 0 1px #cbb28a30;border-radius:11px}
-body[data-nf-theme="path"] :is(h1,h2,h3,h4){color:#f3efe7;letter-spacing:-.025em;font-weight:650;text-shadow:none}
-body[data-nf-theme="path"] :is(.tag,.nf-train-mini-label,.nf-coach-kicker,.nf-menu-overline,.ng-header .muted){color:#cdb58c;letter-spacing:.12em}
-body[data-nf-theme="path"] :is(.muted,.foot,.field label,.nf-train-date-caption){color:#b2b1a8}
-body[data-nf-theme="path"] :is(.panel,.exercise,.stat,.mini-stat,.cardio-target,.workout-builder,.nf-cardio-disclosure,.nf-train-session-chooser,.nf-train-session-editor,.nf-train-empty-prompt,.nf-train-saved-controls,.nf-train-past,.nf-ai-day,.nf-onboard-card,.nf-nutro-summary,.nf-intelligence-card,.nf-intel-card,.nf-nutro-card){background:linear-gradient(155deg,#20221f,#181a1b);border-color:#3c3e38!important;border-radius:18px;box-shadow:0 5px 20px #00000012;color:#f3efe7;backdrop-filter:none}
-body[data-nf-theme="path"] :is(.quest,.history,.milestone){background:transparent;border-color:#ffffff13!important;box-shadow:none;color:#e9e5dc;border-radius:0}
-body[data-nf-theme="path"] :is(.primary,button.primary){background:linear-gradient(110deg,#e1c99e,#c7a875)!important;color:#222018!important;border:1px solid #e2cda2!important;box-shadow:none!important;font-weight:700;border-radius:12px}
-body[data-nf-theme="path"] :is(.secondary,button.secondary,.nf-theme-option,.days button,.tabs button,.set button,.nf-home-shortcuts button,.nf-menu-toggle){background:#222421;border-color:#45463f;color:#e7e3d9;box-shadow:none}
-body[data-nf-theme="path"] :is(.tabs button.active,.days button.active,.nf-theme-option[aria-pressed="true"]){background:#3a3429;color:#f0d5a3;border-color:#a28b66;box-shadow:none}
-body[data-nf-theme="path"] :is(input,select,textarea,.set input,.field input,.field select,.field textarea){background:#121413;color:#f3efe7;border-color:#4b4b43;accent-color:#d5b987;border-radius:10px}
-body[data-nf-theme="path"] :is(button,input,select,textarea):focus-visible{outline:2px solid #e0c69a;outline-offset:3px}
-body[data-nf-theme="path"] .set button.done{background:#2d4d40;color:#dcf2e6;border-color:#6b9a83}
-body[data-nf-theme="path"] .bar{background:#373b35}body[data-nf-theme="path"] .fill{background:linear-gradient(90deg,#b39b70,#e0c99c)}
-body[data-nf-theme="path"] .nf-bottom-nav{background:#191b1bf5!important;border-color:#44453d!important;box-shadow:0 -6px 24px #0003!important;backdrop-filter:blur(14px)}
-body[data-nf-theme="path"] .nf-bottom-nav button{background:transparent!important;color:#b1b2a9;border-color:transparent!important;box-shadow:none!important}
-body[data-nf-theme="path"] .nf-bottom-nav button.active{background:#d8be8b13!important;color:#e0c797;border-color:#d8be8b38!important;box-shadow:none!important}
-body[data-nf-theme="path"] .nf-bottom-nav button.active span{color:#e0c797}
-body[data-nf-theme="path"] .nf-menu-drawer{background:#1b1d1c;border-color:#47483f;box-shadow:-10px 0 36px #0005}
+body[data-nf-theme="path"] .brand{color:#edf4ff!important;letter-spacing:.13em;font-weight:500}
+body[data-nf-theme="path"] .brand .yp-brand-accent{background:none;color:#8be8d2;-webkit-text-fill-color:#8be8d2}
+body[data-nf-theme="path"] .brand-mark,body[data-nf-theme="path"] .yp-header-tag strong{color:#8be8d2;text-shadow:none}
+body[data-nf-theme="path"] .nf-header-logo{box-shadow:0 0 0 1px #8be8d230;border-radius:11px}
+body[data-nf-theme="path"] :is(h1,h2,h3,h4){color:#edf4ff;letter-spacing:-.025em;font-weight:650;text-shadow:none}
+body[data-nf-theme="path"] :is(.tag,.nf-train-mini-label,.nf-coach-kicker,.nf-menu-overline,.ng-header .muted){color:#8be8d2;letter-spacing:.12em}
+body[data-nf-theme="path"] :is(.muted,.foot,.field label,.nf-train-date-caption){color:#a9b8d1}
+body[data-nf-theme="path"] :is(.panel,.exercise,.stat,.mini-stat,.cardio-target,.workout-builder,.nf-cardio-disclosure,.nf-train-session-chooser,.nf-train-session-editor,.nf-train-empty-prompt,.nf-train-saved-controls,.nf-train-past,.nf-ai-day,.nf-onboard-card,.nf-nutro-summary,.nf-intelligence-card,.nf-intel-card,.nf-nutro-card){background:linear-gradient(155deg,#152337,#121e30);border-color:#35485e!important;border-radius:18px;box-shadow:0 5px 20px #00000012;color:#edf4ff;backdrop-filter:none}
+body[data-nf-theme="path"] :is(.quest,.history,.milestone){background:transparent;border-color:#ffffff13!important;box-shadow:none;color:#edf4ff;border-radius:0}
+body[data-nf-theme="path"] :is(.primary,button.primary){background:linear-gradient(110deg,#8be8d2,#8be8d2)!important;color:#0a1020!important;border:1px solid #8be8d2!important;box-shadow:none!important;font-weight:700;border-radius:12px}
+body[data-nf-theme="path"] :is(.secondary,button.secondary,.nf-theme-option,.days button,.tabs button,.set button,.nf-home-shortcuts button,.nf-menu-toggle){background:#1a2940;border-color:#35485e;color:#edf4ff;box-shadow:none}
+body[data-nf-theme="path"] :is(.tabs button.active,.days button.active,.nf-theme-option[aria-pressed="true"]){background:#24354c;color:#b2f5e7;border-color:#577f88;box-shadow:none}
+body[data-nf-theme="path"] :is(input,select,textarea,.set input,.field input,.field select,.field textarea){background:#0d1728;color:#edf4ff;border-color:#35485e;accent-color:#8be8d2;border-radius:10px}
+body[data-nf-theme="path"] :is(button,input,select,textarea):focus-visible{outline:2px solid #8be8d2;outline-offset:3px}
+body[data-nf-theme="path"] .set button.done{background:#23433e;color:#b2f5e7;border-color:#548d82}
+body[data-nf-theme="path"] .bar{background:#26354c}body[data-nf-theme="path"] .fill{background:linear-gradient(90deg,#8be8d2,#ceb5ff)}
+body[data-nf-theme="path"] .nf-bottom-nav{background:#0f1b2df5!important;border-color:#35485e!important;box-shadow:0 -6px 24px #0003!important;backdrop-filter:blur(14px)}
+body[data-nf-theme="path"] .nf-bottom-nav button{background:transparent!important;color:#a9b8d1;border-color:transparent!important;box-shadow:none!important}
+body[data-nf-theme="path"] .nf-bottom-nav button.active{background:#8be8d213!important;color:#8be8d2;border-color:#8be8d238!important;box-shadow:none!important}
+body[data-nf-theme="path"] .nf-bottom-nav button.active span{color:#8be8d2}
+body[data-nf-theme="path"] .nf-menu-drawer{background:#121e30;border-color:#35485e;box-shadow:-10px 0 36px #0005}
 body[data-nf-theme="path"] .nf-menu-link:hover{background:#ffffff09}
-body[data-nf-theme="path"] .nf-menu-link strong{font-weight:600;color:#f0ece3}
-body[data-nf-theme="path"] :is(.nf-menu-link small,.nf-menu-heading p,.nf-menu-preference small){color:#b2b1a8}
-body[data-nf-theme="path"] .nf-menu-glyph{color:#d9bf91;background:#d9bf9110;border-color:#d9bf9125}
-body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile{background:linear-gradient(145deg,#262823,#1a1c1b);border-color:#484940;box-shadow:0 5px 16px #0002;backdrop-filter:none}
-body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile[aria-expanded="true"]{background:#292c25;border-color:#b69f77;box-shadow:none}
-body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-rank-glyph{color:#e4c99b;text-shadow:none;font-weight:650}
-body[data-nf-theme="path"] #nfHomeRankRadar :is(.nf-overview-kicker,.nf-overview-sub,.nf-overview-radar-bottom){color:#c2bdb0}
-body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-arrow{color:#d5b987;border-color:#5e5544}
-body[data-nf-theme="path"] #nfHomeSystem{background:linear-gradient(140deg,#222921,#1b201d);border-color:#556252;box-shadow:none;border-radius:16px}
-body[data-nf-theme="path"] #nfHomeSystem :is(small,.nf-sys-mark,.nf-system-open){color:#b0cbb5}
+body[data-nf-theme="path"] .nf-menu-link strong{font-weight:600;color:#edf4ff}
+body[data-nf-theme="path"] :is(.nf-menu-link small,.nf-menu-heading p,.nf-menu-preference small){color:#a9b8d1}
+body[data-nf-theme="path"] .nf-menu-glyph{color:#8be8d2;background:#8be8d210;border-color:#8be8d225}
+body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile{background:linear-gradient(145deg,#1a2940,#121e30);border-color:#35485e;box-shadow:0 5px 16px #0002;backdrop-filter:none}
+body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile[aria-expanded="true"]{background:#24354c;border-color:#8be8d2;box-shadow:none}
+body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-rank-glyph{color:#ceb5ff;text-shadow:none;font-weight:650}
+body[data-nf-theme="path"] #nfHomeRankRadar :is(.nf-overview-kicker,.nf-overview-sub,.nf-overview-radar-bottom){color:#a9b8d1}
+body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-arrow{color:#8be8d2;border-color:#35485e}
+body[data-nf-theme="path"] #nfHomeSystem{background:linear-gradient(140deg,#1a2940,#121e30);border-color:#35485e;box-shadow:none;border-radius:16px}
+body[data-nf-theme="path"] #nfHomeSystem :is(small,.nf-sys-mark,.nf-system-open){color:#ceb5ff}
 body[data-nf-theme="path"] #nfHomeSystem strong{font-weight:600}
-body[data-nf-theme="path"] :is(.nf-ah-today,.nf-ah-train){background:#1b211e;border-color:#46564b;box-shadow:none}
-body[data-nf-theme="path"] :is(#game,#hunter) .ng-tab-sticky{background:#101111}
-body[data-nf-theme="path"] :is(#game,#hunter) .ng-tab-row button{background:#1b1d1c;color:#c6c3b9;border-color:#41423b;min-height:40px;box-shadow:none}
-body[data-nf-theme="path"] :is(#game,#hunter) .ng-tab-row button[aria-selected="true"]{background:#d9c298;color:#252019;border-color:#d9c298;box-shadow:none}
-body[data-nf-theme="path"] #game .ng-overview-card{background:linear-gradient(150deg,#252621,#191b1b);border-color:#45463e;color:#f2eee5;box-shadow:none;border-radius:16px}
-body[data-nf-theme="path"] #game .ng-overview-card small{color:#b7b5a9}
+body[data-nf-theme="path"] :is(.nf-ah-today,.nf-ah-train){background:#121e30;border-color:#35485e;box-shadow:none}
+body[data-nf-theme="path"] :is(#game,#hunter) .ng-tab-sticky{background:#0a1020}
+body[data-nf-theme="path"] :is(#game,#hunter) .ng-tab-row button{background:#121e30;color:#a9b8d1;border-color:#35485e;min-height:40px;box-shadow:none}
+body[data-nf-theme="path"] :is(#game,#hunter) .ng-tab-row button[aria-selected="true"]{background:#8be8d2;color:#0a1020;border-color:#8be8d2;box-shadow:none}
+body[data-nf-theme="path"] #game .ng-overview-card{background:linear-gradient(150deg,#1a2940,#0f1b2d);border-color:#35485e;color:#edf4ff;box-shadow:none;border-radius:16px}
+body[data-nf-theme="path"] #game .ng-overview-card small{color:#a9b8d1}
 body[data-nf-theme="path"] #game .ng-overview-card b{font-weight:650}
-body[data-nf-theme="path"] #nutrition .nf-nutro-stat{background:#222421;border-color:#40423a;border-radius:12px}
+body[data-nf-theme="path"] #nutrition .nf-nutro-stat{background:#1a2940;border-color:#35485e;border-radius:12px}
 body[data-nf-theme="path"] #nutrition .nf-nutro-stat strong{font-variant-numeric:tabular-nums;font-weight:650}
-body[data-nf-theme="path"] #nfNutritionInputPanel .nf-apple-food-status svg{color:#d6a8a8}
-body[data-nf-theme="path"] #hunter .nf-tree-explore .nf-organic-toolbar button,body[data-nf-theme="path"] #hunter .nf-tree-explore .asc-tree-zoom-readout{background:#202723f2!important;border-color:#566154!important;box-shadow:none}
+body[data-nf-theme="path"] #nfNutritionInputPanel .nf-apple-food-status svg{color:#8be8d2}
+body[data-nf-theme="path"] #hunter .nf-tree-explore .nf-organic-toolbar button,body[data-nf-theme="path"] #hunter .nf-tree-explore .asc-tree-zoom-readout{background:#1a2940f2!important;border-color:#35485e!important;box-shadow:none}
 /* Keep the organic canvas, its animation and all rank-specific artwork unchanged. */
 @media (max-width:520px){body[data-nf-theme="path"] .wrap{padding-left:14px;padding-right:14px}body[data-nf-theme="path"] header.top{padding-bottom:12px}}
 @media(prefers-reduced-motion:reduce){body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile{transition:none}}
 
 </style><style id="ascension-motion-v1">
 /* Motion: short, composited transitions. Keep workout and tree geometry stationary. */
-body[data-nf-theme="path"] button.nf-tactile{transition:transform 160ms cubic-bezier(.2,.7,.3,1),filter 140ms ease,background-color 180ms ease,border-color 180ms ease,color 180ms ease!important}
-body[data-nf-theme="path"] button.nf-tactile.nf-is-pressed:not(:disabled){transform:scale(.983)!important;filter:brightness(1.06)!important;box-shadow:none!important;transition-duration:70ms!important}
-body[data-nf-theme="path"] .nf-tactile-ripple{background:radial-gradient(circle,#e7c99140,transparent 72%);animation-duration:.32s}
-body[data-nf-theme="path"] .nf-bottom-nav button.active::after{animation:none;background:#d5b987;box-shadow:none}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) button.nf-tactile{transition:transform 160ms cubic-bezier(.2,.7,.3,1),filter 140ms ease,background-color 180ms ease,border-color 180ms ease,color 180ms ease!important}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) button.nf-tactile.nf-is-pressed:not(:disabled){transform:scale(.983)!important;filter:brightness(1.06)!important;box-shadow:none!important;transition-duration:70ms!important}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-tactile-ripple{background:radial-gradient(circle,#e7c99140,transparent 72%);animation-duration:.32s}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .nf-bottom-nav button.active::after{animation:none;background:#d5b987;box-shadow:none}
 .nf-menu-drawer{animation:motionDrawerIn 240ms cubic-bezier(.2,.75,.25,1) both}
 @keyframes motionDrawerIn{from{transform:translateX(32px);opacity:.8}to{transform:translateX(0);opacity:1}}
 /* Light moves on a separate layer; the character and fitted clothes remain aligned. */
@@ -2388,7 +2452,11 @@ body.motion-inactive #hunterAvatar::after,body.motion-inactive #hunterAvatar .nf
 @keyframes motionAwardSheen{to{transform:translateX(100%)}}
 .motion-award-medal{width:44px;height:44px;display:grid;place-items:center;border:1px solid #c9ac7b;border-radius:50%;color:#e0c18b;background:#302a20;font:500 24px Georgia,serif;animation:motionSigil 380ms ease-out both}
 .motion-award-copy{min-width:0}.motion-award-kicker{font-size:9px;font-weight:700;letter-spacing:.15em;color:#d5b987;text-transform:uppercase}.motion-award-title{font-size:15px;line-height:1.3;font-weight:650;overflow-wrap:anywhere;margin-top:3px}.motion-award-detail{font-size:11px;line-height:1.4;color:#c2bcaf;margin-top:3px}.motion-award-close{width:36px;min-width:36px!important;height:36px;min-height:36px!important;padding:0!important;background:transparent!important;border:0!important;color:#f3efe7!important;font-size:21px!important;border-radius:50%!important}
-@media(prefers-reduced-motion:reduce){#hunterAvatar::after,#hunterAvatar .nf-aura-field,.motion-award-card,.motion-award-card:before,.motion-award-medal,.nf-secret-reveal-card,.nf-secret-reveal-sigil,.nf-menu-drawer{animation:none!important}button.nf-tactile,body[data-nf-theme="path"] button.nf-tactile.nf-is-pressed:not(:disabled){transition:none!important;transform:none!important;filter:none!important}.nf-tactile-ripple{display:none!important}}
+@media(prefers-reduced-motion:reduce){#hunterAvatar::after,#hunterAvatar .nf-aura-field,.motion-award-card,.motion-award-card:before,.motion-award-medal,.nf-secret-reveal-card,.nf-secret-reveal-sigil,.nf-menu-drawer{animation:none!important}button.nf-tactile,body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) button.nf-tactile.nf-is-pressed:not(:disabled){transition:none!important;transform:none!important;filter:none!important}.nf-tactile-ripple{display:none!important}}
+
+body[data-nf-theme="path"] .nf-tactile-ripple{background:radial-gradient(circle,#8be8d240,transparent 72%)}
+body[data-nf-theme="path"] .nf-bottom-nav button.active::after{background:#8be8d2}
+body[data-nf-theme="path"] #hunterAvatar::after{background:radial-gradient(ellipse at 46% 12%,#ceb5ff20,transparent 57%),linear-gradient(125deg,transparent 40%,#8be8d210 51%,transparent 64%)}
 </style></head><body><div id="nfStartupSplash" role="status" aria-live="polite" aria-label="YOUR PATH loading">
  <div class="nf-startup-content">
   <div class="nf-startup-symbol" aria-hidden="true"><img src="./your-path-mark.svg" alt="" decoding="async"></div>
@@ -2477,7 +2545,7 @@ body.motion-inactive #hunterAvatar::after,body.motion-inactive #hunterAvatar .nf
 </section><div class="stats" style="margin-top:12px"><div class="stat"><strong id="sessions">0</strong><span class="muted">Workouts</span></div><div class="stat"><strong id="streak">0</strong><span class="muted">Day streak</span></div><div class="stat"><strong id="sets">0</strong><span class="muted">Sets logged</span></div></div><nav class="tabs nf-bottom-nav" id="tabs"><button class="active" data-tab="home"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg><span>Home</span></button><button data-tab="train"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6m3-9v12m10-12v12m3-9v6M7 12h10M2 12h2m16 0h2"/></svg><span>Train</span></button><button data-tab="hunter"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9z"/><path d="m12 7 5 5-5 5-5-5z"/></svg><span>Character</span></button><button data-tab="game"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 16m-6-1 4-4m-1 7 4-4M20 3 4 19m2-5 4 4m-7-1 4 4"/></svg><span>Game</span></button><button data-tab="nutrition"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M17 3c-3 2-3 5-3 9h4V3h-1Zm1 9v9"/></svg><span>Nutrition</span></button></nav><div id="nfHiddenNav" hidden><button data-tab="records">Records</button><button data-tab="quests">Challenges</button><button data-tab="progress">Progress</button><button data-tab="ranks">Ranks</button><button data-tab="insights">Insights</button><button data-tab="analytics">Analytics</button><button data-tab="calendar">Calendar</button><button data-tab="settings">Settings</button><button data-tab="datahealth">Data Health</button><button data-tab="friends">Friends</button></div><main id="home"><section class="panel nf-home-focus nf-today-panel" id="nfHomeFocus" aria-label="Today's training">
   <div class="yp-home-intro"><span class="yp-home-orbit" aria-hidden="true">✧</span><span>YOUR PATH <em>·</em> BECOME WHO YOU CHOOSE.</span></div><div class="nf-home-focus-head"><div><div class="tag">TODAY <span aria-hidden="true">·</span> <span id="nfTodayDate">YOUR TRAINING</span></div><h2 id="nfTodayHeading">Your next move</h2><p class="muted" id="nfTodaySubtitle">One thing at a time.</p></div><span class="nf-home-focus-mark" aria-hidden="true">✧</span></div>
   <div class="nf-today-primary" id="nfTodayPrimary" aria-live="polite">Checking your training schedule…</div>
-  <div class="nf-today-session-list" id="nfTodaySessions" aria-label="Sessions planned for today"></div><div id="nfOuraTodayRecovery" class="nf-oura-today" hidden aria-live="polite"></div><div class="nf-ah-today" id="nfAHToday" hidden><span class="nf-ah-foot" aria-hidden="true">♧</span><div><strong id="nfAHTodaySteps">— steps</strong><small id="nfAHTodayDetail">Apple Health</small></div><button type="button" class="secondary" id="nfAHViewActivity">Activity</button></div>
+  <div class="nf-today-session-list" id="nfTodaySessions" aria-label="Sessions planned for today"></div><div id="nfHomeCheckInSlot"></div>
   <div class="nf-home-focus-actions"><button type="button" class="primary" data-nf-today-action="start" id="nfTodayStart">Start training</button><button type="button" class="secondary" data-nf-today-action="week">View my week</button></div>
   <div class="clarity-home-links"><button type="button" data-nf-focus="quests"><span>Daily quests<small>Today</small></span><b id="nfSimpleQuestCount">—</b><span aria-hidden="true">›</span></button><button type="button" data-nf-focus="notices"><span>Rewards<small>New notifications</small></span><b id="nfSimpleNoticeCount">—</b><span aria-hidden="true">›</span></button></div><button class="clarity-text-link" type="button" data-nf-focus="dashboard">Full dashboard <span aria-hidden="true">›</span></button><div id="nfV3HomeSkill" class="nf-v3-panel" hidden></div><span id="nfSimpleRank" hidden>F</span>
 </section><section class="panel nf-v3-week-home" id="nfV3HomeWeekly"><div class="tag">YOUR WEEK / AT A GLANCE</div><h2>Weekly check-in</h2><div id="nfV3HomeWeekBody"></div><button class="secondary nf-v3-btn" type="button" onclick="nfV3OpenWeeklyReview()">See full weekly review</button></section><section class="panel nf-rank-requirements" aria-label="Rank requirements overview"><div class="tag">NEXT RANK / PROMOTION REQUIREMENTS</div><div class="nf-rank-home-head"><h2 id="rankHomeHeading">F → E RANK</h2><strong id="rankHomePercent">0%</strong></div><p class="muted" id="rankHomeSummary">Your progress toward the next rank across every requirement.</p><div id="rankRequirementBars" class="nf-rank-requirement-rows"></div><div class="nf-rank-home-foot" id="rankHomeTip">Each requirement contributes to your overall rank progress.</div><button type="button" class="secondary nf-rank-details-btn" onclick="nfGo('ranks')">View full rank requirements</button></section><section class="panel nf-alert-panel" id="nfNotificationsPanel" aria-label="App updates and achievement notifications">
@@ -2769,10 +2837,10 @@ body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="fores
 #insights .ypx-ai-ask>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;list-style:none;cursor:pointer;padding:12px;color:#d6eee9;font-size:12px;font-weight:750}
 #insights .ypx-ai-ask .ypx-question-row,#insights .ypx-ai-ask .ypx-answer{margin:0 10px 10px}
 #insights .ypx-sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-body[data-nf-theme="path"] #insights .ypx-compact-tile{border-color:#556582;background:linear-gradient(146deg,#24334a,#121f32 80%);color:#edf4ff}
-body[data-nf-theme="path"] #insights .ypx-compact-today{background:linear-gradient(150deg,#183e44,#121f32)}
-body[data-nf-theme="path"] #insights .ypx-compact-forward{background:linear-gradient(150deg,#29304e,#121f32)}
-body[data-nf-theme="path"] #insights .ypx-compact-tile[aria-expanded="true"]{border-color:#a7e8db;box-shadow:0 0 0 1px #94e9d74a}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) #insights .ypx-compact-tile{border-color:#556582;background:linear-gradient(146deg,#24334a,#121f32 80%);color:#edf4ff}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) #insights .ypx-compact-today{background:linear-gradient(150deg,#183e44,#121f32)}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) #insights .ypx-compact-forward{background:linear-gradient(150deg,#29304e,#121f32)}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) #insights .ypx-compact-tile[aria-expanded="true"]{border-color:#a7e8db;box-shadow:0 0 0 1px #94e9d74a}
 body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="forest"]) #insights .ypx-compact-tile{background:linear-gradient(145deg,var(--nf-surface,#fff),var(--nf-soft,#f6f6ec));border-color:var(--nf-border,#cad8c6);color:var(--nf-ink,#224034)}
 body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="forest"]) #insights .ypx-compact-tile[aria-expanded="true"]{border-color:var(--nf-main,#138769);background:var(--nf-soft2,#e5efe8)}
 body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="forest"]) #insights :is(.ypx-tile-label,.ypx-tile-arrow,.ypx-compact-head h2,.ypx-compact-status,.ypx-compact-status .ypx-ai-state,.ypx-privacy){color:var(--nf-soft-ink,#496763)}
@@ -2878,7 +2946,7 @@ body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="fores
 
 
 <main id="calendar" class="hidden"><div class="panel"><div class="tag">TRAINING HISTORY</div><h2>Training Calendar</h2><p class="muted">Select a date to inspect logged strength sessions, runs, rides, walks and body metrics.</p><div class="calendar-controls"><button onclick="ascCalMove(-1)">← Previous</button><strong id="calMonth"></strong><button onclick="ascCalMove(1)">Next →</button></div><div class="cal-grid" id="calGrid"></div><div id="calDetail" class="exercise"></div></div></main>
-<main id="records" class="hidden"><section class="panel"><div class="tag">YOUR WEEK / PERFORMANCE REVIEW</div><h2>Weekly performance review</h2><p class="muted">Your saved activity and progress, with a concise next-week recommendation.</p><div id="nfV3WeeklyReview"></div></section><div class="panel"><div class="tag">PERFORMANCE RECORDS</div><h2>Personal Bests</h2><p class="muted">Strength records use estimated 1RM from sets of 1–10 reps. Cardio pace records are based on completed sessions within ±10% of the stated distance.</p><div id="recordContent"></div></div><div class="panel"><div class="tag">PROGRESSIVE OVERLOAD</div><h2>Next Session Targets</h2><p class="muted">Recommendations use your last completed session. When every set reaches the top of its prescribed rep range, a small weight increase is suggested. Adjust for technique, recovery and comfort.</p><div id="overloadContent"></div></div></main><main id="settings" class="hidden"><section class="panel nf-appearance"><div class="tag">YOUR PATH / APPEARANCE</div><h2>Make it yours</h2><p class="muted">Switch the appearance of YOUR PATH. Your training data, accounts and connections stay unchanged.</p><div class="nf-theme-options" role="group" aria-label="Visual theme"><button type="button" class="nf-theme-option" data-nf-theme="path" aria-pressed="true"><span class="nf-swatch yp-swatch-path"></span><strong>YOUR PATH · Midnight</strong><small>Signature · Mint &amp; lavender</small></button><button type="button" class="nf-theme-option" data-nf-theme="tactical" aria-pressed="false"><span class="nf-swatch nf-swatch-dark"></span><strong>Legacy Dark</strong><small>Original · Deep forest</small></button><button type="button" class="nf-theme-option" data-nf-theme="lavender" aria-pressed="false"><span class="nf-swatch nf-swatch-lavender"></span><strong>Bounty &amp; Rosewood</strong><small>Cool white · Rich crimson · Rosewood</small></button><button type="button" class="nf-theme-option" data-nf-theme="forest" aria-pressed="false"><span class="nf-swatch nf-swatch-forest"></span><strong>Avocado &amp; Lemon Cake</strong><small>Avocado green · Light lemon cream</small></button><button type="button" class="nf-theme-option" data-nf-theme="blush" aria-pressed="false"><span class="nf-swatch nf-swatch-blush"></span><strong>Lemon Grove</strong><small>Soft sky blue · Lemon yellow · Honey brown</small></button></div></section><section class="panel" id="ascConnectedApps"><div class="tag">INTEGRATIONS</div><h2>Connected Apps</h2><p class="muted">Connect Strava for activity, Oura for recovery and Apple Health for steps, workouts and nutrition. Sign in to YOUR PATH first. Existing records are retained.</p><div class="grid2"><div class="exercise"><h3>Strava</h3><div id="ascStravaStatus" class="muted">Checking connection…</div><p id="nfStravaFreshness" class="muted" style="font-size:12px;margin:6px 0" aria-live="polite">No successful sync recorded on this device yet.</p><div class="actions"><button type="button" id="ascStravaConnect">Connect Strava</button><button type="button" id="ascStravaSync">Sync activities</button><button type="button" id="ascStravaDisconnect" class="secondary">Disconnect</button></div></div><div class="exercise"><h3>Oura</h3><div id="ascOuraStatus" class="muted">Checking connection…</div><p id="nfOuraFreshness" class="muted" style="font-size:12px;margin:6px 0" aria-live="polite">No successful sync recorded on this device yet.</p><p class="muted">To display your connected Oura email, reconnect once to approve profile permissions. YOUR PATH only displays your email to you.</p><div class="actions"><button type="button" id="ascOuraConnect">Connect Oura</button><button type="button" id="ascOuraSync">Sync recovery</button><button type="button" id="ascOuraDisconnect" class="secondary">Disconnect</button></div></div></div><div class="exercise" id="nfAppleNutrition" aria-label="Apple Health activity and nutrition">
+<main id="records" class="hidden"><section class="panel"><div class="tag">YOUR WEEK / PERFORMANCE REVIEW</div><h2>Weekly performance review</h2><p class="muted">Your saved activity and progress, with a concise next-week recommendation.</p><div id="nfV3WeeklyReview"></div></section><div class="panel"><div class="tag">PERFORMANCE RECORDS</div><h2>Personal Bests</h2><p class="muted">Strength records use estimated 1RM from sets of 1–10 reps. Cardio pace records are based on completed sessions within ±10% of the stated distance.</p><div id="recordContent"></div></div><div class="panel"><div class="tag">PROGRESSIVE OVERLOAD</div><h2>Next Session Targets</h2><p class="muted">Recommendations use your last completed session. When every set reaches the top of its prescribed rep range, a small weight increase is suggested. Adjust for technique, recovery and comfort.</p><div id="overloadContent"></div></div></main><main id="settings" class="hidden"><section class="panel nf-appearance"><div class="tag">YOUR PATH / APPEARANCE</div><h2>Make it yours</h2><p class="muted">Switch the appearance of YOUR PATH. Your training data, accounts and connections stay unchanged.</p><div class="nf-theme-options" role="group" aria-label="Visual theme"><button type="button" class="nf-theme-option" data-nf-theme="path" aria-pressed="true"><span class="nf-swatch yp-swatch-path"></span><strong>Midnight Luxe</strong><small>Signature · Mint &amp; moonlight</small></button><button type="button" class="nf-theme-option" data-nf-theme="atelier" aria-pressed="false"><span class="nf-swatch yp-swatch-atelier"></span><strong>Atelier</strong><small>Charcoal · Champagne gold</small></button><button type="button" class="nf-theme-option" data-nf-theme="tactical" aria-pressed="false"><span class="nf-swatch nf-swatch-dark"></span><strong>Legacy Dark</strong><small>Original · Deep forest</small></button><button type="button" class="nf-theme-option" data-nf-theme="lavender" aria-pressed="false"><span class="nf-swatch nf-swatch-lavender"></span><strong>Bounty &amp; Rosewood</strong><small>Cool white · Rich crimson · Rosewood</small></button><button type="button" class="nf-theme-option" data-nf-theme="forest" aria-pressed="false"><span class="nf-swatch nf-swatch-forest"></span><strong>Avocado &amp; Lemon Cake</strong><small>Avocado green · Light lemon cream</small></button><button type="button" class="nf-theme-option" data-nf-theme="blush" aria-pressed="false"><span class="nf-swatch nf-swatch-blush"></span><strong>Lemon Grove</strong><small>Soft sky blue · Lemon yellow · Honey brown</small></button></div></section><section class="panel" id="ascConnectedApps"><div class="tag">INTEGRATIONS</div><h2>Connected Apps</h2><p class="muted">Connect Strava for activity, Oura for recovery and Apple Health for steps, workouts and nutrition. Sign in to YOUR PATH first. Existing records are retained.</p><div class="grid2"><div class="exercise"><h3>Strava</h3><div id="ascStravaStatus" class="muted">Checking connection…</div><p id="nfStravaFreshness" class="muted" style="font-size:12px;margin:6px 0" aria-live="polite">No successful sync recorded on this device yet.</p><div class="actions"><button type="button" id="ascStravaConnect">Connect Strava</button><button type="button" id="ascStravaSync">Sync activities</button><button type="button" id="ascStravaDisconnect" class="secondary">Disconnect</button></div></div><div class="exercise"><h3>Oura</h3><div id="ascOuraStatus" class="muted">Checking connection…</div><p id="nfOuraFreshness" class="muted" style="font-size:12px;margin:6px 0" aria-live="polite">No successful sync recorded on this device yet.</p><p class="muted">To display your connected Oura email, reconnect once to approve profile permissions. YOUR PATH only displays your email to you.</p><div class="actions"><button type="button" id="ascOuraConnect">Connect Oura</button><button type="button" id="ascOuraSync">Sync recovery</button><button type="button" id="ascOuraDisconnect" class="secondary">Disconnect</button></div></div></div><div class="exercise" id="nfAppleNutrition" aria-label="Apple Health activity and nutrition">
   <details>
    <summary style="cursor:pointer;list-style:none;display:flex;gap:12px;align-items:center"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.8" style="flex:none;color:#e98da1"><path d="M18 30S4 22 4 13a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 9-14 17-14 17Z"/><path d="M8 18h6l2-5 4 10 2-5h6"/></svg><span style="flex:1"><strong>Apple Health</strong><small style="display:block;opacity:.7;font-size:12px" id="nfAppleConnection">Not connected</small></span><span aria-hidden="true">⌄</span></summary>
    <p class="muted" style="font-size:13px">Import nutrition, daily steps and workouts using Apple Shortcuts. Your existing nutrition Shortcut still works. Activity uploads are separate; manual nutrition remains protected.</p>
@@ -2946,11 +3014,11 @@ body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="fores
  function apply(theme){
   // Existing Premium Futuristic preferences move to the closest new light palette.
   theme=theme==='future'?'path':theme;
-  if(!['path','tactical','lavender','blush','forest'].includes(theme)) theme='path';
+  if(!['path','atelier','tactical','lavender','blush','forest'].includes(theme)) theme='path';
   document.body.dataset.nfTheme=theme;
   document.querySelectorAll('.nf-theme-option').forEach(function(btn){btn.setAttribute('aria-pressed',String(btn.dataset.nfTheme===theme));});
   var meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.content=theme==='path'?'#0a1020':theme==='lavender'?'#faf6f3':theme==='blush'?'#eef2ff':theme==='forest'?'#fff8bf':'#0a1117';
+  if(meta)meta.content=theme==='path'?'#0a1020':theme==='atelier'?'#101111':theme==='lavender'?'#faf6f3':theme==='blush'?'#eef2ff':theme==='forest'?'#fff8bf':'#0a1117';
  }
  try{var prior=localStorage.getItem(key);if(!localStorage.getItem('yourpath.brandTheme.v1')){prior='path';localStorage.setItem(key,prior);localStorage.setItem('yourpath.brandTheme.v1','complete')}apply(prior)}catch(e){apply('path')}
  document.querySelectorAll('.nf-theme-option').forEach(function(btn){btn.addEventListener('click',function(){var theme=btn.dataset.nfTheme;try{localStorage.setItem(key,theme)}catch(e){}apply(theme)})});
@@ -4022,7 +4090,35 @@ function nfInitTrainExperience(){
  renderTrain();
 }
 document.addEventListener('DOMContentLoaded',nfInitTrainExperience,{once:true});
+function nfStepHabitMode(date=today(),ouraOverride){
+ const apple=db.nfAppleStepDaysV1?.[date]?.steps;
+ const oura=ouraOverride!==undefined?ouraOverride:db.ouraRecovery?.[date]?.steps;
+ const valid=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0&&Number(v)<=150000;
+ const a=valid(apple)?Number(apple):null;
+ // A verified reading remains evidence if a subsequent provider refresh temporarily fails.
+ const o=valid(oura)?Number(oura):null;
+ if(a===null&&o===null)return {automatic:false,value:null,source:null};
+ const useApple=a!==null&&(o===null||a>=o);
+ return {automatic:true,value:useApple?a:o,source:useApple?'Apple Health':'Oura'};
+}
+function nfSyncStepQuest(date=today(),ouraOverride){
+ const mode=nfStepHabitMode(date,ouraOverride);if(!mode.automatic)return false;
+ db.quests??={};const record=db.quests[date]??={};
+ const qualifies=mode.value>=7000;if(Boolean(record.steps)===qualifies)return false;
+ record.steps=qualifies;db.xp=Math.max(0,(Number(db.xp)||0)+(qualifies?75:-75));return true;
+}
+function nfReceiveAppleSteps(date,raw){
+ if(date!==today()||raw===null||raw===undefined||raw==='')return false;
+ const steps=Number(raw);if(!Number.isInteger(steps)||steps<0||steps>150000)return false;
+ db.nfAppleStepDaysV1??={};const prior=db.nfAppleStepDaysV1[date]?.steps;
+ // Only import today's total, not 90 days of retroactive quest rewards.
+ if(prior!==steps)db.nfAppleStepDaysV1[date]={steps};
+ const changed=nfSyncStepQuest(date);
+ if(prior!==steps||changed){save();return true;}
+ return false;
+}
 function ouraHabitMode(id,date=today()){
+ if(id==='steps')return nfStepHabitMode(date);
  const record=db.ouraRecovery?.[date];
  const reading=id==='steps'?record?.steps:record?.sleepHours;
  const valid=db.ouraConnected===true&&!db.ouraSyncFailed&&reading!=null&&Number.isFinite(Number(reading));
@@ -4098,8 +4194,8 @@ function nfSyncProteinQuest(date=today()){
  db.xp=(Number(db.xp)||0)+100;return true;
 }
 function renderQuests(){
- const evidenceChanged=nfSyncEvidenceQuests(),proteinChanged=nfSyncProteinQuest();
- const changed=evidenceChanged||proteinChanged;
+ const evidenceChanged=nfSyncEvidenceQuests(),proteinChanged=nfSyncProteinQuest(),stepsChanged=nfSyncStepQuest();
+ const changed=evidenceChanged||proteinChanged||stepsChanged;
  if(changed)localStorage.setItem(key,JSON.stringify(db));
  const done=db.quests[today()]||{};
   const questCount=quests.filter(([id])=>Boolean(done[id])).length;
@@ -4117,7 +4213,7 @@ function renderQuests(){
   const displayLabel=id==='activityLog'?'SYSTEM MISSION · '+nfMissionChoice().label:id==='protein'?'Hit your protein target ('+(Number(db.nfNutrition?.targets?.protein)>0?Number(db.nfNutrition.targets.protein):190)+' g)':isOura?label.replace(' (Oura)',''):label;
   const extra=evidence?` <span class="muted">(${evidence.detail})</span>`:
    proteinMode?` <span class="muted">(${proteinMode.detail})</span>`:
-   isOura?` <span class="muted">(${mode.automatic?(id==='steps'?mode.value.toLocaleString()+' steps':' '+mode.value.toFixed(1)+' h')+' · Oura automatic':'manual · Oura unavailable or not synced'})</span>`:'';
+   isOura?` <span class="muted">(${mode.automatic?(id==='steps'?mode.value.toLocaleString()+' steps':' '+mode.value.toFixed(1)+' h')+' · '+(mode.source||'Oura')+' automatic':id==='steps'?'Manual entry':'manual · Oura unavailable or not synced'})</span>`:'';
   return `<div class="quest"><input type="checkbox" id="q_${id}" ${done[id]?'checked':''} ${mode.automatic?'disabled':''} ${mode.automatic?'':`onchange="claimQuest('${id}',this.checked)"`}><label for="q_${id}">${displayLabel}${extra}</label><small>+${xp} XP</small></div>`;
  }).join('');
  let start=new Date();start.setDate(start.getDate()-((start.getDay()+6)%7));
@@ -4135,7 +4231,7 @@ function claimQuest(id,checked){
  db.xp=Math.max(0,(Number(db.xp)||0)+(checked?q[2]:-q[2]));
  save();renderQuests();
 }
-function applyOuraHabits(records){db.ouraAutoHabits??={};for(const x of records){if(!x.date)continue;db.quests[x.date]??={};const q=db.quests[x.date];for(const [id,amount,threshold] of [['steps',x.steps,7000],['sleep',x.sleepHours,7.5]]){if(amount==null||!Number.isFinite(Number(amount)))continue;const qualifies=Number(amount)>=threshold,previous=!!q[id];if(previous!==qualifies){q[id]=qualifies;db.xp+=qualifies?(id==='steps'?75:50):-(id==='steps'?75:50)}db.ouraAutoHabits[x.date+'_'+id]=true}}db.xp=Math.max(0,db.xp)}
+function applyOuraHabits(records){db.ouraAutoHabits??={};for(const x of records){if(!x.date)continue;db.quests[x.date]??={};const q=db.quests[x.date];if(x.steps!=null&&Number.isFinite(Number(x.steps))){nfSyncStepQuest(x.date,x.steps);db.ouraAutoHabits[x.date+'_steps']=true;}const amount=x.sleepHours;if(amount!=null&&Number.isFinite(Number(amount))){const qualifies=Number(amount)>=7.5,previous=!!q.sleep;if(previous!==qualifies){q.sleep=qualifies;db.xp+=qualifies?50:-50}db.ouraAutoHabits[x.date+'_sleep']=true;}}db.xp=Math.max(0,db.xp)}
 function saveMetrics(){
  const fields=[['bodyWeight','weight',30,350],['waist','waist',30,300],['stepsInput','steps',0,150000],['sleepInput','sleep',0,24]];
  const updates={};let invalid='';
@@ -6974,23 +7070,9 @@ status();
   const reason=signals.length?signals.join(' · '):'No combined recovery warning detected';
   return {source:'oura',date:current.date,age,readiness,sleepHours,hrv,restingHR,hrvBaseline:baselineHrvCount>=5?hrvBase:null,hrBaseline:baselineHrCount>=5?hrBase:null,signals,reason,level,fresh,applies,offset,availableDays:rows.length};
  }
- function todayCard(){
-  const box=document.getElementById('nfOuraTodayRecovery');if(!box)return;
-  const snap=snapshot();if(!snap){box.hidden=true;box.innerHTML='';return;}
-  const name=snap.level==='higher'?'Extra recovery suggested':snap.level==='caution'?'Check recovery today':'Recovery insight';
-  let explanation=snap.age>2?'Oura readings are out of date. Sync to refresh recovery guidance.':snap.level==='higher'?'Several recovery signals are below your normal range. Consider an easier session or less volume, and check how you feel.':snap.level==='caution'?'Some recovery signals are below baseline. Start easy, monitor effort and adjust if needed.':'Continue with your plan if you feel well; listen to your body during warm-ups.';
-  box.hidden=false;
-  box.innerHTML='<strong>◉ Oura · '+safe(name)+'</strong><p>'+safe(explanation)+'</p><small>'+safe('Last reading '+snap.date+(snap.readiness!==null?' · Readiness '+Math.round(snap.readiness):'')+(snap.sleepHours!==null?' · Sleep '+snap.sleepHours.toFixed(1)+' h':''))+'</small>';
- }
  window.nfOuraReadinessForCoach=snapshot;
- window.nfOuraRenderToday=todayCard;
- document.addEventListener('DOMContentLoaded',todayCard,{once:true});
- window.addEventListener('nf:oura-synced',todayCard);
- window.addEventListener('nf:cloud-save-loaded',todayCard);
- let refreshPending=false;
- const primary=document.getElementById('nfTodayPrimary');
- if(primary)new MutationObserver(()=>{if(refreshPending)return;refreshPending=true;requestAnimationFrame(()=>{refreshPending=false;todayCard()})}).observe(primary,{childList:true,characterData:true,subtree:true});
- todayCard();
+ // Recovery readings remain available to AI, training recommendations and quests.
+ window.nfOuraRenderToday=()=>{};
 })();
 </script>
 <script>
@@ -9126,9 +9208,9 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
  function point(action,headline,fallback){const a=String(action||'').trim().replace(/\s+/g,' '),h=String(headline||'').trim();return a&&a.length<=66?a:h||a||fallback;}
  const localPoints={Today:'Reading your day…',Forward:'Reading your trends…'};
  const homeVisible=()=>!document.getElementById('home')?.classList.contains('hidden');
- const coachVisible=()=>!document.hidden&&(homeVisible()||!root.classList.contains('hidden'));
+ const coachVisible=()=>!document.hidden&&(entryPending||homeVisible()||!root.classList.contains('hidden'));
  function publishHome(){window.dispatchEvent(new Event('nf:home-coach-updated'));}
- window.nfHomeCoachRead=()=>{const uid=ctx()?.user?.id,c=uid&&active(uid)?getCache(uid):null;const valid=!!(c&&c.day===date()&&isBrief(c.result)&&!failed);return {headline:valid?point(c.result.todayAction,c.result.todayHeadline,'Your check-in'):localPoints.Today,detail:valid?c.result.today:($('ypxTodayLocalAction')?.textContent||''),source:valid?'AI check-in':'Local guidance',time:valid?c.time:null,active:!!(uid&&active(uid)),busy};};
+ window.nfHomeCoachRead=()=>{const uid=ctx()?.user?.id,c=uid&&active(uid)?getCache(uid):null;const valid=!!(c&&c.day===date()&&isBrief(c.result)&&!failed);return {headline:valid?point(c.result.todayAction,c.result.todayHeadline,'Your check-in'):localPoints.Today,detail:valid?c.result.today:($('ypxTodayLocalAction')?.textContent||''),source:valid?'AI check-in':uid&&active(uid)?'Local guidance':'Local guidance · open to set up',time:valid?c.time:null,active:!!(uid&&active(uid)),busy};};
  for(const key of Object.keys(tileNames))$('ypx'+key+'Toggle').addEventListener('click',()=>{const button=$('ypx'+key+'Toggle'),open=button.getAttribute('aria-expanded')!=='true';for(const k of Object.keys(tileNames)){const show=k===key&&open;$('ypx'+k+'Toggle').setAttribute('aria-expanded',String(show));$('ypx'+k+'Details').hidden=!show;}});
  const canRead=()=>typeof db!=='undefined'&&db&&typeof window.ypInsightsAnalyse==='function';
  function liftKind(name){
@@ -9290,7 +9372,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
  function fingerprint(payload){const str=JSON.stringify(payload),N=str.length;let h=2166136261;for(let i=0;i<N;i++)h=Math.imul(h^str.charCodeAt(i),16777619);return (h>>>0).toString(36)}
  function getCache(uid){try{return JSON.parse(localStorage.getItem(cacheKey(uid))||'null')}catch(_){return null}}
  function setCache(uid,obj){try{localStorage.setItem(cacheKey(uid),JSON.stringify(obj))}catch(_){}}
- let busy=false,doneFor=null,questionHistory=[],seenUser=null,queued=false,earliestNext=0,failed=false;
+ let busy=false,doneFor=null,questionHistory=[],seenUser=null,queued=false,earliestNext=0,failed=false,entryPending=true,lastEntrySignal=Date.now();
  // Use meaningful changes, rather than clock minutes, to trigger new coaching.
  const dayPart=()=>{const h=new Date().getHours();return h<12?'morning':h<17?'afternoon':'evening'};
  const coachStamp=m=>fingerprint({summary:m.payload,recent72:m.recent72,part:dayPart(),rest:nfPlannedRestOn(date())});
@@ -9298,7 +9380,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
  const autoKey=uid=>'ypx-coach-auto-v2:'+uid;
  function autoHistory(uid){try{const h=JSON.parse(localStorage.getItem(autoKey(uid))||'[]');return Array.isArray(h)?h.filter(t=>Number.isFinite(t)&&Date.now()-t<86400000&&t<=Date.now()):[]}catch(_){return []}}
  function reserveAuto(uid){try{localStorage.setItem(autoKey(uid),JSON.stringify([...autoHistory(uid),Date.now()]))}catch(_){}}
- function eligible(uid){const h=autoHistory(uid);return h.length<autoLimit&&(!h.length||Date.now()-h.at(-1)>=cooldown);}
+ function eligible(uid,entry=false){const h=autoHistory(uid);return h.length<autoLimit&&(!h.length||Date.now()-h.at(-1)>=(entry?60000:cooldown));}
  function coachContext(r){const time=new Date().toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});return `Local ${time}. ${nfPlannedRestOn(date())?'Planned rest today; respect recovery. ':''}Today: ${r.todayStrength} lift, ${r.todayCardio} cardio logged. Food is end-of-day; never assess today's intake or missing logs. Discuss historical food only. Plan excludes logged matches.`.slice(0,220);}
 
  const memories=new Map(),memoLoaded=new Set(),memoLoading=new Set();
@@ -9343,7 +9425,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   $('ypxAIFindings').innerHTML=(Array.isArray(r.drivers)?r.drivers:[]).slice(0,4).map(x=>'<span class="ypx-finding"><strong>'+esc(x.area||'')+':</strong> '+esc(x.finding||'')+'</span>').join('');
   $('ypxAICaveat').textContent=r.caveat||'Patterns are associations, not proof of cause. This is not a medical diagnosis.';return true;
  }
- async function requestAI(question='',force=false){
+ async function requestAI(question='',force=false,entry=false){
   if(busy||Date.now()<earliestNext&&!force)return;
   const user=ctx()?.user,client=ctx()?.client;
   if(!user?.id||!client)return;
@@ -9352,11 +9434,12 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   const metrics=computeSignals();if(!metrics)return;
   const stamp=coachStamp(metrics),cache=getCache(user.id),now=Date.now();
   const fresh=cache?.day===date()&&cache?.fingerprint===stamp&&isBrief(cache.result)&&now-cache.time<12*3600e3;
-  if(!question&&!force&&fresh){failed=false;renderAI(cache.result);state('COACH · READY');$('ypxFreshness').textContent='Analysed '+new Date(cache.time).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' · auto-updated';return}
-  if(!question&&!force&&!eligible(user.id))return;
+  if(!question&&!force&&!entry&&fresh){failed=false;renderAI(cache.result);state('COACH · READY');$('ypxFreshness').textContent='Analysed '+new Date(cache.time).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' · auto-updated';return}
+  if(!question&&!force&&!eligible(user.id,entry))return;
   if(!question&&!force)reserveAuto(user.id);
+  if(!question)entryPending=false;
   failed=false;
-  busy=true;$('ypxAsk').disabled=true;$('ypxRefresh').disabled=true;
+  busy=true;publishHome();$('ypxAsk').disabled=true;$('ypxRefresh').disabled=true;
   state('ANALYSING','busy');notice(question?'Thinking through what you told me…':'Reviewing the past three days and your longer-term trends…');
   const sentUser=user.id;
   const requestBody={consent:true,recoveryConsent:true,period:28,focus:'performance',question:question.slice(0,420),conversation:questionHistory.slice(-3),summary:metrics.payload,recent72:metrics.recent72,context:coachContext(metrics.recent72)};
@@ -9389,6 +9472,8 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   if(busy)return;
   if(!failed&&sameDay){if(!displayedResult||$('ypxAIStory').hidden)renderAI(cached.result);$('ypxFreshness').textContent='Last AI check-in '+new Date(cached.time).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+(current?'':' · awaiting updated check-in');}
   else{clearBrief();renderPrior(user.id);$('ypxFreshness').textContent=failed?'Local fallback · AI unavailable':'Local guidance · awaiting first AI check-in today';}
+  if(entryPending&&now>=earliestNext&&eligible(user.id,true)){requestAI('',false,true);return;}
+  if(entryPending&&!eligible(user.id,true))entryPending=false;
   if(!current&&now>=earliestNext&&eligible(user.id)){requestAI();return;}
   if(failed)return;
   if(current){state('COACH · READY');$('ypxAINotice').hidden=true;}
@@ -9417,7 +9502,8 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
  $('ypxQuestion').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ypxAsk').click()}});
  document.querySelectorAll('[data-nf-menu="insights"],[data-tab="insights"]').forEach(b=>b.addEventListener('click',()=>setTimeout(queue,50)));
  window.addEventListener('nf:cloud-save-loaded',()=>setTimeout(queue,80));window.addEventListener('nf:oura-synced',()=>setTimeout(queue,70));window.addEventListener('nf:local-saved',()=>setTimeout(queue,150));
- window.addEventListener('focus',queue);window.addEventListener('online',queue);document.addEventListener('visibilitychange',()=>{if(!document.hidden)queue()});setInterval(()=>{if(coachVisible())queue()},60000);
+ function enter(){if(document.hidden)return;const now=Date.now();if(now-lastEntrySignal>=1000){entryPending=true;lastEntrySignal=now;}queue();}
+ window.addEventListener('focus',enter);window.addEventListener('pageshow',e=>{if(e.persisted)enter()});window.addEventListener('online',queue);document.addEventListener('visibilitychange',()=>{if(!document.hidden)enter()});setInterval(()=>{if(coachVisible())queue()},60000);
  new MutationObserver(queue).observe(root,{attributes:true,attributeFilter:['class']});
  new MutationObserver(queue).observe(document.getElementById('home'),{attributes:true,attributeFilter:['class']});
  if(coachVisible())queue();
@@ -9561,7 +9647,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false
 (()=>{
 'use strict';const $=id=>document.getElementById(id),home=$('home'),rankDetails=$('nfHomeRankDetails');if(!home||!rankDetails)return;
 const el=(tag,txt)=>{const x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;return x};const set=(id,value)=>{const x=$(id);if(x&&x.textContent!==value)x.textContent=value};
-const coach=el('button');coach.type='button';coach.id='nfHomeSystem';coach.innerHTML='<span class="nf-sys-mark" aria-hidden="true">✧</span><span><small id="nfHomeSystemSource">THE SYSTEM · TODAY</small><strong id="nfHomeSystemPoint">Reading your day…</strong></span><span class="nf-system-open" aria-hidden="true">›</span>';($('nfHomeRankRadar')||home.firstChild).after(coach);coach.addEventListener('click',()=>nfGo('insights'));
+const coach=el('button');coach.type='button';coach.id='nfHomeSystem';coach.innerHTML='<span class="nf-sys-mark" aria-hidden="true">✧</span><span><small id="nfHomeSystemSource" aria-live="polite">AI CHECK-IN</small><strong id="nfHomeSystemPoint">Reading your day…</strong></span><span class="nf-system-open" aria-hidden="true">›</span>';($('nfHomeCheckInSlot')||home).appendChild(coach);coach.addEventListener('click',()=>nfGo('insights'));
 const rankBox=el('section');rankBox.id='nfRankExtras';rankBox.className='panel';rankBox.innerHTML='<p id="nfRankMilestone"></p><details><summary>Rank history</summary><ul id="nfRankHistory"></ul></details><details><summary>Upcoming equipment</summary><p class="muted">Equipment unlocks through its own skill requirements, not rank promotion alone.</p><ul id="nfRankGear"></ul><button type="button" class="secondary" id="nfRankGearOpen">View Character</button></details><details><summary>Planned recovery / absence</summary><p class="muted">Protect rank from new inactivity penalties during planned rest, illness or holidays. No training XP or fake sessions. Previously incurred recovery debt still applies.</p><p id="nfRestStatus" role="status"></p><div id="nfRestControls"><select id="nfRestDays" aria-label="Number of protected calendar days"><option value="1">1 day</option><option value="3">3 days</option><option value="7">7 days</option><option value="14">14 days</option></select><button id="nfRestStart" type="button" class="secondary">Start protected rest</button><button id="nfRestEnd" type="button" class="secondary" hidden>End rest</button></div><p class="muted">Up to 14 protected days in a rolling 30-day window; no backdating.</p></details>';rankDetails.appendChild(rankBox);
 const toast=el('div');toast.id='nfRankCelebration';toast.hidden=true;toast.setAttribute('role','status');toast.innerHTML='<button type="button" aria-label="Dismiss rank celebration">×</button><small>RANK ASCENSION</small><strong id="nfRankCelebrationTitle"></strong><p>New rank earned. Your lifetime achievements remain unlocked.</p>';document.body.appendChild(toast);toast.querySelector('button').onclick=()=>toast.hidden=true;
 let lastRank=null,lastAccount=null,queued=false,timer=null;
@@ -9570,7 +9656,7 @@ const periods=()=>Array.isArray(db.nfPlannedRestV1)?db.nfPlannedRestV1:[];
 const protectedCount=()=>{const used=new Set();for(let i=-29;i<=13;i++){const day=localDate(i);if(periods().some(r=>r.from<=day&&r.to>=day))used.add(day);}return used.size;};
 function list(id,rows){const box=$(id),sig=JSON.stringify(rows);if(box.dataset.sig===sig)return;box.dataset.sig=sig;box.replaceChildren(...rows.map(x=>el('li',x)));}
 function draw(){queued=false;try{
- const h=window.nfHomeCoachRead?.();if(h){set('nfHomeSystemSource','THE SYSTEM · '+(h.busy?'Updating':h.source)+(h.time?' · '+new Date(h.time).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}):''));set('nfHomeSystemPoint',h.headline);coach.title=h.detail||'Open Insights';}
+ const h=window.nfHomeCoachRead?.();if(h){set('nfHomeSystemSource','AI CHECK-IN · '+(h.busy?'Updating':h.source==='AI check-in'?'Updated':h.source)+(h.time?' · '+new Date(h.time).toLocaleTimeString('en-AU',{hour:'numeric',minute:'2-digit'}):''));set('nfHomeSystemPoint',h.headline);coach.title=h.detail||'Open Insights';}
  const ledger=nfRankLedger(),uid=window.nfAppleCloudContext?.()?.user?.id||'local',rank=ledger.highestEarnedRank;
  if(lastRank!==null&&uid===lastAccount&&rank>lastRank){set('nfRankCelebrationTitle',ranks[rank][0]+' Rank · '+ranks[rank][1]);toast.hidden=false;clearTimeout(timer);timer=setTimeout(()=>toast.hidden=true,8000);}lastRank=rank;lastAccount=uid;
  // Rank detail redraws are deferred until user opens the card; never promote from the preview itself.
@@ -9703,7 +9789,7 @@ window.nfGameTest={score,stats,classInfo,bossFor,tier};queue();
 </script><script id="nf-apple-activity-js">
 (function(){'use strict';
 const $=id=>document.getElementById(id),ctx=()=>window.nfAppleCloudContext?.()||{},table='nf_apple_activity_days';
-const root=$('nfAHTrain'),home=$('nfAHToday'),dateInput=$('nfAHDate'),settings=$('nfAppleNutrition');if(!root||!home||!settings)return;
+const root=$('nfAHTrain'),dateInput=$('nfAHDate'),settings=$('nfAppleNutrition');if(!root||!settings)return;
 let rows=[],owner=null,connected=false,busy=false,last=0,retry=0,generation=0,error='';
 function day(d=new Date()){const tz=settings.dataset.timezone||Intl.DateTimeFormat().resolvedOptions().timeZone;try{const a=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).map(p=>[p.type,p.value]));return a.year+'-'+a.month+'-'+a.day}catch{return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}}
 const stamp=t=>t?new Date(t).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):'not yet received';
@@ -9711,34 +9797,53 @@ function reset(){generation++;owner=null;connected=false;rows=[];last=0;retry=0;
 function typeOf(w){const t=String(w.type).toLowerCase();if(/\brun|jog/.test(t))return 'run';if(/cycl|bike|bicycl|ride|spin/.test(t))return 'cycle';if(/walk|hik/.test(t))return 'walk';return 'exercise';}
 function possibleDuplicate(w,d){if(typeof db==='undefined')return true;const type=typeOf(w),minutes=Number(w.duration_seconds)/60,km=Number(w.distance_km)||0;const same=(db.cardio||[]).some(c=>c.date===d&&c.type===type&&Math.abs((Number(c.minutes)||0)-minutes)<=Math.max(3,minutes*.2)&&(type==='exercise'||!km||Math.abs((Number(c.distance)||0)-km)<=Math.max(.2,km*.15)));const strength=/strength|weight|resistance|lifting/i.test(w.type)&&(db.workouts||[]).some(x=>x.date===d);return same||strength;}
 function review(w,d){if(ctx().user?.id!==owner||!ctx().ready||possibleDuplicate(w,d)){alert('A similar activity may already be in your training history. Review the existing record first.');return;}let type=typeOf(w),km=Number(w.distance_km)||0,mins=Math.round(Number(w.duration_seconds)/60);if(type!=='exercise'&&km<=0)type='exercise';if(mins<1||mins>1440||type==='exercise'&&mins<5||km>500){alert('This summary is outside the normal training log limits. Review it manually.');return;}if(typeof nfTrainOpenCardio!=='function')return;nfTrainOpenCardio(d,type);$('cardioMinutes').value=mins;$('cardioDistance').value=type==='exercise'?'':km;$('cardioActivityName').value=type==='exercise'?String(w.type).slice(0,65):'';}
-function render(){const same=!!owner&&ctx().user?.id===owner&&ctx().ready,visible=same&&(connected||rows.length>0);home.hidden=!visible;root.hidden=!visible;const today=day();if(!dateInput.value||dateInput.value>today)dateInput.value=today;dateInput.max=today;const t=rows.find(r=>r.day===today),selected=rows.find(r=>r.day===dateInput.value),workouts=Array.isArray(selected?.workouts)?selected.workouts:[];const newest=key=>rows.map(r=>r[key]).filter(Boolean).sort().at(-1);
+function render(){const same=!!owner&&ctx().user?.id===owner&&ctx().ready,visible=same&&(connected||rows.length>0);root.hidden=!visible;const today=day();if(!dateInput.value||dateInput.value>today)dateInput.value=today;dateInput.max=today;const t=rows.find(r=>r.day===today),selected=rows.find(r=>r.day===dateInput.value),workouts=Array.isArray(selected?.workouts)?selected.workouts:[];const newest=key=>rows.map(r=>r[key]).filter(Boolean).sort().at(-1);
 $('nfAHStepStatus').textContent=error?'Steps · Sync unavailable':!same?'Steps · Sign in to check':'Steps · '+stamp(newest('steps_synced_at'));$('nfAHWorkoutStatus').textContent=error?'Workouts · Sync unavailable':!same?'Workouts · Sign in to check':'Workouts · '+stamp(newest('workouts_synced_at'));
-$('nfAHTodaySteps').textContent=t?.steps==null?'Steps not received':Number(t.steps).toLocaleString('en-AU')+' steps';$('nfAHTodayDetail').textContent=t?.steps==null?'Apple Health · waiting for export':'Apple Health · '+(t.step_source||'Selected source')+' · '+stamp(t.steps_synced_at);
-$('nfAHWorkoutCount').textContent=String(workouts.length);$('nfAHTrainSteps').textContent=selected?.steps==null?'Steps not received for this date.':Number(selected.steps).toLocaleString('en-AU')+' steps · '+(selected.step_source||'Selected source');const list=$('nfAHWorkoutList');list.replaceChildren();if(!visible)return;
+$('nfAHWorkoutCount').textContent=String(workouts.length);$('nfAHTrainSteps').hidden=true;const list=$('nfAHWorkoutList');list.replaceChildren();if(!visible)return;
 if(!workouts.length){const p=document.createElement('p');p.className='muted';p.textContent=selected?.workouts_synced_at?'No workouts reported for this date.':'Waiting for workout export for this date.';list.append(p);return;}
 for(const w of workouts){if(!w||typeof w.type!=='string'||!Number.isFinite(Number(w.duration_seconds)))continue;const line=document.createElement('div');line.className='nf-ah-record';const info=document.createElement('div'),title=document.createElement('strong'),detail=document.createElement('small');title.textContent=w.type;detail.textContent=[Math.round(Number(w.duration_seconds)/60)+' min',w.distance_km==null?null:Number(w.distance_km).toFixed(2)+' km',w.source].filter(Boolean).join(' · ');info.append(title,detail);const btn=document.createElement('button');btn.type='button';btn.className='secondary';const duplicate=possibleDuplicate(w,selected.day);btn.textContent=duplicate?'Check existing log':'Review & log';btn.disabled=duplicate;btn.addEventListener('click',()=>review(w,selected.day));line.append(info,btn);list.append(line);}}
-async function sync(force=false){const c=ctx(),uid=c.user?.id;if(!uid||!c.client){if(owner)reset();return;}if(owner!==uid){reset();owner=uid;}if(!c.ready||busy||(!force&&(Date.now()-last<60000||Date.now()<retry)))return;const epoch=generation;busy=true;last=Date.now();try{const token=await c.client.from('nf_apple_nutrition_tokens').select('timezone').eq('user_id',uid).maybeSingle();if(token.error)throw token.error;if(epoch!==generation||ctx().user?.id!==uid||!ctx().ready)return;connected=!!token.data;if(token.data?.timezone)settings.dataset.timezone=token.data.timezone;const since=new Date();since.setDate(since.getDate()-90);const q=await c.client.from(table).select('day,steps,step_source,workouts,steps_synced_at,workouts_synced_at').eq('user_id',uid).gte('day',day(since)).lte('day',day()).order('day',{ascending:false});if(q.error)throw q.error;if(epoch!==generation||ctx().user?.id!==uid||!ctx().ready)return;rows=q.data||[];error='';retry=0;render();}catch(e){if(epoch===generation&&ctx().user?.id===uid){error='Unavailable';retry=Date.now()+180000;render();}}finally{busy=false;}}
-dateInput.addEventListener('change',render);$('nfAHViewActivity').addEventListener('click',()=>{document.querySelector('#tabs [data-tab="train"]')?.click();dateInput.value=day();render();root.open=true;requestAnimationFrame(()=>root.scrollIntoView({block:'nearest',behavior:'smooth'}));});$('nfAHCopyActivityURL').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('nfAHActivityURL').value);$('nfAppleMessage').textContent='Activity URL copied.';}catch{$('nfAHActivityURL').select();}});
+async function sync(force=false){const c=ctx(),uid=c.user?.id;if(!uid||!c.client){if(owner)reset();return;}if(owner!==uid){reset();owner=uid;}if(!c.ready||busy||(!force&&(Date.now()-last<60000||Date.now()<retry)))return;const epoch=generation;busy=true;last=Date.now();try{const token=await c.client.from('nf_apple_nutrition_tokens').select('timezone').eq('user_id',uid).maybeSingle();if(token.error)throw token.error;if(epoch!==generation||ctx().user?.id!==uid||!ctx().ready)return;connected=!!token.data;if(token.data?.timezone)settings.dataset.timezone=token.data.timezone;const since=new Date();since.setDate(since.getDate()-90);const q=await c.client.from(table).select('day,steps,step_source,workouts,steps_synced_at,workouts_synced_at').eq('user_id',uid).gte('day',day(since)).lte('day',day()).order('day',{ascending:false});if(q.error)throw q.error;if(epoch!==generation||ctx().user?.id!==uid||!ctx().ready)return;rows=q.data||[];error='';retry=0;const current=rows.find(r=>r.day===day());if(connected&&current&&typeof nfReceiveAppleSteps==='function')nfReceiveAppleSteps(current.day,current.steps);render();}catch(e){if(epoch===generation&&ctx().user?.id===uid){error='Unavailable';retry=Date.now()+180000;render();}}finally{busy=false;}}
+dateInput.addEventListener('change',render);$('nfAHCopyActivityURL').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('nfAHActivityURL').value);$('nfAppleMessage').textContent='Activity URL copied.';}catch{$('nfAHActivityURL').select();}});
 $('nfAppleSync').addEventListener('click',()=>sync(true));$('nfAppleRevoke').addEventListener('click',()=>setTimeout(()=>sync(true),1500));$('nfAppleCreate').addEventListener('click',()=>setTimeout(()=>sync(true),1500));window.addEventListener('nf:social-auth-changed',()=>{reset();setTimeout(()=>sync(true),500);});window.addEventListener('nf:apple-cloud-ready',()=>sync(true));window.addEventListener('nf:cloud-save-loaded',()=>{render();sync(false)});window.addEventListener('nf:local-saved',()=>{if(!root.hidden&&root.open)render();});window.addEventListener('focus',()=>sync(false));window.addEventListener('online',()=>sync(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false)});setInterval(()=>{if(!document.hidden)sync(false)},60000);setTimeout(()=>sync(true),1300);
 })();
 </script><style id="ascension-atelier-detail">/* Final surface and navigation refinements. */
-body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile:first-child{background:radial-gradient(ellipse at 90% 0%,#c4aa7720,transparent 75%),#20211f}
-body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile:last-child{background:radial-gradient(ellipse at 90% 0%,#7b9e8420,transparent 75%),#1d2320}
-body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile[aria-expanded="true"]{background:#292c25}
-body[data-nf-theme="path"] .nf-home-focus{background:linear-gradient(155deg,#232521,#191c1b)!important;border-color:#41443b!important}
+body[data-nf-theme="atelier"] #nfHomeRankRadar .nf-overview-tile:first-child{background:radial-gradient(ellipse at 90% 0%,#c4aa7720,transparent 75%),#20211f}
+body[data-nf-theme="atelier"] #nfHomeRankRadar .nf-overview-tile:last-child{background:radial-gradient(ellipse at 90% 0%,#7b9e8420,transparent 75%),#1d2320}
+body[data-nf-theme="atelier"] #nfHomeRankRadar .nf-overview-tile[aria-expanded="true"]{background:#292c25}
+body[data-nf-theme="atelier"] .nf-home-focus{background:linear-gradient(155deg,#232521,#191c1b)!important;border-color:#41443b!important}
+body[data-nf-theme="atelier"] .nf-home-focus:before{display:none}
+body[data-nf-theme="atelier"] .nf-today-primary{background:#242a23!important;border-color:#4f5d4e!important}
+body[data-nf-theme="atelier"] .nf-today-session{background:#1c241f;border-color:#384a3d}
+body[data-nf-theme="atelier"] .nf-today-session-icon{background:#34483a;color:#b5d6bc}
+body[data-nf-theme="atelier"] .nf-sync-chip{background:#242722;color:#c3cfbd;border-color:#43483c}
+body[data-nf-theme="atelier"] .nf-menu-toggle{background:#242722!important;color:#e0c797!important;border-color:#5b5648!important;box-shadow:0 4px 15px #0003!important}
+body[data-nf-theme="atelier"] .yp-home-orbit{color:#dbc39a;background:#d9bf9110;box-shadow:none;border-color:#d9bf9130}
+body[data-nf-theme="atelier"] .yp-home-intro{color:#bcb5a6;border-color:#ffffff13}
+body[data-nf-theme="atelier"] .nf-bottom-nav .atelier-nav-icon{width:22px;height:22px;display:block;flex:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.nf-bottom-nav .atelier-nav-icon{width:22px;height:22px;display:block;flex:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
+body[data-nf-theme="atelier"] .nf-bottom-nav button{gap:5px;border-radius:12px}
+body[data-nf-theme="atelier"] .nf-bottom-nav button span{font-weight:550}
+body[data-nf-theme="atelier"] #insights :is(.ypi-hero,.ypi-card,.ypi-kpi){background:#20231f;border-color:#464a40}
+
+/* Midnight Luxe */
+/* Final surface and navigation refinements. */
+body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile:first-child{background:radial-gradient(ellipse at 90% 0%,#ceb5ff20,transparent 75%),#121e30}
+body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile:last-child{background:radial-gradient(ellipse at 90% 0%,#8be8d220,transparent 75%),#121e30}
+body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-tile[aria-expanded="true"]{background:#24354c}
+body[data-nf-theme="path"] .nf-home-focus{background:linear-gradient(155deg,#1a2940,#121e30)!important;border-color:#35485e!important}
 body[data-nf-theme="path"] .nf-home-focus:before{display:none}
-body[data-nf-theme="path"] .nf-today-primary{background:#242a23!important;border-color:#4f5d4e!important}
-body[data-nf-theme="path"] .nf-today-session{background:#1c241f;border-color:#384a3d}
-body[data-nf-theme="path"] .nf-today-session-icon{background:#34483a;color:#b5d6bc}
-body[data-nf-theme="path"] .nf-sync-chip{background:#242722;color:#c3cfbd;border-color:#43483c}
-body[data-nf-theme="path"] .nf-menu-toggle{background:#242722!important;color:#e0c797!important;border-color:#5b5648!important;box-shadow:0 4px 15px #0003!important}
-body[data-nf-theme="path"] .yp-home-orbit{color:#dbc39a;background:#d9bf9110;box-shadow:none;border-color:#d9bf9130}
-body[data-nf-theme="path"] .yp-home-intro{color:#bcb5a6;border-color:#ffffff13}
+body[data-nf-theme="path"] .nf-today-primary{background:#1a2940!important;border-color:#35485e!important}
+body[data-nf-theme="path"] .nf-today-session{background:#121e30;border-color:#35485e}
+body[data-nf-theme="path"] .nf-today-session-icon{background:#263b4c;color:#8be8d2}
+body[data-nf-theme="path"] .nf-sync-chip{background:#1a2940;color:#a9b8d1;border-color:#35485e}
+body[data-nf-theme="path"] .nf-menu-toggle{background:#1a2940!important;color:#8be8d2!important;border-color:#35485e!important;box-shadow:0 4px 15px #0003!important}
+body[data-nf-theme="path"] .yp-home-orbit{color:#ceb5ff;background:#8be8d210;box-shadow:none;border-color:#8be8d230}
+body[data-nf-theme="path"] .yp-home-intro{color:#a9b8d1;border-color:#ffffff13}
 body[data-nf-theme="path"] .nf-bottom-nav .atelier-nav-icon{width:22px;height:22px;display:block;flex:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
 .nf-bottom-nav .atelier-nav-icon{width:22px;height:22px;display:block;flex:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none}
 body[data-nf-theme="path"] .nf-bottom-nav button{gap:5px;border-radius:12px}
 body[data-nf-theme="path"] .nf-bottom-nav button span{font-weight:550}
-body[data-nf-theme="path"] #insights :is(.ypi-hero,.ypi-card,.ypi-kpi){background:#20231f;border-color:#464a40}
+body[data-nf-theme="path"] #insights :is(.ypi-hero,.ypi-card,.ypi-kpi){background:#121e30;border-color:#35485e}
 </style><style id="ascension-clarity-v1">
 /* ASCENSION / CLARITY — Phase 2: information hierarchy, not progression changes. */
 html.nf-calm-ui #home > #nfHomeSystem{display:grid!important}
@@ -9786,7 +9891,7 @@ body:has(:is(#game,#hunter,#nutrition):not(.hidden)) #nfCompactStatus{display:no
 #nutrition .nf-nutro-title h2{margin:3px 0 4px}#nutrition .nf-nutro-title p{font-size:12px;margin:3px 0}
 /* Tray: align icon geometry; shorten rows while preserving all destinations. */
 #nfMenuDialog .nf-menu-link{min-height:46px;padding:7px 9px;gap:10px}#nfMenuDialog .nf-menu-group{padding:12px 0 8px}#nfMenuDialog .nf-menu-section-heading{margin-bottom:5px}#nfMenuDialog .nf-menu-glyph{width:31px;height:31px;flex:0 0 31px;display:grid;place-items:center;border-radius:9px}#nfMenuDialog .nf-menu-glyph svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}#nfMenuDialog .nf-menu-link small{font-size:10px;line-height:1.35}#nfMenuDialog .nf-menu-link strong{font-size:13px}
-body[data-nf-theme="path"] #nutrition .clarity-nutrition-tabs{background:#191b1b}body[data-nf-theme="path"] .clarity-home-links button{background:#20231f!important;border-color:#45463e!important}
+body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) #nutrition .clarity-nutrition-tabs{background:var(--nf-bg)}body:is([data-nf-theme="path"],[data-nf-theme="atelier"]) .clarity-home-links button{background:var(--nf-surface)!important;border-color:var(--nf-border)!important}
 @media(max-width:350px){.clarity-home-links button>span:last-child{display:none}.clarity-home-links button>span:first-child{font-size:11px}.clarity-home-links b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){#nutrition .clarity-nutrition-tabs *{transition:none!important}}
 </style><script id="ascension-clarity-js">
@@ -9841,4 +9946,31 @@ body[data-nf-theme="path"] #nutrition .clarity-nutrition-tabs{background:#191b1b
  window.addEventListener('nf:motion-award',e=>{const n=e.detail;if(!ready||blocked()||!n||!types[n.type]||!n.id||seen.has(n.id)||String(n.id).startsWith('secret:discover:'))return;seen.add(n.id);if(seen.size>300)seen.delete(seen.values().next().value);pending.push({type:n.type,title:String(n.title||'Achievement unlocked').slice(0,160)});clearTimeout(batchTimer);batchTimer=setTimeout(flush,420)});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){close();pending.length=0;clearTimeout(batchTimer)}});
 })();
-</script></body></html>
+</script>
+<style id="ascension-midnight-luxe">
+.yp-swatch-path{background:linear-gradient(115deg,#0a1020 14%,#1a2940 48%,#8be8d2 72%,#ceb5ff 100%)!important;box-shadow:none}
+.yp-swatch-atelier{background:linear-gradient(115deg,#101111 12%,#222421 52%,#d5b987 100%)!important}
+.nf-theme-options{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))!important}
+#nfHomeCheckInSlot:empty{display:none}
+#nfHomeCheckInSlot #nfHomeSystem{margin:10px 0 0;min-height:62px;width:100%;text-align:left}
+#nfHomeCheckInSlot #nfHomeSystem strong{font-size:13px}
+body[data-nf-theme="path"] #nfHomeSystem{background:#121e30;border-color:#35485e;color:#edf4ff}
+body[data-nf-theme="path"] #nfHomeSystem :is(.nf-sys-mark,small,.nf-system-open){color:#ceb5ff}
+body[data-nf-theme="path"] #nfHomeRankRadar .nf-overview-rank-glyph{color:#ceb5ff}
+body[data-nf-theme="path"] :is(.rank,.command-number){color:#ceb5ff;text-shadow:none}
+body[data-nf-theme="path"] #insights .ypx-compact-tile{background:#121e30;border-color:#35485e;color:#edf4ff}
+body[data-nf-theme="path"] #insights .ypx-compact-tile[aria-expanded="true"]{border-color:#ceb5ff;box-shadow:none}
+body[data-nf-theme="path"] #insights :is(.ypx-compact-today,.ypx-compact-forward){background:#1a2940}
+body[data-nf-theme="path"] #nutrition .clarity-nutrition-tabs button[aria-selected="true"]{color:#0a1020}
+body[data-nf-theme="path"] .motion-award-card{background:#121e30;color:#edf4ff}
+body[data-nf-theme="path"] .motion-award-medal{background:#1a2940}
+body[data-nf-theme="path"] .motion-award-detail{color:#a9b8d1}
+#nfAHTrainSteps[hidden]{display:none!important}
+
+body[data-nf-theme="path"] :is(#hunter .nch-tab-sticky,#game .ng-tab-sticky){background:#0a1020}
+body[data-nf-theme="path"] :is(#hunter .nch-tab-sticky button,#game .ng-tab-row button){background:#121e30;color:#a9b8d1;border-color:#35485e;box-shadow:none}
+body[data-nf-theme="path"] :is(#hunter .nch-tab-sticky button[aria-selected="true"],#game .ng-tab-row button[aria-selected="true"]){background:#8be8d2;color:#0a1020;border-color:#8be8d2}
+body[data-nf-theme="atelier"] :is(#hunter .nch-tab-sticky,#game .ng-tab-sticky){background:#101111}
+body[data-nf-theme="atelier"] #hunter .nch-tab-sticky button[aria-selected="true"]{background:#d5b987;color:#222018;border-color:#d5b987}
+</style>
+</body></html>
