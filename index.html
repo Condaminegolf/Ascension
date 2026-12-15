@@ -2457,7 +2457,28 @@ body.motion-inactive #hunterAvatar::after,body.motion-inactive #hunterAvatar .nf
 body[data-nf-theme="path"] .nf-tactile-ripple{background:radial-gradient(circle,#8be8d240,transparent 72%)}
 body[data-nf-theme="path"] .nf-bottom-nav button.active::after{background:#8be8d2}
 body[data-nf-theme="path"] #hunterAvatar::after{background:radial-gradient(ellipse at 46% 12%,#ceb5ff20,transparent 57%),linear-gradient(125deg,transparent 40%,#8be8d210 51%,transparent 64%)}
-</style></head><body><div id="nfStartupSplash" role="status" aria-live="polite" aria-label="YOUR PATH loading">
+</style>
+<style id="ascension-viewport-nav-v2">
+/* Shared viewport dock, independent of the length of the active screen. */
+@supports (height:100dvh){
+  html,body{min-height:100dvh!important}
+  .wrap{min-height:calc(100dvh - var(--nf-safe-top,0px))}
+}
+body > #tabs.nf-bottom-nav{
+  position:fixed!important;top:var(--asc-nav-top,auto)!important;
+  bottom:var(--asc-nav-bottom,0px)!important;left:0!important;right:0!important;
+  margin:0 auto!important;max-width:950px!important;
+  box-sizing:border-box!important;overflow:hidden!important;
+  padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
+  z-index:99!important;
+}
+body > #tabs.nf-bottom-nav > button{flex:1 1 0;min-width:0!important}
+body.nf-input-focus > #tabs.nf-bottom-nav{
+  transform:translateY(calc(100% + env(safe-area-inset-bottom,0px)))!important;
+  opacity:0;pointer-events:none;
+}
+</style>
+</head><body><div id="nfStartupSplash" role="status" aria-live="polite" aria-label="YOUR PATH loading">
  <div class="nf-startup-content">
   <div class="nf-startup-symbol" aria-hidden="true"><img src="./your-path-mark.svg" alt="" decoding="async"></div>
   <h1 class="nf-startup-brand">YOUR <span>PATH</span></h1>
@@ -2500,7 +2521,7 @@ body[data-nf-theme="path"] #hunterAvatar::after{background:radial-gradient(ellip
  // If an unrelated script throws, never leave the person behind an uncloseable overlay.
  window.addEventListener('error',function(){if(!completed&&!requested){status.textContent='Startup encountered a problem. You can retry or open the app.';recovery.hidden=false;}},false);
 })();
-</script><div class="wrap"><header class="top"><div><div class="nf-brand-lockup"><img src="./icon-192.png" alt="YOUR PATH logo" class="nf-header-logo"><div><div class="brand">YOUR <span class="yp-brand-accent">PATH</span><span class="brand-mark" aria-hidden="true">✦</span></div><div class="tag yp-header-tag">GUIDED BY <strong>THE SYSTEM</strong></div></div></div><div class="nf-header-controls"><button class="nf-sync-chip" id="nfSyncChip" type="button" data-state="local" aria-label="View save and sync status">Local save</button><button class="nf-menu-toggle" id="nfMenuToggle" type="button" aria-label="Open navigation menu" aria-controls="nfQuickMenu" aria-expanded="false"><span id="nfMenuUnreadBadge" class="nf-unread-badge nf-header-unread" hidden aria-hidden="true"></span><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></header>
+</script><div class="wrap"><header class="top"><div><div class="nf-brand-lockup"><img src="./icon-192.png" alt="YOUR PATH logo" class="nf-header-logo"><div><div class="brand">YOUR <span class="yp-brand-accent">PATH</span><span class="brand-mark" aria-hidden="true">✦</span></div><div class="tag yp-header-tag">GUIDED BY <strong>THE SYSTEM</strong></div></div></div></div><div class="nf-header-controls"><button class="nf-sync-chip" id="nfSyncChip" type="button" data-state="local" aria-label="View save and sync status">Local save</button><button class="nf-menu-toggle" id="nfMenuToggle" type="button" aria-label="Open navigation menu" aria-controls="nfQuickMenu" aria-expanded="false"><span id="nfMenuUnreadBadge" class="nf-unread-badge nf-header-unread" hidden aria-hidden="true"></span><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></header>
 <div class="nf-menu-shell" id="nfQuickMenu" hidden>
   <button class="nf-menu-backdrop" id="nfMenuBackdrop" type="button" aria-label="Close navigation menu" tabindex="-1"></button>
   <aside class="nf-menu-drawer" id="nfMenuDialog" role="dialog" aria-modal="true" aria-labelledby="nfMenuTitle" tabindex="-1">
@@ -2542,7 +2563,7 @@ body[data-nf-theme="path"] #hunterAvatar::after{background:radial-gradient(ellip
 </section><div class="panel hero"><div><div class="rank" id="rank">F</div><div style="text-align:center" class="muted">TRAINING RANK</div></div><div><div class="muted">XP LEVEL <span id="level">1</span> · <span id="xp">0</span> TOTAL XP</div><div class="big" id="rankTitle">Foundation</div><div class="nf-rank-bar-label"><span>NEXT RANK READINESS</span><strong id="rankProgressPercent">0%</strong></div><div class="bar nf-rank-main-track" id="rankProgressTrack" role="progressbar" aria-label="Progress toward next rank" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><div class="fill" id="xpbar" style="width:0%"></div></div><div class="muted" id="nextRank">Progress to E Rank</div><div class="muted" id="decayStatus" style="margin-top:6px"></div></div></div><section class="command-dashboard" aria-label="Progress overview">
 <div class="panel command-power"><div class="command-label">PERFORMANCE INDEX</div><div class="command-power-top"><div><div class="command-number" id="overviewPower">0 <small>/ 100</small></div><div class="muted">Combined training and wellness progress</div></div><div class="command-mini" id="overviewBreakdown"></div></div></div>
 <div class="panel command-radar"><div class="command-label">ATTRIBUTE RADAR · LIVE PROGRESSION</div><div id="overviewRadar" class="radar-slot"></div><div class="muted" style="text-align:center">Strength · Endurance · Discipline · Recovery · Mobility</div></div>
-</section><div class="stats" style="margin-top:12px"><div class="stat"><strong id="sessions">0</strong><span class="muted">Workouts</span></div><div class="stat"><strong id="streak">0</strong><span class="muted">Day streak</span></div><div class="stat"><strong id="sets">0</strong><span class="muted">Sets logged</span></div></div><nav class="tabs nf-bottom-nav" id="tabs"><button class="active" data-tab="home"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg><span>Home</span></button><button data-tab="train"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6m3-9v12m10-12v12m3-9v6M7 12h10M2 12h2m16 0h2"/></svg><span>Train</span></button><button data-tab="hunter"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9z"/><path d="m12 7 5 5-5 5-5-5z"/></svg><span>Character</span></button><button data-tab="game"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 16m-6-1 4-4m-1 7 4-4M20 3 4 19m2-5 4 4m-7-1 4 4"/></svg><span>Game</span></button><button data-tab="nutrition"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M17 3c-3 2-3 5-3 9h4V3h-1Zm1 9v9"/></svg><span>Nutrition</span></button></nav><div id="nfHiddenNav" hidden><button data-tab="records">Records</button><button data-tab="quests">Challenges</button><button data-tab="progress">Progress</button><button data-tab="ranks">Ranks</button><button data-tab="insights">Insights</button><button data-tab="analytics">Analytics</button><button data-tab="calendar">Calendar</button><button data-tab="settings">Settings</button><button data-tab="datahealth">Data Health</button><button data-tab="friends">Friends</button></div><main id="home"><section class="panel nf-home-focus nf-today-panel" id="nfHomeFocus" aria-label="Today's training">
+</section><div class="stats" style="margin-top:12px"><div class="stat"><strong id="sessions">0</strong><span class="muted">Workouts</span></div><div class="stat"><strong id="streak">0</strong><span class="muted">Day streak</span></div><div class="stat"><strong id="sets">0</strong><span class="muted">Sets logged</span></div></div><div id="nfHiddenNav" hidden><button data-tab="records">Records</button><button data-tab="quests">Challenges</button><button data-tab="progress">Progress</button><button data-tab="ranks">Ranks</button><button data-tab="insights">Insights</button><button data-tab="analytics">Analytics</button><button data-tab="calendar">Calendar</button><button data-tab="settings">Settings</button><button data-tab="datahealth">Data Health</button><button data-tab="friends">Friends</button></div><main id="home"><section class="panel nf-home-focus nf-today-panel" id="nfHomeFocus" aria-label="Today's training">
   <div class="yp-home-intro"><span class="yp-home-orbit" aria-hidden="true">✧</span><span>YOUR PATH <em>·</em> BECOME WHO YOU CHOOSE.</span></div><div class="nf-home-focus-head"><div><div class="tag">TODAY <span aria-hidden="true">·</span> <span id="nfTodayDate">YOUR TRAINING</span></div><h2 id="nfTodayHeading">Your next move</h2><p class="muted" id="nfTodaySubtitle">One thing at a time.</p></div><span class="nf-home-focus-mark" aria-hidden="true">✧</span></div>
   <div class="nf-today-primary" id="nfTodayPrimary" aria-live="polite">Checking your training schedule…</div>
   <div class="nf-today-session-list" id="nfTodaySessions" aria-label="Sessions planned for today"></div><div id="nfHomeCheckInSlot"></div>
@@ -2972,6 +2993,7 @@ body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="fores
  <button type="button" id="nfCloudConflictKeepLocal" class="secondary">Keep this device's version</button>
  </div>
 </div><div id="cloudGuest"><div class="grid2"><div class="field"><label for="cloudEmail">Email</label><input id="cloudEmail" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="cloudPassword">Password</label><input id="cloudPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></div></div><div class="actions"><button class="primary" type="button" id="cloudSignIn">Sign in</button><button type="button" id="cloudSignUp">Create account</button><button type="button" id="cloudResetPassword">Reset password</button><button type="button" id="cloudResendConfirmation">Resend confirmation</button></div></div><div id="cloudMember" class="hidden"><p><strong id="cloudUserEmail"></strong></p><div class="actions"><button class="primary" type="button" id="cloudUpload">Upload this device's data</button><button type="button" id="cloudDownload">Download cloud data</button><button type="button" id="cloudSignOut">Sign out</button></div><p class="muted">Automatic sync is enabled after cloud data is loaded or this device's data is uploaded. Check the status above before switching devices. Export a JSON backup before your first migration.</p></div></section><div class="panel"><h2>Your Training Profile</h2><div class="grid2"><div class="field"><label>Height (cm)</label><input id="heightCm" type="number" min="100" max="250" step="1"></div><div class="field"><label>Starting bodyweight (kg)</label><input id="startWeight" type="number" min="30" max="350" step="0.1"></div><div class="field"><label for="nfProfileGoalWeight">Desired bodyweight (kg)</label><input id="nfProfileGoalWeight" type="number" min="30" max="350" step="0.1"></div><div class="field"><label>Performance benchmark category</label><select id="benchmarkCategory"><option value="open">Open / Custom (existing targets)</option><option value="male">Male benchmarks</option><option value="female">Female benchmarks</option></select></div></div><p class="muted">Your height and starting weight come from your own profile. Benchmark category changes performance milestones, not your recorded results, XP per workout, Discipline, or Recovery. Open / Custom retains the existing benchmarks. Height is recorded for your profile; it does not automatically increase strength targets. Bodyweight-adjusted achievements use your latest logged weight, or your starting weight if none is logged.</p><button class="secondary" onclick="saveProfile()">Save body profile</button><div class="field"><label>Athlete name</label><input id="hunterName" placeholder="Your name"></div><button class="primary" onclick="saveName()">SAVE NAME</button><p class="foot">Your records are saved locally and automatically synced when signed in and online. Export a backup periodically. Sign in above to sync between devices. Export a backup before migrating or resetting data.</p><button class="secondary" onclick="document.getElementById('importFile').click()">Import Save</button><input type="file" id="importFile" accept="application/json" class="hidden" onchange="importData(event)"><p class="foot warn">Reset permanently removes local records.</p><button class="secondary" onclick="resetData()">Reset All Data</button></div></main><footer class="foot">Training guidance: start with manageable loads, use controlled technique, and progress gradually. Pelvic floor exercises should involve full relaxation; stop if they cause pain. This app is a training tracker, not medical advice. <a href="./privacy.html">Privacy Policy</a> · <a href="./terms.html">Terms of Service</a></footer></div>
+<nav class="tabs nf-bottom-nav" id="tabs"><button class="active" data-tab="home"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg><span>Home</span></button><button data-tab="train"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6m3-9v12m10-12v12m3-9v6M7 12h10M2 12h2m16 0h2"/></svg><span>Train</span></button><button data-tab="hunter"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 9 9-9 9-9-9z"/><path d="m12 7 5 5-5 5-5-5z"/></svg><span>Character</span></button><button data-tab="game"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l16 16m-6-1 4-4m-1 7 4-4M20 3 4 19m2-5 4 4m-7-1 4 4"/></svg><span>Game</span></button><button data-tab="nutrition"><svg class="atelier-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M17 3c-3 2-3 5-3 9h4V3h-1Zm1 9v9"/></svg><span>Nutrition</span></button></nav>
 <div id="nfFirstSteps" class="hidden" role="dialog" aria-modal="true" aria-labelledby="nfFirstStepsTitle">
  <section class="nf-first-card"><div class="nf-first-kicker">THE SYSTEM · YOUR FIRST STEPS</div>
  <h2 id="nfFirstStepsTitle">Your path begins</h2><p id="nfFirstStepsDescription"></p>
@@ -6678,10 +6700,33 @@ const topNav=byId('tabs'),home=byId('home'),cloud=byId('cloudStatus'),chip=byId(
 if(!home||!topNav)return;
 const safeStore={get(key){try{return localStorage.getItem(key)}catch(_e){return null}},set(key,v){try{localStorage.setItem(key,v)}catch(_e){}}};
 // Keep scrollable content above the actual measured nav, including safe-area insets.
-function measureNav(){document.documentElement.style.setProperty('--nf-nav-measured',Math.ceil(topNav.getBoundingClientRect().height)+'px')}
-measureNav();
-if(window.ResizeObserver){new ResizeObserver(measureNav).observe(topNav)}
-window.addEventListener('resize',measureNav);
+function measureNav(){
+   const root=document.documentElement, height=Math.ceil(topNav.getBoundingClientRect().height);
+   if(height>0)root.style.setProperty('--nf-nav-measured',height+'px');
+   const vv=window.visualViewport;
+   // Fixed bottom can lag behind Safari's visible viewport after changing to a shorter page.
+   // Use explicit viewport coordinates at normal scale; fall back to ordinary fixed positioning when zoomed.
+   if(vv&&Number.isFinite(vv.height)&&vv.height>0&&Number.isFinite(vv.offsetTop)&&Math.abs((vv.scale||1)-1)<.02&&height>0){
+     const top=Math.max(0,Math.round(vv.offsetTop+vv.height-height));
+     root.style.setProperty('--asc-nav-top',top+'px');
+     root.style.setProperty('--asc-nav-bottom','auto');
+   }else{
+     root.style.removeProperty('--asc-nav-top');
+     root.style.removeProperty('--asc-nav-bottom');
+   }
+ }
+ let navFrame=0;
+ function queueNavMeasure(){if(navFrame)return;navFrame=requestAnimationFrame(()=>{navFrame=0;measureNav()})}
+ function settleNav(){queueNavMeasure();setTimeout(queueNavMeasure,120);setTimeout(queueNavMeasure,350)}
+ measureNav();
+ if(window.ResizeObserver){new ResizeObserver(queueNavMeasure).observe(topNav)}
+ window.addEventListener('resize',settleNav,{passive:true});
+ window.addEventListener('orientationchange',settleNav,{passive:true});
+ window.addEventListener('pageshow',settleNav);
+ window.visualViewport?.addEventListener('resize',queueNavMeasure,{passive:true});
+ window.visualViewport?.addEventListener('scroll',queueNavMeasure,{passive:true});
+ topNav.addEventListener('click',settleNav);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)settleNav()});
 function focusCheck(){const a=document.activeElement;document.body.classList.toggle('nf-input-focus',!!(a&&a.matches('input,textarea,select,[contenteditable="true"]')&&!a.readOnly))}
 document.addEventListener('focusin',focusCheck);document.addEventListener('focusout',()=>setTimeout(focusCheck,80));
 // Home preferences are display-only, local to this device and never edit workout/cloud records.
