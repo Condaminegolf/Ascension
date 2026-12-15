@@ -2241,10 +2241,51 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
 </style><style id="nf-game-tabs-css">
 #game{min-width:0;overflow:visible}.ng-tab-sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:7;background:var(--bg,#0a1020);padding:8px 0 12px;margin:0 0 8px;}
 .ng-tab-row{display:flex;align-items:center;gap:7px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:3px 2px 5px;max-width:100%;min-width:0}.ng-tab-row::-webkit-scrollbar{display:none}
-#game .ng-tab-row button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-height:38px;width:auto;white-space:nowrap;border:1px solid #59718580;border-radius:999px;background:#162438;color:#b8c9d9;padding:7px 13px;font-size:12px;font-weight:650;margin:0;box-shadow:none;line-height:1.25;transition:background .15s,border-color .15s,color .15s}#game .ng-tab-row button span{font-size:15px;line-height:1}#game .ng-tab-row button[aria-selected="true"]{background:#b1e2d4;color:#102a32;border-color:#b1e2d4;box-shadow:0 0 14px #83d6c423}#game .ng-tab-row button:focus-visible,#game .ng-overview-card:focus-visible{outline:2px solid #e8c88d;outline-offset:2px}
+:is(#game,#hunter) .ng-tab-row button{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;min-height:38px;width:auto;white-space:nowrap;border:1px solid #59718580;border-radius:999px;background:#162438;color:#b8c9d9;padding:7px 13px;font-size:12px;font-weight:650;margin:0;box-shadow:none;line-height:1.25;transition:background .15s,border-color .15s,color .15s}:is(#game,#hunter) .ng-tab-row button span{font-size:15px;line-height:1}:is(#game,#hunter) .ng-tab-row button[aria-selected="true"]{background:#b1e2d4;color:#102a32;border-color:#b1e2d4;box-shadow:0 0 14px #83d6c423}:is(#game,#hunter) .ng-tab-row button:focus-visible,#game .ng-overview-card:focus-visible{outline:2px solid #e8c88d;outline-offset:2px}
 #game [data-ng-view][hidden]{display:none!important}#game [data-ng-view]{min-width:0;scroll-margin-top:65px}#game [data-ng-view]>.panel{margin:0!important}#game #nfGameSkillPanel>summary,#game #nfAthleticismPanel>summary{display:none!important}#game #nfAthleticismPanel{margin:0!important}#game #nfAthleticismPanel>.nf-collapse-body{padding-top:0}#game #nfAthleticismPanel>.nf-collapse-body:before{content:"Athleticism";display:block;font-weight:700;font-size:20px;margin:4px 0 12px;color:inherit}
 .ng-overview-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#game .ng-overview-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;position:relative;min-width:0;min-height:112px;gap:9px;border:1px solid #66849f52;border-radius:15px;background:linear-gradient(145deg,#22334a,#162638);padding:12px;color:#e9f1f7;white-space:normal;margin:0;box-shadow:none}#game .ng-overview-card>span:nth-child(2){display:grid;gap:4px;min-width:0}#game .ng-overview-card b{font-size:14px;line-height:1.25}#game .ng-overview-card small{font-size:11px;line-height:1.35;color:#a6b8cb;font-weight:400;overflow-wrap:anywhere}#game .ng-overview-card .ng-overview-icon{font-size:26px;line-height:1;color:#a9dfd2}#game .ng-overview-card:nth-child(2n) .ng-overview-icon{color:#c5b4e6}#game .ng-overview-card:nth-child(3) .ng-overview-icon{color:#e4c58b}#game .ng-overview-arrow{position:absolute;right:12px;top:10px;color:#a3b6c9;font-size:21px}
-@media(min-width:760px){.ng-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ng-tab-row{flex-wrap:wrap}.ng-tab-sticky{padding-top:10px}}@media(prefers-reduced-motion:reduce){#game .ng-tab-row button{transition:none}}
+@media(min-width:760px){.ng-overview-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ng-tab-row{flex-wrap:wrap}.ng-tab-sticky{padding-top:10px}}@media(prefers-reduced-motion:reduce){:is(#game,#hunter) .ng-tab-row button{transition:none}}
+</style><style id="nf-character-tabs-css">
+#hunter{min-width:0;overflow:visible}
+#hunter .nc-tab-sticky{margin:0 0 8px}
+#hunter [data-nc-view][hidden]{display:none!important}
+#hunter [data-nc-view]{min-width:0;scroll-margin-top:65px}
+#hunter [data-nc-view]>.panel{margin:0!important}
+#hunter [data-nc-view]>details>summary{display:none!important}
+#hunter [data-nc-view]>details>.nf-collapse-body{padding-top:0}
+#hunter #nfCharacterEvolution{margin-bottom:8px}
+#hunter #nfCharacterSelectorPanel .nf-character-switch{padding-top:4px}
+</style><style id="nf-tree-explorer-css">
+/* Tree-first layout: no nested panel padding, no giant explanatory header. */
+body:has(#game.ng-skills-active:not(.hidden)) #nfCompactStatus{display:none!important}
+body:has(#game.ng-skills-active:not(.hidden)) .wrap>header.top{height:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;overflow:visible!important}
+body:has(#game.ng-skills-active:not(.hidden)) .wrap>header.top .nf-brand-lockup,body:has(#game.ng-skills-active:not(.hidden)) #nfSyncChip{display:none!important}
+body:has(#game.ng-skills-active:not(.hidden)) #game{margin-top:0!important}
+#game.ng-skills-active .ng-header{padding:2px 2px 0;display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+#game.ng-skills-active .ng-header h2{font-size:15px;margin:0;line-height:1.2}
+#game.ng-skills-active .ng-header .tag{font-size:9px;margin:0;line-height:1.2}
+#game.ng-skills-active .ng-tab-sticky{padding:4px 0 5px;margin-bottom:4px}
+#game #nfGameSkillPanel,#game #nfGameSkillPanel>.nf-tree-shell{padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
+#game #skillTrees{min-width:0;max-width:100%;margin:0!important;padding:0!important}
+#game .nf-tree-explore{position:relative;min-width:0;isolation:isolate}
+#game #skillTreeViewport{width:100%;height:clamp(370px,calc(100dvh - 192px),850px)!important;min-height:0!important;margin:0!important;border-radius:15px!important;touch-action:none;overscroll-behavior:contain}
+#game #skillTreeSvg{height:100%!important;width:100%!important;display:block;touch-action:none;min-height:0!important;max-height:none!important}
+#game .nf-tree-explore .nf-organic-toolbar{position:absolute;top:8px;left:8px;right:8px;z-index:4;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:5px;margin:0!important;pointer-events:none}
+#game .nf-tree-explore .nf-organic-toolbar>*{pointer-events:auto}
+#game .nf-tree-explore .nf-organic-toolbar button,#game .nf-tree-explore .asc-tree-zoom-readout,#game .nf-tree-map-count{border:1px solid #47665f!important;background:#122735f2!important;color:#e5f5ef!important;border-radius:9px!important;box-shadow:0 2px 10px #0005;margin:0!important;font-size:11px!important;white-space:nowrap;line-height:1.1;min-height:35px;padding:7px 8px!important;display:inline-flex;align-items:center;justify-content:center}
+#game .nf-tree-explore .nf-organic-toolbar button{min-width:35px;width:auto;flex:0 0 auto}
+#game .nf-tree-map-count{margin-right:auto!important;gap:4px;color:#a7c4bc!important;font-variant-numeric:tabular-nums}
+#game .nf-tree-map-count b{color:#99e6c8}
+#game .nf-tree-explore-hint{font-size:10px;text-align:center;color:var(--muted,#9eb5c3);padding:6px 0 4px;line-height:1.4}
+#game .nf-tree-explore-summary{scroll-margin-top:65px;border:1px solid #66849f52;border-radius:12px;padding:0 10px;margin:5px 0 10px;min-width:0}
+#game .nf-tree-explore-summary>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;font-size:12px;padding:10px 0;min-height:40px;font-weight:650}
+#game .nf-tree-explore-summary>summary::-webkit-details-marker{display:none}
+#game .nf-tree-explore-summary>summary>span:last-child{color:var(--muted,#9eb5c3);font-size:11px;font-weight:500;white-space:nowrap}
+#game .nf-tree-explore-summary .nf-tree-forest-head{margin:0;padding:12px}
+#game .nf-tree-explore-summary .nf-tree-focus-row{display:flex;overflow-x:auto;scrollbar-width:thin;gap:6px;padding-bottom:4px}
+#game .nf-tree-explore-summary .nf-tree-focus-row button{flex:0 0 auto;min-width:70px;width:auto}
+#game .nf-tree-explore-summary .nf-recognition-hint{font-size:11px}
+@media(max-height:570px) and (orientation:landscape){#game #skillTreeViewport{height:clamp(250px,calc(100dvh - 130px),440px)!important}}
 </style></head><body><div id="nfStartupSplash" role="status" aria-live="polite" aria-label="YOUR PATH loading">
  <div class="nf-startup-content">
   <div class="nf-startup-symbol" aria-hidden="true"><img src="./your-path-mark.svg" alt="" decoding="async"></div>
@@ -2499,13 +2540,14 @@ body.nf-input-focus #nfMenuToggle:not([aria-expanded="true"]){opacity:.45}
 </div></details></main>
 <main id="quests" class="hidden"><div class="panel"><div class="tag">TRAINING CHALLENGES</div><h2>Challenges &amp; Goals</h2><p class="muted">Daily quests now live on Home. Your monthly challenges and distance targets remain here.</p><button type="button" class="secondary" onclick="nfShowHomeQuests()">Go to Daily Quests</button></div><div class="panel"><div class="tag">ENDURANCE TARGETS</div><h3>Weekly Activity Goals</h3><p class="muted">Edit your distance goals whenever you need. Goals are targets, not prerequisites for earning activity XP.</p><div id="cardioGoalControls"></div><button class="primary" onclick="saveCardioGoals()">SAVE DISTANCE GOALS</button><div id="cardioWeeklyProgress"></div></div><div class="panel" id="monthlyChallengesPanel"><div class="tag">MONTHLY PROGRESSION</div><h2>Monthly Challenges</h2><p class="muted">One-time rewards per challenge, per calendar month. Log real activity to unlock; claimed rewards are reversed if a deleted activity causes you to fall below the target.</p><div id="monthlyChallenges"></div></div></main><main id="progress" class="hidden"><div class="panel"><h2>Body & Recovery Log</h2><div class="grid2"><div class="field"><label>Body weight (kg)</label><input type="number" id="bodyWeight" step="0.1" placeholder="140"></div><div class="field"><label>Waist (cm)</label><input type="number" id="waist" step="0.1" placeholder="Optional"></div><div class="field"><label>Daily steps</label><input type="number" id="stepsInput" placeholder="e.g. 7500"></div><div class="field"><label>Sleep (hours)</label><input type="number" id="sleepInput" step="0.1" placeholder="e.g. 8"></div></div><button class="primary" onclick="saveMetrics()">SAVE TODAY'S METRICS</button></div><div class="panel"><h3>Recent Workout History</h3><div id="history"></div></div><div class="panel"><h3>Endurance History</h3><div id="cardioHistory"></div></div><div class="panel"><div class="tag">BODY COMPOSITION</div><h2>Weight & Waist Goals</h2><div class="grid2"><div class="field"><label>Target weight (kg)</label><input id="targetWeight" type="number" min="30" max="350" step="0.1" value="110"></div><div class="field"><label>Target waist (cm, optional)</label><input id="targetWaist" type="number" min="30" max="250" step="0.1" placeholder="Optional"></div></div><button class="primary" onclick="ascSaveGoals()">SAVE BODY GOALS</button><div id="bodyGoalOverview"></div></div><div class="panel"><h3>Weight History</h3><div id="weightHistory"></div></div></main><main id="ranks" class="hidden"><div class="panel"><div class="tag">YOUR PATH / RANKS</div><h2>From F to S Rank</h2><p class="muted">Each rank requires NEW XP, training sessions, repetitions and volume earned since the previous promotion. These four counters reset to zero when you rank up. Bronze, Silver and Gold Strength Trials are permanent and never reset. C Rank onward needs Strength Trials; B needs 1 Gold, A needs 2, and S needs all 4 Gold. Lifetime training history and rewards are retained.</p><div id="rankList"></div></div><div class="panel"><h3>Achievement Badges</h3><div id="badges"></div></div><div class="panel"><h3>Strength Trials · Relative to Bodyweight</h3><p class="muted">Bench, squat, overhead press and Romanian deadlift milestones are scaled to your current bodyweight. Your best estimated 1-rep max (e1RM) is calculated from logged sets of 1–10 reps. These are game milestones, not medical or normative strength standards. Never attempt a max lift just to earn a badge.</p><div id="strengthBadges"></div></div><div class="panel"><div class="tag">YOUR MILESTONES</div><h2>Achievement Timeline</h2><p class="muted">Achievements are recorded when first reached and remain in your timeline. Milestone badges do not award extra XP.</p><div id="achievementTimeline"></div></div></main>
 <main class="hidden" id="hunter">
-<details class="panel nf-collapsible" data-nf-panel="character" id="nfCharacterSelectorPanel" open=""><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">CHARACTER IDENTITY</span><span class="nf-collapse-name">Your Character</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><p class="muted">Choose your character. Your progress stays the same. <button class="nf-tip-trigger" type="button" data-nf-tip="character" aria-label="How character progression works">ⓘ</button></p><div class="nf-character-switch"><button data-nf-character="male" id="nfMaleCharacter" type="button">Male Character</button><button data-nf-character="female" id="nfFemaleCharacter" type="button">Female Character</button></div></div></details><div class="panel"><div class="tag">AVATAR PROGRESSION</div><h2>Character Evolution</h2><div class="upgrade-grid"><div class="nf-avatar-column"><div aria-label="Athlete name and equipped title" aria-live="polite" class="nf-avatar-identity"><div class="nf-avatar-player-name" id="nfAvatarDisplayName">Athlete</div><div class="nf-avatar-player-title nf-avatar-title-empty" id="nfAvatarDisplayTitle">No title equipped</div></div><div class="avatar-frame" id="hunterAvatar"></div><div id="nfGameCharacterCrest" class="ng-character-crests"></div></div><div><div class="big" id="hunterEvoTitle"></div><p class="muted" id="hunterEvoInfo"></p><details class="nf-next-forms nf-collapsible" data-nf-panel="forms" id="nfNextFormsPanel"><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">RANK PROGRESSION</span><span class="nf-collapse-name">Next Forms</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><div class="skill" id="evoNext"></div><div class="nf-rank-strip" id="nfRankStrip"></div></div></details></div></div></div>
-<details class="panel nf-collapsible" data-nf-panel="equipment" id="nfEquipmentCollectionPanel"><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">CHARACTER / WARDROBE</span><span class="nf-collapse-name">Equipment Collection</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><div aria-live="polite" id="nfMaleEquipmentMount"></div></div></details>
-<details aria-label="Earned character titles" class="panel nf-title-collection nf-collapsible" data-nf-panel="titles" id="nfTitleCollectionPanel"><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">CHARACTER / TITLES</span><span class="nf-collapse-name">Equippable Titles</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><p class="muted">Earn permanent titles through meaningful achievements. Choose one to display under your character name.</p><div id="nfTitleCollectionBody"></div></div></details>
+<div class="panel" id="nfCharacterEvolution"><div class="tag">AVATAR PROGRESSION</div><h2>Character Evolution</h2><div class="upgrade-grid"><div class="nf-avatar-column"><div aria-label="Athlete name and equipped title" aria-live="polite" class="nf-avatar-identity"><div class="nf-avatar-player-name" id="nfAvatarDisplayName">Athlete</div><div class="nf-avatar-player-title nf-avatar-title-empty" id="nfAvatarDisplayTitle">No title equipped</div></div><div class="avatar-frame" id="hunterAvatar"></div><div id="nfGameCharacterCrest" class="ng-character-crests"></div></div><div><div class="big" id="hunterEvoTitle"></div><p class="muted" id="hunterEvoInfo"></p><details class="nf-next-forms nf-collapsible" data-nf-panel="forms" id="nfNextFormsPanel"><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">RANK PROGRESSION</span><span class="nf-collapse-name">Next Forms</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><div class="skill" id="evoNext"></div><div class="nf-rank-strip" id="nfRankStrip"></div></div></details></div></div></div>
+
+
+<div class="ng-tab-sticky nc-tab-sticky"><div class="ng-tab-row nc-tab-row" role="tablist" aria-label="Character sections"><button type="button" role="tab" id="ncTab-equipment" aria-controls="ncView-equipment" aria-selected="true" tabindex="0" data-nc-tab="equipment"><span aria-hidden="true">◇</span>Equipment</button><button type="button" role="tab" id="ncTab-titles" aria-controls="ncView-titles" aria-selected="false" tabindex="-1" data-nc-tab="titles"><span aria-hidden="true">♛</span>Titles</button><button type="button" role="tab" id="ncTab-identity" aria-controls="ncView-identity" aria-selected="false" tabindex="-1" data-nc-tab="identity"><span aria-hidden="true">◈</span>Your Identity</button></div></div><section role="tabpanel" id="ncView-equipment" aria-labelledby="ncTab-equipment" data-nc-view="equipment"><details class="panel nf-collapsible" data-nf-panel="equipment" id="nfEquipmentCollectionPanel" open=""><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">CHARACTER / WARDROBE</span><span class="nf-collapse-name">Equipment Collection</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><div aria-live="polite" id="nfMaleEquipmentMount"></div></div></details></section><section role="tabpanel" id="ncView-titles" aria-labelledby="ncTab-titles" data-nc-view="titles" hidden><details aria-label="Earned character titles" class="panel nf-title-collection nf-collapsible" data-nf-panel="titles" id="nfTitleCollectionPanel"><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">CHARACTER / TITLES</span><span class="nf-collapse-name">Equippable Titles</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><p class="muted">Earn permanent titles through meaningful achievements. Choose one to display under your character name.</p><div id="nfTitleCollectionBody"></div></div></details></section><section role="tabpanel" id="ncView-identity" aria-labelledby="ncTab-identity" data-nc-view="identity" hidden><details class="panel nf-collapsible" data-nf-panel="character" id="nfCharacterSelectorPanel"><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">CHARACTER IDENTITY</span><span class="nf-collapse-name">Your Character</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><p class="muted">Choose your character. Your progress stays the same. <button class="nf-tip-trigger" type="button" data-nf-tip="character" aria-label="How character progression works">ⓘ</button></p><div class="nf-character-switch"><button data-nf-character="male" id="nfMaleCharacter" type="button">Male Character</button><button data-nf-character="female" id="nfFemaleCharacter" type="button">Female Character</button></div></div></details></section>
 <div id="powerScore" style="display:none"></div>
 </main>
 
-<main id="game" class="hidden" aria-label="Game progression"><div class="ng-header"><div class="tag">THE SYSTEM / GAME</div><h2>Adventure hall</h2></div><div class="ng-tab-sticky"><div class="ng-tab-row" role="tablist" aria-label="Game sections"><button type="button" role="tab" id="ngTab-overview" aria-controls="ngView-overview" aria-selected="true" tabindex="0" data-ng-tab="overview"><span aria-hidden="true">▦</span>Overview</button><button type="button" role="tab" id="ngTab-boss" aria-controls="ngView-boss" aria-selected="false" tabindex="-1" data-ng-tab="boss"><span aria-hidden="true">♜</span>Boss</button><button type="button" role="tab" id="ngTab-class" aria-controls="ngView-class" aria-selected="false" tabindex="-1" data-ng-tab="class"><span aria-hidden="true">⚔</span>Class</button><button type="button" role="tab" id="ngTab-league" aria-controls="ngView-league" aria-selected="false" tabindex="-1" data-ng-tab="league"><span aria-hidden="true">♛</span>League</button><button type="button" role="tab" id="ngTab-skills" aria-controls="ngView-skills" aria-selected="false" tabindex="-1" data-ng-tab="skills"><span aria-hidden="true">✧</span>Skill Tree</button><button type="button" role="tab" id="ngTab-athleticism" aria-controls="ngView-athleticism" aria-selected="false" tabindex="-1" data-ng-tab="athleticism"><span aria-hidden="true">◈</span>Athleticism</button></div></div><section role="tabpanel" id="ngView-overview" aria-labelledby="ngTab-overview" data-ng-view="overview"><div class="ng-overview-grid"><button type="button" class="ng-overview-card" data-ng-jump="boss"><span class="ng-overview-icon" aria-hidden="true">♜</span><span><b>Weekly boss</b><small><span id="nfGameBossPreview">Loading encounter</span></small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="class"><span class="ng-overview-icon" aria-hidden="true">⚔</span><span><b>Character class</b><small><span id="nfGameClassPreview">Adventurer</span></small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="league"><span class="ng-overview-icon" aria-hidden="true">♛</span><span><b>Seasonal league</b><small><span id="nfGameLeaguePreview">Monthly competition</span></small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="skills"><span class="ng-overview-icon" aria-hidden="true">✧</span><span><b>Skill Tree</b><small>Explore paths and milestones</small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="athleticism"><span class="ng-overview-icon" aria-hidden="true">◈</span><span><b>Athleticism</b><small>Performance tests</small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-open="week"><span class="ng-overview-icon" aria-hidden="true">▤</span><span><b>Weekly character report</b><small id="ngOverviewWeek">Completed week comparison</small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button></div></section><section role="tabpanel" id="ngView-boss" aria-labelledby="ngTab-boss" data-ng-view="boss" hidden><div class="panel ng-feature"><div id="nfGameBossBody" class="ng-body"></div></div></section><section role="tabpanel" id="ngView-class" aria-labelledby="ngTab-class" data-ng-view="class" hidden><div class="panel ng-feature"><div id="nfGameClassBody" class="ng-body"></div></div></section><section role="tabpanel" id="ngView-league" aria-labelledby="ngTab-league" data-ng-view="league" hidden><div class="panel ng-feature"><div id="nfGameLeagueBody" class="ng-body"></div></div></section><section role="tabpanel" id="ngView-skills" aria-labelledby="ngTab-skills" data-ng-view="skills" hidden><details class="panel ng-feature" id="nfGameSkillPanel"><summary><span class="ng-icon">✧</span><span><b>Skill Tree</b><small>Explore paths and milestones</small></span><span class="ng-arrow">⌄</span></summary><div class="panel" style="margin-top:16px"><div class="tag">CHARACTER PROGRESSION · SKILL TREE</div><h2>Skill Tree</h2><p class="muted">Follow your growing paths, inspect the next milestones, and explore what is still to come.</p><p class="muted nf-recognition-hint">Strength goals recognize common barbell exercise aliases, including Bench Press, Flat Bench, RDL, Romanian Deadlift, Back Squat and OHP. Dumbbell, machine and incline versions stay separate.</p><div id="skillTrees"></div></div>
+<main id="game" class="hidden" aria-label="Game progression"><div class="ng-header"><div class="tag">THE SYSTEM / GAME</div><h2>Adventure hall</h2></div><div class="ng-tab-sticky"><div class="ng-tab-row" role="tablist" aria-label="Game sections"><button type="button" role="tab" id="ngTab-overview" aria-controls="ngView-overview" aria-selected="true" tabindex="0" data-ng-tab="overview"><span aria-hidden="true">▦</span>Overview</button><button type="button" role="tab" id="ngTab-boss" aria-controls="ngView-boss" aria-selected="false" tabindex="-1" data-ng-tab="boss"><span aria-hidden="true">♜</span>Boss</button><button type="button" role="tab" id="ngTab-class" aria-controls="ngView-class" aria-selected="false" tabindex="-1" data-ng-tab="class"><span aria-hidden="true">⚔</span>Class</button><button type="button" role="tab" id="ngTab-league" aria-controls="ngView-league" aria-selected="false" tabindex="-1" data-ng-tab="league"><span aria-hidden="true">♛</span>League</button><button type="button" role="tab" id="ngTab-skills" aria-controls="ngView-skills" aria-selected="false" tabindex="-1" data-ng-tab="skills"><span aria-hidden="true">✧</span>Skill Tree</button><button type="button" role="tab" id="ngTab-athleticism" aria-controls="ngView-athleticism" aria-selected="false" tabindex="-1" data-ng-tab="athleticism"><span aria-hidden="true">◈</span>Athleticism</button></div></div><section role="tabpanel" id="ngView-overview" aria-labelledby="ngTab-overview" data-ng-view="overview"><div class="ng-overview-grid"><button type="button" class="ng-overview-card" data-ng-jump="boss"><span class="ng-overview-icon" aria-hidden="true">♜</span><span><b>Weekly boss</b><small><span id="nfGameBossPreview">Loading encounter</span></small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="class"><span class="ng-overview-icon" aria-hidden="true">⚔</span><span><b>Character class</b><small><span id="nfGameClassPreview">Adventurer</span></small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="league"><span class="ng-overview-icon" aria-hidden="true">♛</span><span><b>Seasonal league</b><small><span id="nfGameLeaguePreview">Monthly competition</span></small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="skills"><span class="ng-overview-icon" aria-hidden="true">✧</span><span><b>Skill Tree</b><small>Explore paths and milestones</small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="athleticism"><span class="ng-overview-icon" aria-hidden="true">◈</span><span><b>Athleticism</b><small>Performance tests</small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-open="week"><span class="ng-overview-icon" aria-hidden="true">▤</span><span><b>Weekly character report</b><small id="ngOverviewWeek">Completed week comparison</small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button></div></section><section role="tabpanel" id="ngView-boss" aria-labelledby="ngTab-boss" data-ng-view="boss" hidden><div class="panel ng-feature"><div id="nfGameBossBody" class="ng-body"></div></div></section><section role="tabpanel" id="ngView-class" aria-labelledby="ngTab-class" data-ng-view="class" hidden><div class="panel ng-feature"><div id="nfGameClassBody" class="ng-body"></div></div></section><section role="tabpanel" id="ngView-league" aria-labelledby="ngTab-league" data-ng-view="league" hidden><div class="panel ng-feature"><div id="nfGameLeagueBody" class="ng-body"></div></div></section><section role="tabpanel" id="ngView-skills" aria-labelledby="ngTab-skills" data-ng-view="skills" hidden><details class="panel ng-feature" id="nfGameSkillPanel"><summary><span class="ng-icon">✧</span><span><b>Skill Tree</b><small>Explore paths and milestones</small></span><span class="ng-arrow">⌄</span></summary><div class="panel nf-tree-shell"><div id="skillTrees"></div></div>
 </details></section><section role="tabpanel" id="ngView-athleticism" aria-labelledby="ngTab-athleticism" data-ng-view="athleticism" hidden><details class="panel nf-collapsible" data-nf-panel="athleticism" id="nfAthleticismPanel" style="margin-top:16px"><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">ATHLETICISM · PERFORMANCE TESTS</span><span class="nf-collapse-name">Athleticism</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><p class="muted">35% measured ankle mobility · 30% plank · 25% push-ups · 10% single-leg balance. Enter your best measured result; incomplete tests count as zero.</p><div class="asc-athletic-tests"><label>Plank hold (seconds)<input id="athPlank" max="3600" min="0" placeholder="e.g. 90" step="1" type="number"/></label><label>Strict push-ups (reps)<input id="athPushups" max="500" min="0" placeholder="e.g. 20" step="1" type="number"/></label><label>Single-leg balance (seconds)<input id="athBalance" max="600" min="0" placeholder="e.g. 30" step="1" type="number"/></label></div><p class="muted" style="margin-top:12px"><strong>Mobility · knee-to-wall distance</strong> — with your heel flat, move your big toe away from a wall until your knee can just touch it without lifting the heel. Measure the furthest successful toe-to-wall distance on each side (cm). The weaker side sets your skill milestones.</p><div class="asc-athletic-tests"><label>Left ankle (cm)<input id="athMobilityLeft" max="30" min="0" placeholder="e.g. 8.5" step="0.1" type="number"/></label><label>Right ankle (cm)<input id="athMobilityRight" max="30" min="0" placeholder="e.g. 7.5" step="0.1" type="number"/></label></div><button onclick="saveAthleticTests()" type="button">Save performance tests</button><p class="muted">Original benchmarks include a 180-second plank, <span id="athPushupTarget">40</span> strict push-ups and 60-second balance; the Skill Tree now extends into advanced mastery goals. Push-up targets depend on your selected benchmark category. Mobility reaches its benchmark at 15 cm in the knee-to-wall test on both ankles; progress is based on measured distance, not daily checkboxes.</p></div></details></section></main>
 <main id="analytics" class="hidden"><div class="panel"><div class="tag">PERFORMANCE ANALYTICS</div><h2>Progress Analytics</h2><p class="muted">Charts use your saved workout and body metrics. Empty charts mean you have not logged enough data yet.</p><div class="grid2" id="analyticCards"></div></div><section class="panel yp-analytics-premium" aria-labelledby="ypAnalyticsTitle">
   <div class="tag">YOUR PATH / TRAINING INTELLIGENCE</div>
@@ -5155,17 +5197,19 @@ function renderSkills(){
    const e=g.children.reduce((n,j)=>n+progress[j],0),n=g.children.reduce((n,j)=>n+tracks[j].targets.length,0);
    return `<button type="button" class="nf-tree-focus nf-secret-focus" data-nf-tree-focus="${i}" data-nf-secret-key="${g.key}" aria-pressed="false" style="--nf-tree-accent:${g.color}"><span class="nf-tree-focus-name">${safeName(g.name)}</span><small>${e} / ${n}</small></button>`;
   }).join('');
-  $u('skillTrees').innerHTML=`<div class="nf-tree-forest-head"><div class="nf-tree-head-row"><div><span class="nf-tree-eyebrow">THE SYSTEM · GROWTH MAP</span><h3>Every milestone grows your path.</h3></div><strong>${earned} <span>/ ${total}</span></strong></div><div class="nf-tree-global-track"><div style="width:${total?earned/total*100:0}%"></div></div><p>Each discipline branches into its own achievements. Bright leaves are earned; the pulsing bud is your next challenge. All original unlocks and milestones are preserved.</p></div>
- <div class="nf-tree-focus-row" role="group" aria-label="Explore a skill branch"><button type="button" class="nf-tree-focus all" data-nf-tree-focus="all" aria-pressed="true">Whole tree<small>${earned} / ${total}</small></button>${branchControls}</div>
-  ${secretControls?`<div class="nf-secret-focus-group"><span class="nf-secret-group-label">✦ DISCOVERED PATHS</span>${secretControls}</div>`:''}
-  <div class="asc-tree-toolbar nf-organic-toolbar"><span class="nf-tree-map-hint">Drag to explore · pinch to zoom · tap a leaf · goals appear when zoomed in</span><button type="button" class="secondary" id="skillZoomOut" aria-label="Zoom out">−</button><span id="skillZoomLabel" class="asc-tree-zoom-readout">100%</span><button type="button" class="secondary" id="skillZoomIn" aria-label="Zoom in">+</button><button type="button" class="secondary" id="skillZoomFit">Fit all</button></div>
+  $u('skillTrees').innerHTML=`<div class="nf-tree-explore">  <div class="asc-tree-toolbar nf-organic-toolbar"><button type="button" class="nf-tree-map-count" id="skillTreePaths" aria-label="Open tree progress and branch navigation"><b>${earned}</b> / ${total} ⌄</button><button type="button" class="secondary" id="skillZoomOut" aria-label="Zoom out">−</button><span id="skillZoomLabel" class="asc-tree-zoom-readout">100%</span><button type="button" class="secondary" id="skillZoomIn" aria-label="Zoom in">+</button><button type="button" class="secondary" id="skillZoomFit">Fit all</button></div>
  <div class="asc-unified-tree asc-tree-viewport nf-radial-tree nf-organic-tree" id="skillTreeViewport"><svg id="skillTreeSvg" viewBox="0 0 ${W} ${H}" role="group" aria-label="Organic branching YOUR PATH skill tree. Tap leaves to inspect milestones."><defs><filter id="nfBranchGlow" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="2.3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="nfWideGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="12"/></filter><radialGradient id="nfOrganicCore"><stop offset="0%" stop-color="#244e43"/><stop offset="77%" stop-color="#122c2e"/><stop offset="100%" stop-color="#101f29"/></radialGradient></defs>
  ${rings}
  <circle cx="${cx}" cy="${cy}" r="110" fill="#55d8a5" fill-opacity=".055" stroke="#76ecb9" stroke-opacity=".10" stroke-width="2"/>
  ${paths}
  <circle cx="${cx}" cy="${cy}" r="85" fill="url(#nfOrganicCore)" stroke="#70f0b1" stroke-width="5" filter="url(#nfBranchGlow)"/>
  <circle cx="${cx}" cy="${cy}" r="70" fill="none" stroke="#a7f9d5" stroke-opacity=".3" stroke-width="1.3" stroke-dasharray="3 9"/>
- <text x="${cx}" y="${cy-10}" font-size="24" font-weight="900" text-anchor="middle" fill="#f2fff9" letter-spacing="1.6">THE</text><text x="${cx}" y="${cy+22}" font-size="24" font-weight="900" text-anchor="middle" fill="#70f0b1" letter-spacing="1">SYSTEM</text></svg><div class="nf-tree-inline-goal" id="nfTreeInlineGoal" role="status" aria-live="polite" hidden></div></div>
+ <text x="${cx}" y="${cy-10}" font-size="24" font-weight="900" text-anchor="middle" fill="#f2fff9" letter-spacing="1.6">THE</text><text x="${cx}" y="${cy+22}" font-size="24" font-weight="900" text-anchor="middle" fill="#70f0b1" letter-spacing="1">SYSTEM</text></svg><div class="nf-tree-inline-goal" id="nfTreeInlineGoal" role="status" aria-live="polite" hidden></div></div></div>
+ <div class="nf-tree-explore-hint">Drag to explore · pinch or use + / − · tap a leaf</div>
+ <details class="nf-tree-explore-summary"><summary><span>Progress &amp; jump to branch</span><span>${earned} / ${total} <span aria-hidden="true">⌄</span></span></summary><div class="nf-tree-forest-head"><div class="nf-tree-head-row"><div><span class="nf-tree-eyebrow">THE SYSTEM · GROWTH MAP</span><h3>Every milestone grows your path.</h3></div><strong>${earned} <span>/ ${total}</span></strong></div><div class="nf-tree-global-track"><div style="width:${total?earned/total*100:0}%"></div></div><p>Each discipline branches into its own achievements. Bright leaves are earned; the pulsing bud is your next challenge. All original unlocks and milestones are preserved.</p></div>
+ <div class="nf-tree-focus-row" role="group" aria-label="Explore a skill branch"><button type="button" class="nf-tree-focus all" data-nf-tree-focus="all" aria-pressed="true">Whole tree<small>${earned} / ${total}</small></button>${branchControls}</div>
+  ${secretControls?`<div class="nf-secret-focus-group"><span class="nf-secret-group-label">✦ DISCOVERED PATHS</span>${secretControls}</div>`:''}
+<p class="muted nf-recognition-hint">Strength milestones recognize common barbell exercise aliases. Dumbbell, machine and incline versions stay separate.</p></details>
  <div class="nf-tree-inspect" id="nfTreeSelection" aria-live="polite"><div class="nf-tree-inspect-icon">✦</div><div><strong>Your next challenge is waiting</strong><p>Tap a leaf to see its goal in the map. Full milestone history is available below the tree.</p></div></div>
  <div class="nf-tree-legend"><span><i class="nf-legend-leaf earned"></i> Earned</span><span><i class="nf-legend-leaf next"></i> Next</span><span><i class="nf-legend-leaf locked"></i> Future</span><span>✧ Mastery</span>${secretControls?'<span class="nf-tree-secret-legend">✦ Secret paths revealed</span>':''}</div>
  <div class="nf-tree-goal-section"><details class="nf-tree-goals-disclosure" id="nfTreeGoalsDisclosure" ${nfWrittenGoalPanelOpen?'open':''}><summary><span>Next &amp; completed goals <small class="nf-disclosure-hint">· tap selected branch again to toggle</small></span><span class="nf-disclosure-arrow" aria-hidden="true">⌄</span></summary><div class="nf-tree-goals is-overview" id="nfTreeGoals" aria-live="polite"></div></details></div>
@@ -5273,6 +5317,9 @@ function renderSkills(){
   document.querySelector(`.nf-tree-bud[data-nf-node-track="${ti}"][data-nf-node-index="${k}"]`)?.classList.add('nf-selected-leaf');
  };
   renderGoalPanel('all');
+  const branchSummary=document.querySelector('#skillTrees .nf-tree-explore-summary');
+  if(branchSummary){branchSummary.open=!!window.nfTreeBranchSummaryOpen;branchSummary.addEventListener('toggle',()=>{window.nfTreeBranchSummaryOpen=branchSummary.open;});}
+  document.getElementById('skillTreePaths').onclick=()=>{if(!branchSummary)return;branchSummary.open=true;branchSummary.scrollIntoView({block:'start',behavior:'auto'});};
   const goalDisclosure=document.getElementById('nfTreeGoalsDisclosure');
   if(goalDisclosure){
    goalDisclosure.addEventListener('toggle',()=>{
@@ -5288,12 +5335,14 @@ function renderSkills(){
    const panel=document.getElementById(target);
    if(panel)panel.open=true;
   document.querySelector('#tabs [data-tab="hunter"]')?.click();
-   requestAnimationFrame(()=>panel?.scrollIntoView({behavior:'smooth',block:'start'}));
+   window.nfOpenCharacterTab?.(target==='nfTitleCollectionPanel'?'titles':'equipment');
+   requestAnimationFrame(()=>panel?.parentElement?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
  };
   initSkillTreeZoom(W,H,showNode,groups,(which,origin,repeated)=>{
    if(origin==='button'){
     const panel=document.getElementById('nfTreeGoalsDisclosure');
     if(panel)panel.open=repeated?!panel.open:true;
+    if(!repeated)requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'auto'}));
    }
    renderGoalPanel(which);
   });
@@ -5303,10 +5352,14 @@ function initSkillTreeZoom(W,H,onSelect,groups,onFocus){
  const viewport=document.getElementById('skillTreeViewport'),svg=document.getElementById('skillTreeSvg');
  if(!viewport||!svg)return;
  const label=document.getElementById('skillZoomLabel');
- let zoom=1,centerX=W/2,centerY=H/2;
+ const prior=window.nfSkillExplorerCamera;
+ let zoom=prior?.zoom??1.8,centerX=prior?.x??W/2,centerY=prior?.y??H/2;
+ window.nfSkillExplorerObserver?.disconnect();
  const pointers=new Map();let gesture=null,lastVisibleFocus='all',activeFocus='all';
  const labelGroups=[...svg.querySelectorAll('.nf-tree-node-label')];
  const clamp=(v,min,max)=>Math.min(max,Math.max(min,v));
+ function span(z=zoom){const r=viewport.getBoundingClientRect();const aspect=r.width>0&&r.height>0?r.width/r.height:1;return {w:W*Math.max(1,aspect)/z,h:H*Math.max(1,1/aspect)/z};}
+ const bound=(v,size,extent)=>extent>=size+200?size/2:clamp(v,extent/2-100,size-extent/2+100);
  function nearestGroup(){
   const dx=centerX-W/2,dy=centerY-H/2;
   if(zoom<1.8||Math.hypot(dx,dy)<160)return 'all';
@@ -5317,13 +5370,13 @@ function initSkillTreeZoom(W,H,onSelect,groups,onFocus){
  }
  function draw(){
   zoom=clamp(zoom,.65,5);
-  const w=W/zoom,h=H/zoom;
-  centerX=clamp(centerX,w/2-100,W-w/2+100);
-  centerY=clamp(centerY,h/2-100,H-h/2+100);
+  const {w,h}=span();
+  centerX=bound(centerX,W,w);centerY=bound(centerY,H,h);
+  window.nfSkillExplorerCamera={zoom,x:centerX,y:centerY};
   svg.setAttribute('viewBox',`${centerX-w/2} ${centerY-h/2} ${w} ${h}`);
   label.textContent=Math.round(zoom*100)+'%';
   viewport.classList.toggle('overview',zoom<.85);
-  viewport.classList.toggle('detail',zoom>=1.8);
+  viewport.classList.toggle('detail',zoom>=2);
   // Keep goal labels roughly the same on-screen size while pinch-zooming.
   const labelScale=Math.min(1.5,Math.max(.35,2.2/zoom));
   // Avoid the cramped cluster of labels near branch roots; show only legible, non-overlapping goals.
@@ -5346,7 +5399,7 @@ function initSkillTreeZoom(W,H,onSelect,groups,onFocus){
    // Small breathing room around labels, in viewBox coordinates.
    const pad=16/Math.max(1,zoom);
    if(placed.some(a=>b.x<a.x+a.w+pad&&b.x+b.w+pad>a.x&&b.y<a.y+a.h+pad&&b.y+b.h+pad>a.y))continue;
-   c.node.style.visibility=zoom>=1.8?'visible':'hidden';
+   c.node.style.visibility=zoom>=2?'visible':'hidden';
    c.node.setAttribute('transform',`translate(${tx.toFixed(1)} ${ty.toFixed(1)}) scale(${labelScale.toFixed(3)})`);
    placed.push(b);
   }
@@ -5356,11 +5409,10 @@ function initSkillTreeZoom(W,H,onSelect,groups,onFocus){
   if(branch!==lastVisibleFocus)lastVisibleFocus=branch;
  }
  function zoomAt(factor,x=.5,y=.5){
-  const oldW=W/zoom,oldH=H/zoom;
-  const anchorX=centerX+(x-.5)*oldW,anchorY=centerY+(y-.5)*oldH;
-  zoom=clamp(zoom*factor,.65,5);
-  centerX=anchorX-(x-.5)*W/zoom;
-  centerY=anchorY-(y-.5)*H/zoom;draw();
+  const old=span();
+  const anchorX=centerX+(x-.5)*old.w,anchorY=centerY+(y-.5)*old.h;
+  zoom=clamp(zoom*factor,.65,5);const next=span();
+  centerX=anchorX-(x-.5)*next.w;centerY=anchorY-(y-.5)*next.h;draw();
  }
  function point(e){const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height,clientX:e.clientX,clientY:e.clientY}}
  function distance(a,b){return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)}
@@ -5382,23 +5434,24 @@ function initSkillTreeZoom(W,H,onSelect,groups,onFocus){
   const target=e.target.closest?.('[data-nf-node-track],[data-nf-group]');
   e.preventDefault();viewport.setPointerCapture(e.pointerId);pointers.set(e.pointerId,point(e));
   if(pointers.size===1)gesture={kind:'pan',point:point(e),centerX,centerY,tapTarget:target,startX:e.clientX,startY:e.clientY};
-  else if(pointers.size===2){const [a,b]=[...pointers.values()];gesture={kind:'pinch',distance:distance(a,b),zoom,centerX,centerY,midX:(a.x+b.x)/2,midY:(a.y+b.y)/2}}
+  else if(pointers.size===2){const [a,b]=[...pointers.values()];const midX=(a.x+b.x)/2,midY=(a.y+b.y)/2,old=span();gesture={kind:'pinch',distance:distance(a,b),zoom,anchorX:centerX+(midX-.5)*old.w,anchorY:centerY+(midY-.5)*old.h}}
   viewport.classList.add('dragging');
  });
  viewport.addEventListener('pointermove',e=>{
   if(!pointers.has(e.pointerId))return;
   pointers.set(e.pointerId,point(e));
   if(pointers.size===1&&gesture?.kind==='pan'){
-   const p=point(e);centerX=gesture.centerX-(p.x-gesture.point.x)*W/zoom;centerY=gesture.centerY-(p.y-gesture.point.y)*H/zoom;draw();
+   const p=point(e),v=span();centerX=gesture.centerX-(p.x-gesture.point.x)*v.w;centerY=gesture.centerY-(p.y-gesture.point.y)*v.h;draw();
   }else if(pointers.size===2&&gesture?.kind==='pinch'){
    const [a,b]=[...pointers.values()];const midX=(a.x+b.x)/2,midY=(a.y+b.y)/2;
    zoom=clamp(gesture.zoom*distance(a,b)/Math.max(1,gesture.distance),.65,5);
-   centerX=gesture.centerX+(gesture.midX-midX)*W/zoom;
-   centerY=gesture.centerY+(gesture.midY-midY)*H/zoom;draw();
+   const v=span();centerX=gesture.anchorX-(midX-.5)*v.w;
+   centerY=gesture.anchorY-(midY-.5)*v.h;draw();
   }
  });
  function finish(e){
-  const tap=gesture?.kind==='pan'&&pointers.size===1&&Math.hypot(e.clientX-gesture.startX,e.clientY-gesture.startY)<10?gesture.tapTarget:null;
+  if(!pointers.has(e.pointerId))return;
+  const tap=e.type==='pointerup'&&gesture?.kind==='pan'&&pointers.size===1&&Math.hypot(e.clientX-gesture.startX,e.clientY-gesture.startY)<10?gesture.tapTarget:null;
   pointers.delete(e.pointerId);gesture=null;
   if(tap){
    if(tap.hasAttribute('data-nf-node-track'))onSelect(Number(tap.dataset.nfNodeTrack),Number(tap.dataset.nfNodeIndex));
@@ -5418,6 +5471,7 @@ function initSkillTreeZoom(W,H,onSelect,groups,onFocus){
  document.getElementById('skillZoomIn').onclick=()=>zoomAt(1.4);
  document.getElementById('skillZoomOut').onclick=()=>zoomAt(1/1.4);
  document.getElementById('skillZoomFit').onclick=()=>focus('all');
+ if(typeof ResizeObserver!=='undefined'){window.nfSkillExplorerObserver=new ResizeObserver(()=>{if(viewport.isConnected&&viewport.clientWidth&&viewport.clientHeight)draw();});window.nfSkillExplorerObserver.observe(viewport);}
  draw();
 }
 
@@ -6358,7 +6412,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  const KEY='nextform:character-disclosures:v1';
  let preferences={};
  try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');if(saved&&typeof saved==='object')preferences=saved}catch(_e){}
- document.querySelectorAll('#hunter details.nf-collapsible[data-nf-panel]').forEach(panel=>{
+ document.querySelectorAll('#hunter details.nf-collapsible[data-nf-panel]:not([id="nfEquipmentCollectionPanel"]):not([id="nfTitleCollectionPanel"]):not([id="nfCharacterSelectorPanel"])').forEach(panel=>{
   const key=panel.dataset.nfPanel;
   if(typeof preferences[key]==='boolean')panel.open=preferences[key];
   panel.addEventListener('toggle',()=>{
@@ -9478,7 +9532,7 @@ window.nfGameTest={score,stats,classInfo,bossFor,tier};queue();
  const game=document.getElementById('game'), row=game.querySelector('.ng-tab-row'),buttons=[...row.querySelectorAll('[data-ng-tab]')],views=[...game.querySelectorAll('[data-ng-view]')],key='nf.game.section.v1';let current='overview';
  try{const v=sessionStorage.getItem(key);if(buttons.some(b=>b.dataset.ngTab===v))current=v}catch(_){}
  function activate(name,opts={}){
-  if(!buttons.some(b=>b.dataset.ngTab===name))return;current=name;
+  if(!buttons.some(b=>b.dataset.ngTab===name))return;const previous=current;current=name;game.classList.toggle('ng-skills-active',name==='skills');
   for(const view of views){const active=view.dataset.ngView===name;view.hidden=!active;const disclosure=view.querySelector(':scope > details');if(disclosure)disclosure.open=active;}
   for(const b of buttons){const active=b.dataset.ngTab===name;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;}
   try{sessionStorage.setItem(key,name)}catch(_){}
@@ -9488,6 +9542,7 @@ window.nfGameTest={score,stats,classInfo,bossFor,tier};queue();
   requestAnimationFrame(reveal);
   if(opts.focus)selected.focus({preventScroll:true});
   if(opts.scroll&&!game.classList.contains('hidden')){const sticky=game.querySelector('.ng-tab-sticky');if(sticky.getBoundingClientRect().top<=parseFloat(getComputedStyle(sticky).top||'0')+2){const view=views.find(v=>v.dataset.ngView===name);requestAnimationFrame(()=>view.scrollIntoView({block:'start',behavior:'auto'}));}}
+  if(name==='skills'&&previous!=='skills'&&!game.classList.contains('hidden'))requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'auto'}));
   if(name==='skills'||name==='athleticism')requestAnimationFrame(()=>{if(typeof nfRenderVisibleHeavy==='function'&&!game.classList.contains('hidden'))nfRenderVisibleHeavy()});
  }
  window.nfOpenGameTab=(name)=>activate(name);
@@ -9495,6 +9550,26 @@ window.nfGameTest={score,stats,classInfo,bossFor,tier};queue();
  row.addEventListener('keydown',e=>{const b=e.target.closest('[data-ng-tab]');if(!b)return;let i=buttons.indexOf(b);if(e.key==='ArrowRight')i=(i+1)%buttons.length;else if(e.key==='ArrowLeft')i=(i+buttons.length-1)%buttons.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=buttons.length-1;else return;e.preventDefault();activate(buttons[i].dataset.ngTab,{focus:true,scroll:true})});
  // Reapply selected panel on returning from any bottom tab or tray destination.
  new MutationObserver(()=>{if(!game.classList.contains('hidden'))activate(current)}).observe(game,{attributes:true,attributeFilter:['class']});
+ activate(current);
+})();
+</script><script id="nf-character-tabs-js">
+(()=>{
+ const screen=document.getElementById('hunter'),row=screen.querySelector('.nc-tab-row'),sticky=screen.querySelector('.nc-tab-sticky'),buttons=[...row.querySelectorAll('[data-nc-tab]')],views=[...screen.querySelectorAll('[data-nc-view]')],key='nf.character.section.v1';let current='equipment';
+ try{const v=sessionStorage.getItem(key);if(buttons.some(b=>b.dataset.ncTab===v))current=v}catch(_){}
+ function activate(name,opts={}){
+  const selected=buttons.find(b=>b.dataset.ncTab===name);if(!selected)return;current=name;
+  for(const view of views){const active=view.dataset.ncView===name;view.hidden=!active;const panel=view.querySelector(':scope > details');if(panel)panel.open=active;}
+  for(const b of buttons){const active=b===selected;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;}
+  try{sessionStorage.setItem(key,name)}catch(_){}
+  requestAnimationFrame(()=>{if(screen.classList.contains('hidden'))return;const a=selected.getBoundingClientRect(),r=row.getBoundingClientRect();if(a.left<r.left)row.scrollLeft+=a.left-r.left-4;else if(a.right>r.right)row.scrollLeft+=a.right-r.right+4;});
+  if(opts.focus)selected.focus({preventScroll:true});
+  // Keep the evolution card in place. Only return to panel start if the tab strip was already stuck while scrolling.
+  if(opts.scroll&&!screen.classList.contains('hidden')&&sticky.getBoundingClientRect().top<=parseFloat(getComputedStyle(sticky).top||'0')+2){const view=views.find(v=>v.dataset.ncView===name);requestAnimationFrame(()=>view.scrollIntoView({block:'start',behavior:'auto'}));}
+ }
+ window.nfOpenCharacterTab=name=>activate(name);
+ row.addEventListener('click',e=>{const b=e.target.closest('[data-nc-tab]');if(b)activate(b.dataset.ncTab,{scroll:true})});
+ row.addEventListener('keydown',e=>{const b=e.target.closest('[data-nc-tab]');if(!b)return;let i=buttons.indexOf(b);if(e.key==='ArrowRight')i=(i+1)%buttons.length;else if(e.key==='ArrowLeft')i=(i+buttons.length-1)%buttons.length;else if(e.key==='Home')i=0;else if(e.key==='End')i=buttons.length-1;else return;e.preventDefault();activate(buttons[i].dataset.ncTab,{focus:true,scroll:true})});
+ new MutationObserver(()=>{if(!screen.classList.contains('hidden'))activate(current)}).observe(screen,{attributes:true,attributeFilter:['class']});
  activate(current);
 })();
 </script></body></html>
