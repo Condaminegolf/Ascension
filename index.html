@@ -2859,7 +2859,7 @@ body:is([data-nf-theme=forest],[data-nf-theme=blush],[data-nf-theme=lavender]) #
 #insights .ypx-compact-status #ypxFreshness{margin:5px 0 7px;font-size:11px}
 #insights .ypx-compact-status .ypx-notice{padding:9px 12px;margin:7px 0 0;font-size:11px}
 #insights .ypx-compact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:540px;margin:0 0 9px}
-#insights .ypx-compact-tile{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-width:0;width:100%;max-width:100%;aspect-ratio:1;min-height:122px;padding:12px;border:1px solid #385865;border-radius:17px;background:linear-gradient(148deg,#1b303a,#10212c);color:#eaf5f6;text-align:left;box-shadow:0 7px 22px #0002;transition:transform .16s ease,border-color .16s ease,background .16s ease;cursor:pointer;gap:8px}
+#insights .ypx-compact-tile{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;min-width:0;width:100%;max-width:100%;aspect-ratio:auto;height:auto;min-height:122px;padding:12px;border:1px solid #385865;border-radius:17px;background:linear-gradient(148deg,#1b303a,#10212c);color:#eaf5f6;text-align:left;box-shadow:0 7px 22px #0002;transition:transform .16s ease,border-color .16s ease,background .16s ease;cursor:pointer;gap:8px}
 #insights .ypx-compact-tile:active{transform:scale(.982)}
 #insights .ypx-compact-tile:hover{border-color:#67bcab}
 #insights .ypx-compact-tile:focus-visible{outline:3px solid #8ce4c5;outline-offset:2px}
@@ -2874,7 +2874,7 @@ body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="fores
 #insights .ypx-tile-label{font-size:11px;font-weight:850;line-height:1.2;color:#a4c1c5;overflow-wrap:normal}
 #insights .ypx-tile-arrow{display:grid;place-items:center;flex:0 0 19px;width:19px;height:19px;border:1px solid #527275;border-radius:99px;color:#8edac7;font-size:14px;line-height:1;transition:transform .2s ease}
 #insights [aria-expanded="true"] .ypx-tile-arrow{transform:rotate(180deg)}
-#insights .ypx-tile-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere;font-size:clamp(12px,2.8vw,16px);font-weight:760;line-height:1.28;margin:auto 0;color:inherit}
+#insights .ypx-tile-preview{display:block;flex:none;white-space:normal;overflow-wrap:anywhere;font-size:clamp(12px,2.8vw,16px);font-weight:760;line-height:1.28;margin:auto 0;color:inherit}
 #insights .ypx-compact-today .ypx-tile-label{color:#91e7c7}
 #insights .ypx-compact-forward .ypx-tile-label{color:#b9b7f4}
 #insights .ypx-time-section{margin:10px 0 12px;animation:nfOverviewReveal .18s ease both}
@@ -2923,6 +2923,7 @@ body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="fores
    <section id="ypxTodayDetails" class="ypx-time-section ypx-today" aria-labelledby="ypxTodayHeading" hidden>
     <div class="ypx-time-kicker">02 / RECENT ACTIVITY</div><h3 id="ypxTodayHeading">Today</h3>
     <p class="ypx-time-window" id="ypxTodayWindow">Past three recorded days, including today</p>
+    <div id="ypxPlan" class="ypx-time-action" hidden><small>TODAY’S PLAN · TRAIN</small><p id="ypxPlanText" style="white-space:pre-line;overflow-wrap:anywhere"></p></div>
     <div id="ypxTodayLocal"><h4 id="ypxTodayLocalHeadline">Reading your recent activity…</h4><p class="ypx-time-copy" id="ypxTodayLocalCopy"></p><div class="ypx-time-action"><small>ONE THING TO DO TODAY · LOCAL GUIDANCE</small><p id="ypxTodayLocalAction"></p></div></div>
     <div id="ypxAIStory" class="ypx-story" hidden aria-live="polite">
      <h4 id="ypxAIHeadline"></h4><p id="ypxAIAssessment"></p><div class="ypx-time-action"><small>ONE THING TO DO TODAY</small><p id="ypxAISteps"></p></div>
@@ -9414,7 +9415,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
  const homeVisible=()=>!document.getElementById('home')?.classList.contains('hidden');
  const coachVisible=()=>!document.hidden&&(entryPending||homeVisible()||!root.classList.contains('hidden'));
  function publishHome(){window.dispatchEvent(new Event('nf:home-coach-updated'));}
- window.nfHomeCoachRead=()=>{const uid=ctx()?.user?.id,c=uid&&active(uid)?getCache(uid):null;const valid=!!(c&&c.day===date()&&isBrief(c.result)&&!failed);return {headline:valid?point(c.result.todayAction,c.result.todayHeadline,'Your check-in'):localPoints.Today,detail:valid?c.result.today:($('ypxTodayLocalAction')?.textContent||''),source:valid?'AI check-in':uid&&active(uid)?'Local guidance':'Local guidance · open to set up',time:valid?c.time:null,active:!!(uid&&active(uid)),busy};};
+ window.nfHomeCoachRead=()=>{const uid=ctx()?.user?.id,c=uid&&active(uid)?getCache(uid):null;const valid=!!(c&&c.day===date()&&c.training===liveTrainingKey()&&isBrief(c.result)&&!failed);return {headline:valid?point(c.result.todayAction,c.result.todayHeadline,'Your check-in'):localPoints.Today,detail:valid?c.result.today:($('ypxTodayLocalAction')?.textContent||''),source:valid?'AI check-in':uid&&active(uid)?'Local guidance':'Local guidance · open to set up',time:valid?c.time:null,active:!!(uid&&active(uid)),busy};};
  for(const key of Object.keys(tileNames))$('ypx'+key+'Toggle').addEventListener('click',()=>{const button=$('ypx'+key+'Toggle'),open=button.getAttribute('aria-expanded')!=='true';for(const k of Object.keys(tileNames)){const show=k===key&&open;$('ypx'+k+'Toggle').setAttribute('aria-expanded',String(show));$('ypx'+k+'Details').hidden=!show;}});
  const canRead=()=>typeof db!=='undefined'&&db&&typeof window.ypInsightsAnalyse==='function';
  function liftKind(name){
@@ -9425,6 +9426,23 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   if(/overhead press|military press|strict press/.test(s))return 'Overhead press';
   return null;
  }
+ function remainingTraining(day){
+  const pending=[];
+  for(const session of nfTrainSessionCatalog(day)){
+   if(session.source==='history'||!session.ex?.length)continue;
+   let sets=0,saved=0;
+   for(const [name,count] of session.ex){
+    const n=Math.min(15,Math.max(0,Number(count)||0));
+    sets+=n;
+    for(let i=1;i<=n;i++)if(nfSavedSet(session,name,i))saved++;
+   }
+   if(saved<sets)pending.push({kind:'strength',title:String(session.name||'Strength').slice(0,75),exercises:session.ex.length,sets,saved,minutes:num(session.minutes,1,300)});
+  }
+  for(const item of nfTrainCardioItems(day))if(item.planned&&!item.logged)pending.push({kind:item.kind,title:item.title.slice(0,75),minutes:num(item.minutes,1,300)});
+  return pending;
+ }
+ function trainingKey(day,items){return fingerprint([day,items,nfPlannedRestOn(day)])}
+ function liveTrainingKey(){const day=date();return trainingKey(day,remainingTraining(day))}
  function computeRecent(source,now=date()){
   const d=new Date(now+'T12:00:00');d.setDate(d.getDate()-2);
   const from=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
@@ -9443,8 +9461,8 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   for(const [day,rows] of groups){const totals=rows.filter(x=>x.mode==='daily_total').sort((a,b)=>String(b.loggedAt||'').localeCompare(String(a.loggedAt||'')));const chosen=totals.length?[totals[0]]:rows;const full=(totals.length>0||food.completeDays?.[day]===true)&&chosen.every(x=>num(x.kcal,0,10000)!==null);if(!full)continue;kcal.push(chosen.reduce((a,x)=>a+Number(x.kcal),0));if(chosen.every(x=>num(x.protein,0,800)!==null))protein.push(chosen.reduce((a,x)=>a+Number(x.protein),0));}
   const recMap=new Map();for(const r of Object.values(source.ouraRecovery||{})){if(within(r?.date)&&[num(r.readiness,0,100),num(r.sleepHours,0,24)].some(x=>x!==null))recMap.set(r.date,r);}
   const records=[...recMap.values()].sort((a,b)=>b.date.localeCompare(a.date)),ready=records.filter(x=>num(x.readiness,0,100)!==null),latest=ready[0];
-  const scheduledToday=[];try{const week=source.nfAIPlans?.[nfWeekMonday(now)];const item=week?.approved===true&&week.days?.find(x=>x.date===now);for(const a of item?.sessions||[]){if(!['strength','run','cycle'].includes(a.kind))continue;if(a.kind==='strength'&&todayStrength||a.kind!=='strength'&&(source.cardio||[]).some(c=>c.date===now&&c.type===a.kind))continue;scheduledToday.push({kind:a.kind,title:String(a.title||a.kind).slice(0,75),minutes:num(a.minutes,0,300)});}}catch(_){}
-  return {from,to:now,strengthSessions:sessions.size,strengthSets,lowerBodySets,totalReps,exercises:[...exerciseMap].sort((a,b)=>b[1]-a[1]).slice(0,7).map(([name,sets])=>({name,sets})),cardioSessions,cardioMinutes,runKm,rideKm,todayStrength,todayCardio,nutrition:{excludesToday:true,loggedDays:groups.size,completeDays:kcal.length,averageKcal:avg(kcal),proteinDays:protein.length,averageProteinG:avg(protein),calorieGoal:num(food.targets?.kcal,900,9000),proteinGoalG:num(food.targets?.protein,0,700)},recovery:{readingDays:records.length,readinessAvg:avg(ready.map(x=>Number(x.readiness))),latestReadiness:latest?Number(latest.readiness):null,latestDate:latest?.date||null,sleepAvgHours:avg(records.map(x=>num(x.sleepHours,0,24)).filter(x=>x!==null))},scheduledToday:scheduledToday.slice(0,3)};
+  const scheduledToday=remainingTraining(now);
+  return {from,to:now,strengthSessions:sessions.size,strengthSets,lowerBodySets,totalReps,exercises:[...exerciseMap].sort((a,b)=>b[1]-a[1]).slice(0,7).map(([name,sets])=>({name,sets})),cardioSessions,cardioMinutes,runKm,rideKm,todayStrength,todayCardio,nutrition:{excludesToday:true,loggedDays:groups.size,completeDays:kcal.length,averageKcal:avg(kcal),proteinDays:protein.length,averageProteinG:avg(protein),calorieGoal:num(food.targets?.kcal,900,9000),proteinGoalG:num(food.targets?.protein,0,700)},recovery:{readingDays:records.length,readinessAvg:avg(ready.map(x=>Number(x.readiness))),latestReadiness:latest?Number(latest.readiness):null,latestDate:latest?.date||null,sleepAvgHours:avg(records.map(x=>num(x.sleepHours,0,24)).filter(x=>x!==null))},scheduledToday};
  }
  window.ypxComputeRecent=computeRecent;
  function drawRecent(x){
@@ -9452,11 +9470,14 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   $('ypxTodayWindow').textContent='Past three recorded calendar days · '+r.from+' to '+r.to+' (including today; not an exact 72-hour clock)';
   const tiles=[['TRAINING',r.strengthSessions+' lift · '+r.cardioSessions+' cardio',r.strengthSets+' logged sets · '+fmt(r.cardioMinutes,0)+' cardio min'],['PRIOR-DAY NUTRITION',n.completeDays+'/2 complete days',n.completeDays?fmt(n.averageKcal,0)+' kcal/day'+(n.proteinDays?' · '+fmt(n.averageProteinG,0)+' g protein':''):'No complete prior-day totals'],['RECOVERY',o.latestReadiness===null?'No readiness reading':fmt(o.latestReadiness,0)+'/100',o.latestDate?'Oura · '+o.latestDate+(o.sleepAvgHours===null?'':' · '+fmt(o.sleepAvgHours,1)+' h avg sleep'):(o.sleepAvgHours===null?'Sync Oura for recent data':fmt(o.sleepAvgHours,1)+' h avg sleep')]];
   $('ypxRecentGrid').innerHTML=tiles.map(t=>'<div class="ypx-recent-tile"><small>'+esc(t[0])+'</small><strong>'+esc(t[1])+'</strong><span>'+esc(t[2])+'</span></div>').join('');
+  const pending=r.scheduledToday;
+  $('ypxPlan').hidden=!pending.length;
+  $('ypxPlanText').textContent=pending.map(a=>a.title+(a.kind==='strength'?' · '+a.exercises+' exercises · '+a.saved+' of '+a.sets+' sets saved':a.minutes?' · '+a.minutes+' min':'')).join('\n');
   const done=r.todayStrength+r.todayCardio,low=nfPlannedRestOn(r.to)||(o.latestDate===r.to&&o.latestReadiness!==null&&o.latestReadiness<70);
-  $('ypxTodayLocalHeadline').textContent=low?'Make recovery the priority':done?'Build on what you’ve already done today':'Choose a manageable day';
-  $('ypxTodayLocalCopy').textContent=(r.strengthSessions+r.cardioSessions?'Your recent logs show '+r.strengthSessions+' strength and '+r.cardioSessions+' cardio session(s). ':'No completed training is recorded in this window. ')+(done?'You have already logged activity today. ':'')+(o.latestReadiness===null?'Recovery data is missing.':o.latestDate!==r.to?'The latest readiness reading is not from today.':'Today’s Oura readiness is '+o.latestReadiness+'/100.')+(r.scheduledToday.length?' Remaining approved plan: '+r.scheduledToday.map(a=>a.title).join(', ')+'.':'');
-  $('ypxTodayLocalAction').textContent=low?'Keep any remaining session easy if you feel fatigued; prioritise sleep and recovery.':done?'Allow time to recover rather than adding training just to meet a target.':'Check how you feel and follow your planned session if recovered, keeping effort manageable.';
-  localPoints.Today=low?'Prioritise recovery':done?'Recover after training':'Keep today’s effort manageable';
+  $('ypxTodayLocalHeadline').textContent=low?'Make recovery the priority':pending.length?'Up next · '+pending[0].title:done?'Build on what you’ve already done today':'Choose a manageable day';
+  $('ypxTodayLocalCopy').textContent=(r.strengthSessions+r.cardioSessions?'Your recent logs show '+r.strengthSessions+' strength and '+r.cardioSessions+' cardio session(s). ':'No completed training is recorded in this window. ')+(done?'You have already logged activity today. ':'')+(o.latestReadiness===null?'Recovery data is missing.':o.latestDate!==r.to?'The latest readiness reading is not from today.':'Today’s Oura readiness is '+o.latestReadiness+'/100.');
+  $('ypxTodayLocalAction').textContent=low?'Keep any remaining session easy if you feel fatigued; prioritise sleep and recovery.':pending.length?'Open Train to review '+pending[0].title+' and log your remaining work.':done?'Allow time to recover rather than adding training just to meet a target.':'Check how you feel and follow your planned session if recovered, keeping effort manageable.';
+  localPoints.Today=low?'Prioritise recovery':pending.length?pending[0].title:done?'Recover after training':'Keep today’s effort manageable';
   localPoints.Forward=!x.foodReliable?'Build consistent food logs':x.readinessDiff!==null&&x.readinessDiff<=-8?'Track sleep and readiness':'Keep training consistent';
   if($('ypxAIStory').hidden)tileSummary('Today',localPoints.Today);if($('ypxForwardAI').hidden)tileSummary('Forward',localPoints.Forward);
   $('ypxForwardLocalCopy').textContent=x.signal;
@@ -9570,8 +9591,8 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
  }
  function ctx(){try{return window.nfSocialCloudContext?.()||null}catch(_){return null}}
  function consentKey(user){return 'yourpath.insights.auto.v2.memory.'+user}
- function cacheKey(user){return 'yourpath.insights.brief.v6.priordayfood.'+user}
- function clearCache(user){localStorage.removeItem(cacheKey(user));localStorage.removeItem('yourpath.insights.brief.v4.friendvoice.'+user)}
+ function cacheKey(user){return 'yourpath.insights.brief.v7.train.'+user}
+ function clearCache(user){localStorage.removeItem(cacheKey(user));localStorage.removeItem('yourpath.insights.brief.v6.priordayfood.'+user);localStorage.removeItem('yourpath.insights.brief.v4.friendvoice.'+user)}
  function active(user){try{return localStorage.getItem(consentKey(user))==='yes'}catch(_){return false}}
  function fingerprint(payload){const str=JSON.stringify(payload),N=str.length;let h=2166136261;for(let i=0;i<N;i++)h=Math.imul(h^str.charCodeAt(i),16777619);return (h>>>0).toString(36)}
  function getCache(uid){try{return JSON.parse(localStorage.getItem(cacheKey(uid))||'null')}catch(_){return null}}
@@ -9636,7 +9657,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   if(!active(user.id))return;
   const saveContext=window.nfAppleCloudContext?.();if(saveContext&&(!saveContext.ready||saveContext.user?.id!==user.id))return;
   const metrics=computeSignals();if(!metrics)return;
-  const stamp=coachStamp(metrics),cache=getCache(user.id),now=Date.now();
+  const training=trainingKey(metrics.recent72.to,metrics.recent72.scheduledToday),stamp=coachStamp(metrics),cache=getCache(user.id),now=Date.now();
   const fresh=cache?.day===date()&&cache?.fingerprint===stamp&&isBrief(cache.result)&&now-cache.time<12*3600e3;
   if(!question&&!force&&!entry&&fresh){failed=false;renderAI(cache.result);state('COACH · READY');$('ypxFreshness').textContent='Analysed '+new Date(cache.time).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' · auto-updated';return}
   if(!question&&!force&&!eligible(user.id,entry))return;
@@ -9653,10 +9674,11 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
    if(data?.error)throw new Error(data.error);
    if(!isBrief(data))throw new Error('The AI response did not contain both new coaching sections. Local guidance remains available.');
    if(ctx()?.user?.id!==sentUser||!active(sentUser))return;
+   if(training!==liveTrainingKey()){clearBrief();queue();return}
    failed=false;doneFor=stamp;state(data.memoryStored?'COACH · REMEMBERING':'COACH · READY');
    $('ypxFreshness').textContent='Checked in '+new Date().toLocaleString('en-AU',{hour:'numeric',minute:'2-digit'})+(data.memoryStored?' · remembered across devices':' · could not save memory');
    if(question){$('ypxAnswer').hidden=false;$('ypxAnswer').textContent=data.answer||data.assessment;questionHistory.push({question:question.slice(0,240),answer:String(data.answer||data.assessment).slice(0,450)});questionHistory=questionHistory.slice(-3);$('ypxQuestion').value='';}
-   else{renderAI(data);setCache(sentUser,{fingerprint:stamp,result:data,time:Date.now(),day:metrics.recent72.to});}
+   else{renderAI(data);setCache(sentUser,{training,fingerprint:stamp,result:data,time:Date.now(),day:metrics.recent72.to});}
    if(data.memoryStored)loadMemory(sentUser,client,true);
   }catch(e){if(ctx()?.user?.id!==sentUser)return;failed=true;clearBrief();renderPrior(sentUser);state('AI · OFFLINE','error');notice((e?.message||'AI temporarily unavailable.')+' Showing local guidance until the next successful AI check-in.',true);$('ypxFreshness').textContent='Local fallback · AI unavailable';earliestNext=Date.now()+(/limit|429/i.test(e?.message||'')?60*60*1000:5*60*1000)}
   finally{busy=false;$('ypxAsk').disabled=false;$('ypxRefresh').disabled=false;publishHome()}
@@ -9672,8 +9694,8 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   $('ypxAIConsent').hidden=true;
   if(!memoLoaded.has(user.id)){if(!memoLoading.has(user.id))loadMemory(user.id,cloud.client);state('RECALLING YOUR HISTORY','busy');notice('Retrieving your last check-in…');return;}
   const cached=getCache(user.id),now=Date.now(),fp=coachStamp(metrics);
-  const sameDay=cached?.day===date()&&isBrief(cached.result),current=sameDay&&cached.fingerprint===fp&&now-cached.time<12*3600e3;
-  if(busy)return;
+  const sameDay=cached?.day===date()&&cached.training===trainingKey(metrics.recent72.to,metrics.recent72.scheduledToday)&&isBrief(cached.result),current=sameDay&&cached.fingerprint===fp&&now-cached.time<12*3600e3;
+  if(busy){if(!sameDay)clearBrief();return;}
   if(!failed&&sameDay){if(!displayedResult||$('ypxAIStory').hidden)renderAI(cached.result);$('ypxFreshness').textContent='Last AI check-in '+new Date(cached.time).toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+(current?'':' · awaiting updated check-in');}
   else{clearBrief();renderPrior(user.id);$('ypxFreshness').textContent=failed?'Local fallback · AI unavailable':'Local guidance · awaiting first AI check-in today';}
   if(entryPending&&now>=earliestNext&&eligible(user.id,true)){requestAI('',false,true);return;}
