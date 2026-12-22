@@ -2729,7 +2729,7 @@ body:is([data-nf-theme=forest],[data-nf-theme=blush],[data-nf-theme=lavender]) #
 <div class="nf-train-empty-prompt" hidden="" id="nfTrainEmptyPrompt"></div><p class="nf-ghost-hint" id="nfGhostHint">Today’s ghost weights adapt to completed lifting, running and recovery. AI recommendations are bounded; only weights you enter count as completed sets.</p><div id="exercises"></div>
 <div class="nf-train-pager" hidden="" id="nfTrainPager"><button class="secondary" id="nfTrainPrevious" onclick="nfSelectTrainFocus(nfFocusExercise-1)" type="button">‹ Previous</button><span id="nfTrainPagerLabel"></span><button class="secondary" id="nfTrainNext" onclick="nfTrainNextExercise()" type="button" title="Move on without losing your unfinished draft">Next exercise ›</button></div>
 <div class="nf-train-rest" hidden="" id="nfTrainRest"><span>Rest · <strong id="nfTrainRestCountdown">1:30</strong></span><select aria-label="Rest duration" onchange="nfSetRestSeconds(Number(this.value))"><option value="60">60s</option><option value="90" selected>90s</option><option value="120">120s</option><option value="180">180s</option></select><button class="secondary" onclick="nfSkipRestTimer()" type="button">Skip rest</button></div><div class="exercise" id="overloadTrainTip"></div><div aria-live="polite" class="nf-advanced-metrics nf-workout-advanced" id="nfAdvancedMetrics"></div><div class="nf-simple-edit"><button class="secondary" data-nf-edit-workout="true" type="button">Edit exercises</button></div><button class="primary" id="nfTrainSaveSets" onclick="finishWorkout({advance:true})">Save completed sets</button><div class="muted" id="draftStatus" style="margin-top:10px" role="status" aria-live="polite"></div><div class="nf-train-next-hint" id="nfTrainNextHint" aria-live="polite"></div><div id="logTools"><div id="logActions" role="group" aria-label="Workout options"><button type="button" aria-expanded="false" aria-controls="logDates">Dates</button><button type="button" aria-expanded="false" aria-controls="nfTrainScheduledBlock">Schedule</button><button type="button" aria-expanded="false" aria-controls="nfAHTrain" hidden>Apple Health</button><button type="button" aria-expanded="false" aria-controls="nfTrainOther">＋ Add session</button></div><div id="logDates" hidden><div aria-label="Today and the next four days" class="days nf-rolling-days" id="days"></div>
-<p class="nf-train-date-caption" id="nfTrainDateCaption"></p></div><section hidden class="nf-train-scheduled-block" id="nfTrainScheduledBlock" aria-label="Scheduled session"><div class="nf-train-primary-head"><strong>Scheduled Session</strong><button type="button" class="secondary" id="nfTrainQuickEdit">Edit Session</button></div><div id="nfTrainPrimarySummary" aria-live="polite"></div></section><details id="nfAHTrain" class="nf-ah-train" hidden><summary><span>Apple Health workouts</span><span id="nfAHWorkoutCount">0</span></summary><div><label for="nfAHDate">Imported activity date</label><input type="date" id="nfAHDate"><p class="muted" id="nfAHTrainSteps"></p><div id="nfAHWorkoutList" aria-live="polite"></div><p class="muted">Review before logging. Workouts already in Strava, Oura or your training log should not be logged again. Importing the summary alone does not award XP.</p></div></details><details class="nf-train-add-other" id="nfTrainOther"><summary>＋ Add Other Session <span aria-hidden="true">⌄</span></summary><div class="nf-train-other-inner"><p class="nf-train-other-helper">Add another strength workout or record running, cycling, walking or other exercise for the selected date.</p><div class="nf-train-other-actions" aria-label="Choose session type"><button type="button" class="secondary" onclick="nfTrainAddBlankSession()">＋ Strength</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'run')">↗ Run</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'cycle')">◉ Ride</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'walk')">◌ Walk</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'exercise')">＋ Other</button></div><details class="nf-train-session-chooser" id="nfTrainSessionChooser"><summary class="nf-train-session-disclosure-summary">Other strength sessions <span aria-hidden="true">⌄</span></summary><div class="nf-train-session-cards" id="nfTrainSessionCards"></div></details><details class="nf-cardio-disclosure" id="nfCardioDisclosure"><summary><span class="nf-cardio-disclosure-icon">↗</span><span><strong>Cardio &amp; endurance</strong><small>Run, ride, walk or other activity</small></span><span aria-hidden="true" class="nf-cardio-chevron">⌄</span></summary><div class="panel" id="cardioPanel"><div class="tag">CARDIO / ACTIVITY LOG</div><h2>Run · Cycle · Walk · Other Exercise</h2><p class="muted">Log distance activities or other exercise sessions (Yoga, HIIT, Pilates, Weight Training and more). Imported Strava and Oura sessions also appear in your history. Other Exercise contributes bounded XP and consistency, but not running, cycling or lifting milestones without those measurements.</p><div class="grid2"><div class="field"><label for="cardioType">Activity</label><select id="cardioType" onchange="renderCardioGoals()"><option value="run">Run</option><option value="cycle">Cycle</option><option value="walk">Walk</option><option value="exercise">Other Exercise</option></select></div><div class="field"><label for="cardioDate">Date</label><input id="cardioDate" type="date"/></div><div class="field" id="cardioDistanceField"><label for="cardioDistance">Distance (km)</label><input id="cardioDistance" min="0.01" placeholder="e.g. 3.0" step="0.1" type="number"/></div><div class="field" id="cardioActivityNameField" style="display:none"><label for="cardioActivityName">Exercise (optional)</label><input id="cardioActivityName" maxlength="65" placeholder="Yoga, HIIT, weights, Pilates…"/></div><div class="field"><label for="cardioMinutes">Duration (minutes)</label><input id="cardioMinutes" min="1" placeholder="e.g. 25" step="1" type="number"/></div></div><div class="cardio-target" id="cardioTargetInfo"></div><button class="primary" onclick="saveCardio()">LOG ACTIVITY &amp; EARN XP</button><div class="cardio-recent" id="cardioRecent"></div></div></details></div></details></div><details class="nf-train-skills" id="nfTrainSkillsDetails"><summary>What this workout builds</summary><div class="nf-v3-panel" hidden="" id="nfV3TrainSkill"></div></details><details class="nf-training-rules"><summary>How workout saving, XP and rank work</summary><p>Enter actual weight and reps for each set, then tap Save completed sets. No ticking is required. Empty and incomplete sets stay in your draft for later. XP is awarded only once for each newly saved set.</p><p>Each promotion starts new XP, session, repetition and volume requirements at zero. Completed Strength Trials are permanently retained. Lifetime records remain intact, while inactivity may temporarily affect your visible rank.</p></details><details id="ghostHistory"><summary>Ghost weight history</summary><div><label><input id="ghostLearning" type="checkbox" checked> Personalise future targets</label><p>For rep ranges, complete every set at the same weight to build reps before increasing the load. Older logs count towards progression. Recovery comparisons need three days with saved targets. Pausing personalisation keeps standard progression and recovery checks active.</p><p id="ghostScore"></p><select id="ghostFilter" aria-label="Filter ghost history by exercise"></select><div id="ghostList"></div><button id="ghostMore" type="button" class="secondary" hidden>Show older sessions</button></div></details><details aria-label="Today’s training recommendation" class="panel nf-daily-coach" id="nfDailyCoachPanel">
+<p class="nf-train-date-caption" id="nfTrainDateCaption"></p></div><section hidden class="nf-train-scheduled-block" id="nfTrainScheduledBlock" aria-label="Scheduled session"><div class="nf-train-primary-head"><strong>Scheduled Session</strong><button type="button" class="secondary" id="nfTrainQuickEdit">Edit Session</button></div><div id="nfTrainPrimarySummary" aria-live="polite"></div></section><details id="nfAHTrain" class="nf-ah-train" hidden><summary><span>Apple Health workouts</span><span id="nfAHWorkoutCount">0</span></summary><div><label for="nfAHDate">Imported activity date</label><input type="date" id="nfAHDate"><p class="muted" id="nfAHTrainSteps"></p><div id="nfAHWorkoutList" aria-live="polite"></div><p class="muted">Review before logging. Workouts already in Strava, Oura or your training log should not be logged again. Importing the summary alone does not award XP.</p></div></details><details class="nf-train-add-other" id="nfTrainOther"><summary>＋ Add Other Session <span aria-hidden="true">⌄</span></summary><div class="nf-train-other-inner"><p class="nf-train-other-helper">Add another strength workout or record running, cycling, walking or other exercise for the selected date.</p><div class="nf-train-other-actions" aria-label="Choose session type"><button type="button" class="secondary" onclick="nfTrainAddBlankSession()">＋ Strength</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'run')">↗ Run</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'cycle')">◉ Ride</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'walk')">◌ Walk</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'exercise')">＋ Other</button></div><details class="nf-train-session-chooser" id="nfTrainSessionChooser"><summary class="nf-train-session-disclosure-summary">Other strength sessions <span aria-hidden="true">⌄</span></summary><div class="nf-train-session-cards" id="nfTrainSessionCards"></div></details><details class="nf-cardio-disclosure" id="nfCardioDisclosure"><summary><span class="nf-cardio-disclosure-icon">↗</span><span><strong>Cardio &amp; endurance</strong><small>Run, ride, walk or other activity</small></span><span aria-hidden="true" class="nf-cardio-chevron">⌄</span></summary><div class="panel" id="cardioPanel"><div class="tag">CARDIO / ACTIVITY LOG</div><h2>Run · Cycle · Walk · Other Exercise</h2><p class="muted">Log distance activities or other exercise sessions (Yoga, HIIT, Pilates, Weight Training and more). Imported Strava and Oura sessions also appear in your history. Other Exercise contributes bounded XP and consistency, but not running, cycling or lifting milestones without those measurements.</p><div class="grid2"><div class="field"><label for="cardioType">Activity</label><select id="cardioType" onchange="renderCardioGoals()"><option value="run">Run</option><option value="cycle">Cycle</option><option value="walk">Walk</option><option value="exercise">Other Exercise</option></select></div><div class="field"><label for="cardioDate">Date</label><input id="cardioDate" type="date"/></div><div class="field" id="cardioDistanceField"><label for="cardioDistance">Distance (km)</label><input id="cardioDistance" min="0.01" placeholder="e.g. 3.0" step="0.1" type="number"/></div><div class="field" id="cardioActivityNameField" style="display:none"><label for="cardioActivityName">Exercise (optional)</label><input id="cardioActivityName" maxlength="65" placeholder="Yoga, HIIT, weights, Pilates…"/></div><div class="field"><label for="cardioMinutes">Duration (minutes)</label><input id="cardioMinutes" min="1" placeholder="e.g. 25" step="1" type="number"/></div></div><div class="cardio-target" id="cardioTargetInfo"></div><button class="primary" onclick="saveCardio()">LOG ACTIVITY &amp; EARN XP</button><div class="cardio-recent" id="cardioRecent"></div></div></details></div></details></div><details class="nf-train-skills" id="nfTrainSkillsDetails"><summary>What this workout builds</summary><div class="nf-v3-panel" hidden="" id="nfV3TrainSkill"></div></details><details class="nf-training-rules"><summary>How workout saving, XP and rank work</summary><p>Enter actual weight and reps for each set, then tap Save completed sets. No ticking is required. Empty and incomplete sets stay in your draft for later. XP is awarded only once for each newly saved set.</p><p>Each promotion starts new XP, session, repetition and volume requirements at zero. Completed Strength Trials are permanently retained. Lifetime records remain intact, while inactivity may temporarily affect your visible rank.</p></details><details id="ghostHistory"><summary>Ghost weight history</summary><div><label><input id="ghostLearning" type="checkbox" checked> Personalise future targets</label><p>For rep ranges, complete every set at the same weight to build reps before increasing the load. Older logs count towards progression. Recovery comparisons need three days with saved targets. Pausing personalisation keeps standard progression and recovery checks active.</p><p>Muscle load estimates use the previous two calendar days. Direct sets count once and assisting sets count half. Progression pauses at six weighted sets for a primary muscle or eight for a supporting muscle. A possible plateau means three matching sessions within eight weeks without improvement in total reps or the lowest set.</p><p id="ghostScore"></p><select id="ghostFilter" aria-label="Filter ghost history by exercise"></select><div id="ghostList"></div><button id="ghostMore" type="button" class="secondary" hidden>Show older sessions</button></div></details><details aria-label="Today’s training recommendation" class="panel nf-daily-coach" id="nfDailyCoachPanel">
 <summary class="nf-daily-coach-header"><span aria-hidden="true" class="nf-daily-coach-spark">✦</span><span class="nf-daily-coach-label"><small>THE SYSTEM / QUICK GUIDANCE</small><strong>Today’s training guidance</strong><span aria-live="polite" class="nf-daily-coach-teaser" id="nfDailyCoachTeaser">Your ghost targets adjust to recovery and recent training.</span></span><span aria-hidden="true" class="nf-daily-coach-arrow">⌄</span></summary>
 <div class="nf-daily-coach-body">
 <p class="nf-daily-coach-intro">The ghost numbers above are your only recommended loads. THE SYSTEM explains the reasoning here; it does not create competing targets.</p>
@@ -3987,7 +3987,8 @@ function nfTrainingSetView(session,i){
  const lastLabel=last?`<p class="nf-train-last"><span>Last logged</span><strong>${nfSafeMarkup(last.kg)} kg × ${nfSafeMarkup(last.reps)}</strong><span>· ${nfSafeMarkup(new Date(last.date+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'}))}</span></p>`:'';
  const firstGhost=Array.from({length:setCount},(_,j)=>draft[nfTrainDraftKey(session,i,j)]?.nfCoachSuggested).find(g=>g&&g.kg!==undefined&&g.reps!==undefined);
  const audit=firstGhost?.record;
- const whyLoad=audit?`<details class="ghostWhy"><summary>${audit.personal?'Personalised · ':''}Why this target?</summary><p>${nfSafeMarkup(audit.reason)} ${nfSafeMarkup(audit.personal?'':audit.note||'')}</p></details>`:'';
+ const flags=[audit?.overlap?'Muscle load · high':'',audit?.plateau?'Possible plateau':''].filter(Boolean).join(' · ');
+ const whyLoad=audit?`<details class="ghostWhy"><summary>${flags||((audit.personal?'Personalised · ':'')+'Why this target?')}</summary><p>${nfSafeMarkup(audit.reason)} ${nfSafeMarkup(audit.personal?'':audit.note||'')}</p></details>`:'';
  const targetLabel=firstGhost?`<p class="nf-train-target">Today’s target · <strong>${nfSafeMarkup(firstGhost.kg)} kg × ${nfSafeMarkup(firstGhost.reps)}</strong> <span>(ghost values; not logged)</span></p>`:'';
  return `<div class="exercise nf-train-exercise" id="nfTrainExerciseViewport-${i}"><div class="nf-train-exercise-head"><div><small>EXERCISE ${i+1} OF ${session.ex.length}</small><h3>${nfSafeMarkup(name)}</h3><p class="muted">${setCount} sets · ${nfSafeMarkup(e[2])} reps${allSaved?' · ✓ Complete':''}</p>${lastLabel}${targetLabel}${whyLoad}</div></div><div class="nf-train-set-head" aria-hidden="true"><span>SET</span><span>WEIGHT (KG)</span><span>REPS</span></div>`+
  Array.from({length:setCount},(_,s)=>{
@@ -7859,7 +7860,7 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   const lower=sets.filter(x=>/squat|deadlift|lunge|leg press|hamstring|calf|quad|hip thrust/i.test(String(x.exercise||''))).length;
   return {sets:sets.length,lowerSets:lower,volume:Math.round(sets.reduce((v,x)=>v+Number(x.kg)*Number(x.reps),0))};
  }
- function createContext(){const selected=selectedSession();return {...selected,history:historyFor(selected.exercises,selected.date),recentActivity:activityFor(),recentStrength:recentStrengthFor(selected.date),oura:selected.isToday?ouraData():null,feeling:byId('nfDailyCoachFeeling')?.value||'normal'};}
+ function createContext(){const selected=selectedSession();return {...selected,muscleWork:muscleWork(selected.date),history:historyFor(selected.exercises,selected.date),recentActivity:activityFor(),recentStrength:recentStrengthFor(selected.date),oura:selected.isToday?ouraData():null,feeling:byId('nfDailyCoachFeeling')?.value||'normal'};}
  function coaching(context){
   const cardio=context.recentActivity;
   const recentMinutes=cardio.filter(c=>c.date>=(()=>{const d=new Date(context.date+'T12:00:00');d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})()).reduce((a,b)=>a+b.minutes,0);
@@ -7894,7 +7895,7 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   return {tone,actions,note,flag:caution?'review':'normal',recentMinutes};
  }
  function safeCard(label,value,sub){return `<div class="nf-daily-coach-factor"><small>${escape(label)}</small><strong>${escape(value)}</strong><span>${escape(sub)}</span></div>`;}
- const keyForContext=c=>JSON.stringify({progression:2,sessionId:c.sessionId,day:c.date,feeling:c.feeling,exercises:c.exercises,history:c.history,activity:c.recentActivity,strength:c.recentStrength,cardio:c.scheduledCardio,oura:c.oura?{date:c.oura.date,readiness:c.oura.readiness,level:c.oura.level,fresh:c.oura.fresh,age:c.oura.age}:null});
+ const keyForContext=c=>JSON.stringify({progression:3,muscleWork:c.muscleWork,sessionId:c.sessionId,day:c.date,feeling:c.feeling,exercises:c.exercises,history:c.history,activity:c.recentActivity,strength:c.recentStrength,cardio:c.scheduledCardio,oura:c.oura?{date:c.oura.date,readiness:c.oura.readiness,level:c.oura.level,fresh:c.oura.fresh,age:c.oura.age}:null});
  function hideError(){const el=byId('nfDailyCoachError');el.hidden=true;el.textContent='';}
  function showError(message){const el=byId('nfDailyCoachError');el.textContent=String(message).slice(0,250);el.hidden=false;}
  let unifiedSnapshot=null;
@@ -7904,6 +7905,65 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
  const kilos=(value,step=.5)=>Math.round(value/step)*step;
  // Actual performance is independent of whether a recommendation was saved.
  // Never merge separate sessions or manufacture past targets or recovery data.
+ // Direct work counts once and assistance work counts half. These are
+ // conservative scheduling heuristics, not a physiological measurement.
+ const musclePatterns=[
+  [/pallof|crunch|plank|ab wheel|ab roller|wood chop|leg raise/,['core']],
+  [/rear delt|reverse fl[yie]|face pull/,['rear delts'],['upper back']],
+  [/straight arm pull|pullover/,['lats']],
+  [/tricep|skull crush|pressdown|pushdown|close grip bench/,['triceps']],
+  [/chest fl|pec deck|cable crossover/,['chest']],
+  [/bench press|chest press|push up|pushup|incline press|dips?\b/,['chest'],['triceps','front delts']],
+  [/overhead press|shoulder press|military press|arnold press|\bohp\b/,['front delts'],['triceps','side delts']],
+  [/lateral raise|upright row/,['side delts']],
+  [/front raise/,['front delts']],
+  [/pull ?down|chin ?up|pull ?up/,['lats'],['biceps','upper back']],
+  [/\brows?\b(?! machine)|rowing strength/,['upper back'],['lats','rear delts','biceps']],
+  [/leg curl|hamstring curl|nordic curl/,['hamstrings']],
+  [/bicep|hammer curl|preacher curl|barbell curl|dumbbell curl|cable curl/,['biceps']],
+  [/calf|calves/,['calves']],
+  [/romanian|\brdl\b|stiff leg|pull through|good morning/,['hamstrings','glutes'],['lower back']],
+  [/deadlift|dead lift/,['glutes','lower back'],['hamstrings','quads']],
+  [/hip thrust|glute bridge|glute kickback/,['glutes'],['hamstrings']],
+  [/leg extension/,['quads']],
+  [/squat|lunge|leg press|step up/,['quads','glutes']]
+ ];
+ function musclesFor(label){
+  const key=String(label||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  return musclePatterns.find(([pattern])=>pattern.test(key))||[];
+ }
+ function muscleWork(day){
+  const totals={},end=Date.parse(day+'T12:00:00Z');
+  for(const w of db.workouts||[]){
+   const age=(end-Date.parse(w?.date+'T12:00:00Z'))/86400000;
+   if(!(age===1||age===2)||!Array.isArray(w.sets))continue;
+   for(const a of w.sets){
+    if(!a||a.warmup||a.isWarmup||!(+a.reps>0)||a.kg==null||a.kg===''||!(+a.kg>=0))continue;
+    const [,direct=[],support=[]]=musclesFor(a.exercise);
+    for(const group of [...direct,...support]){
+     const row=totals[group]??={direct:0,assist:0};
+     if(direct.includes(group))row.direct++;else row.assist++;
+    }
+   }
+  }
+  return totals;
+ }
+ function overlapFor(name,totals){
+  const [,direct=[],support=[]]=musclesFor(name);
+  const hits=[];
+  for(const group of [...direct,...support]){
+   const row=totals[group];if(!row)continue;
+   const load=row.direct+row.assist/2;
+   if(load>=(direct.includes(group)?6:8))hits.push(group+' ('+row.direct+' direct, '+row.assist+' assisting)');
+  }
+  return hits.length?'High recent workload for '+hits.join(' and ')+' over the previous two days. Progression paused for this lift.':'';
+ }
+ function plateauFor(days,top,kg,day){
+  const [a,b,c]=days;
+  if(!c||a.order!==0||c.order!==2||a.min>=top||Date.parse(day)-Date.parse(c.date)>56*86400000)return '';
+  if([a,b,c].some(d=>d.easyDay)||a.total>b.total||b.total>c.total||a.min>b.min||b.min>c.min)return '';
+  return 'Three consecutive sessions at '+kg+' kg with no gain in total reps or the lowest set. Total reps by session were '+[c.total,b.total,a.total].join(' → ')+'.';
+ }
  function performanceDays(ex,before,kg){
   const days=new Map(),name=liftKey(ex.name);
   const end=Date.parse(before+'T12:00:00Z');
@@ -7917,9 +7977,10 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
    const numbered=rows.some(a=>a.set!=null);
    const complete=rows.length===ex.sets&&rows.every(a=>Number(a.kg)===kg&&Number.isInteger(+a.reps)&&+a.reps>0&&+a.reps<=100&&!a.warmup&&!a.isWarmup)&&
     (!numbered||rows.map(a=>+a.set).sort((a,b)=>a-b).every((v,i)=>v===i+1));
-   days.set(w.date,complete?{date:w.date,min:Math.min(...rows.map(a=>+a.reps)),hard:rows.some(a=>+a.rpe>=9)}:null);
+   days.set(w.date,complete?{date:w.date,total:rows.reduce((sum,a)=>sum+Number(a.reps),0),
+    easyDay:rows.some(a=>a.ghostV5?.decision?.startsWith('reduce')||a.ghostV5?.recoveryHold),min:Math.min(...rows.map(a=>+a.reps)),hard:rows.some(a=>+a.rpe>=9)}:null);
   }
-  return [...days.values()].filter(Boolean).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);
+  return [...days.keys()].sort().reverse().map((date,order)=>days.get(date)?{...days.get(date),order}:null).filter(Boolean).slice(0,8);
  }
  function guardedOptions(context){
   const previousDay=(()=>{const d=new Date(context.date+'T12:00:00');d.setDate(d.getDate()-1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;})();
@@ -7928,6 +7989,7 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   const runKm=recent.filter(a=>a.type==='run').reduce((sum,a)=>sum+(Number(a.distance)||0),0);
   const ora=context.oura,ouraCurrent=!!(ora?.fresh&&ora.age<=1&&ora.readiness!==null);
   const readiness=ouraCurrent?ora.readiness:null;
+  const loads=context.muscleWork||muscleWork(context.date);
   return context.exercises.map(ex=>{
    const history=(context.history[ex.name]||[]).filter(x=>x.kg>0&&x.reps>0);
    const lastDay=history[0]?.date||null;
@@ -7949,11 +8011,13 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
    const recoveryLow=ouraCurrent&&(readiness<75||ora.level==='caution'||ora.level==='higher');
    const trainedRecently=lastDay&&((new Date(context.date+'T12:00:00')-new Date(lastDay+'T12:00:00'))/86400000)<2;
    const repeatedStrain=!db.ghostLearningPaused&&days.length>=3&&days.slice(0,3).filter(d=>d.hard||d.min<ex.reps).length>=2;
+   const overlap=overlapFor(ex.name,loads);
+   const plateau=latest?plateauFor(days,top,previous,context.date):'';
    const caution=cardioHeavy||strengthHeavy||recoveryLow||feelingTired||highRPE||trainedRecently;
    const severe=(ouraCurrent&&readiness<65)||(feelingTired&&(cardioHeavy||strengthHeavy))||(ouraCurrent&&readiness<70&&cardioHeavy);
    const step=/barbell|smith|squat|deadlift|bench press/i.test(ex.name)?2.5:.5;
    const actionWeights=base===null?{baseline:null}:{hold:kilos(base,.5)};
-   if(base!==null&&previous!==null&&eligible&&!caution&&!repeatedStrain){
+   if(base!==null&&previous!==null&&eligible&&!caution&&!repeatedStrain&&!overlap){
      actionWeights.increase=kilos(base+(/barbell|smith|squat|deadlift|bench press/i.test(ex.name)?2.5:1),.5);
    }
    if(base!==null&&previous!==null&&caution){
@@ -7965,6 +8029,7 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
     previous===null?'No completed working-set reference':!latest?
      `The last session did not establish ${ex.sets} matching sets at ${previous} kg within 180 days. Repeat the starting reps before progressing`:
      `On ${lastDay} you logged ${ex.sets} sets at ${previous} kg with at least ${latest.min} reps each`,
+    overlap?overlap.slice(0,-1):'',
     repeatedStrain?'Two or more of the last three matching days fell below the rep range or reached RPE 9+. Progression is paused':'',
     hardRun?`${runKm.toFixed(1)} km recent running load`:cardioHeavy?'Substantial recent cardio workload':'',
     strengthHeavy?'High recent strength volume':'',
@@ -7972,7 +8037,7 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
     feelingTired?'Athlete reports soreness or fatigue':'',highRPE?'Previous set reached high RPE':'',
     trainedRecently?'Same lift performed recently':''
    ].filter(Boolean).join('. ');
-   return {exercise:ex.name,base:base===null?null:kilos(base,.5),reps:ex.reps,previousKg:previous,previousDate:lastDay,topReps:top,actionWeights,reason,hardRun,cardioMinutes,days,latest,caution:caution||repeatedStrain,count:ex.sets};
+   return {exercise:ex.name,base:base===null?null:kilos(base,.5),reps:ex.reps,previousKg:previous,previousDate:lastDay,topReps:top,actionWeights,reason,hardRun,cardioMinutes,days,latest,overlap,plateau,caution:caution||repeatedStrain||!!overlap,count:ex.sets};
   });
  }
  function localTargetFromOptions(o){
@@ -7991,10 +8056,13 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   if(map.size!==context.exercises.length)return null;
   const checked=[];
   for(const o of options){const p=map.get(o.exercise.toLowerCase());
+   // The remote selector cannot see local muscle overlap. Discard its
+   // proposed increase for this lift only and compute a bounded local target.
+   if(o.overlap&&p?.decision==='increase'){checked.push(localTargetFromOptions(o));continue}
    if(!p||typeof p.decision!=='string'||!Object.hasOwn(o.actionWeights,p.decision))return null;
    const expected=o.actionWeights[p.decision],received=n(p.kg);
    if((expected===null)!==(received===null)||expected!==null&&Math.abs(expected-received)>.001||p.reps!==o.reps)return null;
-   checked.push({exercise:o.exercise,kg:expected,reps:o.reps,decision:o.base===null?'baseline':p.decision,reason:String(p.reason||o.reason).slice(0,280),previousKg:o.previousKg,previousDate:o.previousDate,source:'ai_bounded'});
+   checked.push({exercise:o.exercise,kg:expected,reps:o.reps,decision:o.base===null?'baseline':p.decision,reason:String(p.reason||o.reason).slice(0,280),previousKg:o.previousKg,previousDate:o.previousDate,source:o.overlap&&p.source==='local'?'local':'ai_bounded'});
   }
   return checked;
  }
@@ -8097,7 +8165,9 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
     else detail='Build back to '+low+' reps on every set.';
    }
    const reason=[(t.personal?t.reason:o.reason).replace(/\.?$/,'.'),detail].filter(Boolean).join(' ');
-   return {...t,reps,note,reason,repAdjusted:reps!==low};
+   const recoveryHold=o.caution||t.personal||!!t.strainHold||t.decision.startsWith('reduce');
+   const next=o.plateau?(recoveryHold?'Review rest between sets before seeking more reps on a recovered day.':'Try a longer rest before your lowest set. Aim for one more rep there before adding weight.'):'';
+   return {...t,reps,note,reason:[reason,o.plateau,next].filter(Boolean).join(' '),repAdjusted:reps!==low,overlap:!!o.overlap,plateau:!!o.plateau,recoveryHold};
  }
  function phaseTargets(c,targets){
    const history=outcomes(),signals=phaseSignals(c),opts=guardedOptions(c);
@@ -8110,7 +8180,7 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
  }
  function phaseRecord(c,target,count){
   if(!c.isToday||!(target.kg>0)||!target.signals)return null;
-  return {date:c.date,id:c.sessionId,name:target.exercise,count:+count,kg:target.kg,reps:target.reps,signals:target.signals,reason:String(target.reason||'').slice(0,550),note:target.note||'',source:target.source,original:target.original,decision:target.decision,personal:!!target.personal};
+  return {date:c.date,id:c.sessionId,name:target.exercise,count:+count,recoveryHold:!!target.recoveryHold,plateau:!!target.plateau,overlap:!!target.overlap,kg:target.kg,reps:target.reps,signals:target.signals,reason:String(target.reason||'').slice(0,1400),note:target.note||'',source:target.source,original:target.original,decision:target.decision,personal:!!target.personal};
  }
  const historyBox=byId('ghostHistory'),pause=byId('ghostLearning');
  function showHistory(){
@@ -8231,7 +8301,7 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   return null;
  }
  function showAdvice({context,applied}){
-  const aligned=consistentCoachSummary(context),ai=!unified(context).targets.some(t=>t.personal||t.repAdjusted)&&nfAIAdviceMatches(context)?nfKeptAI:null;
+  const aligned=consistentCoachSummary(context),ai=!unified(context).targets.some(t=>t.personal||t.repAdjusted||t.overlap||t.plateau)&&nfAIAdviceMatches(context)?nfKeptAI:null;
   const brief=ai?.summary?`<p class="nf-daily-coach-why">${escape(ai.summary)}</p>`:'';
   const why=ai?.reason?`<p class="nf-daily-coach-why">${escape(ai.reason)}</p>`:'';
   const note=applied.rows?`${applied.rows} exercise${applied.rows===1?'s':''} with one consistent ghost load; entered weights are untouched.`:'Your entered results stay untouched. Ghost values appear only in empty inputs.';
