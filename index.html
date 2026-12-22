@@ -831,22 +831,22 @@ button.nf-tactile:focus-visible{outline:2px solid #80ebce!important;outline-offs
 </style>
 <style id="nf-ai-collapsible-style">
 /* The weekly coach is a compact, accessible native disclosure on Train. */
-#train #nfAIPlanner.nf-ai-collapsible{border:1px solid #4b927f;overflow:hidden}
-#train #nfAIPlanner>.nf-ai-collapse-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:55px;cursor:pointer;list-style:none;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
-#train #nfAIPlanner>.nf-ai-collapse-trigger::-webkit-details-marker{display:none}
-#train #nfAIPlanner>.nf-ai-collapse-trigger::marker{content:""}
-#train #nfAIPlanner>.nf-ai-collapse-trigger:focus-visible{outline:2px solid #79edc4;outline-offset:4px;border-radius:8px}
-#train #nfAIPlanner .nf-ai-collapse-label{display:flex;flex-direction:column;gap:5px;min-width:0}
-#train #nfAIPlanner .nf-ai-collapse-kicker{font-size:10px;font-weight:800;letter-spacing:2px;line-height:1.3;color:#7ceac2}
-#train #nfAIPlanner .nf-ai-collapse-name{font-size:clamp(16px,4vw,21px);font-weight:800;line-height:1.25;color:#ecf5fa}
-#train #nfAIPlanner .nf-ai-approved-label:not([hidden]){display:block;color:#94e8bb;font-size:12px;line-height:1.35;font-weight:650}
-#train #nfAIPlanner .nf-ai-collapse-chevron{flex-shrink:0;color:#7ceac2;font-size:28px;line-height:1;transition:transform .2s ease}
-#train #nfAIPlanner[open] .nf-ai-collapse-chevron{transform:rotate(180deg)}
-#train #nfAIPlanner .nf-ai-collapse-body{border-top:1px solid #294b54;margin-top:14px;padding-top:16px;min-width:0}
-#train #nfAIPlanner #nfAINotes{display:block;box-sizing:border-box;width:100%;min-height:85px;resize:vertical;max-width:100%}
-#train #nfAIPlanner .nf-ai-actions button{min-height:45px}
-@media(max-width:550px){#train #nfAIPlanner .grid2{grid-template-columns:minmax(0,1fr)}#train #nfAIPlanner .field{min-width:0}#train #nfAIPlanner .field select,#train #nfAIPlanner .field input{width:100%;max-width:100%;box-sizing:border-box;min-height:46px}}
-@media(prefers-reduced-motion:reduce){#train #nfAIPlanner .nf-ai-collapse-chevron{transition:none}}
+#train :is(#nfAIPlanner,#legacyWeek).nf-ai-collapsible{border:1px solid #4b927f;overflow:hidden}
+#train :is(#nfAIPlanner,#legacyWeek)>.nf-ai-collapse-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:55px;cursor:pointer;list-style:none;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent}
+#train :is(#nfAIPlanner,#legacyWeek)>.nf-ai-collapse-trigger::-webkit-details-marker{display:none}
+#train :is(#nfAIPlanner,#legacyWeek)>.nf-ai-collapse-trigger::marker{content:""}
+#train :is(#nfAIPlanner,#legacyWeek)>.nf-ai-collapse-trigger:focus-visible{outline:2px solid #79edc4;outline-offset:4px;border-radius:8px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-collapse-label{display:flex;flex-direction:column;gap:5px;min-width:0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-collapse-kicker{font-size:10px;font-weight:800;letter-spacing:2px;line-height:1.3;color:#7ceac2}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-collapse-name{font-size:clamp(16px,4vw,21px);font-weight:800;line-height:1.25;color:#ecf5fa}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-approved-label:not([hidden]){display:block;color:#94e8bb;font-size:12px;line-height:1.35;font-weight:650}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-collapse-chevron{flex-shrink:0;color:#7ceac2;font-size:28px;line-height:1;transition:transform .2s ease}
+#train :is(#nfAIPlanner,#legacyWeek)[open] .nf-ai-collapse-chevron{transform:rotate(180deg)}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-collapse-body{border-top:1px solid #294b54;margin-top:14px;padding-top:16px;min-width:0}
+#train :is(#nfAIPlanner,#legacyWeek) #nfAINotes{display:block;box-sizing:border-box;width:100%;min-height:85px;resize:vertical;max-width:100%}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-actions button{min-height:45px}
+@media(max-width:550px){#train :is(#nfAIPlanner,#legacyWeek) .grid2{grid-template-columns:minmax(0,1fr)}#train :is(#nfAIPlanner,#legacyWeek) .field{min-width:0}#train :is(#nfAIPlanner,#legacyWeek) .field select,#train :is(#nfAIPlanner,#legacyWeek) .field input{width:100%;max-width:100%;box-sizing:border-box;min-height:46px}}
+@media(prefers-reduced-motion:reduce){#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-collapse-chevron{transition:none}}
 </style><style>#nfAIPlanner{border:1px solid #4b927f}#nfAIPlanner .nf-ai-actions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}#nfAIPlanner .nf-ai-day{border:1px solid #36505b;border-radius:12px;padding:12px;margin:9px 0;background:#102331}#nfAIPlanner .nf-ai-title{display:flex;justify-content:space-between;align-items:center;gap:8px}#nfAIPlanner .nf-ai-ex{display:grid;grid-template-columns: minmax(110px,1fr) 62px 60px 60px;gap:5px;align-items:center;padding:6px 0;border-bottom:1px solid #294450}#nfAIPlanner .nf-ai-ex input{width:100%;min-width:0}#nfAIPlanner .nf-ai-day select{width:100%;max-width:230px}#nfAIPlanner .nf-ai-warning{color:#f0c58c;font-size:12px}#nfAIPlanner .nf-ai-description{font-size:12px;color:#a7c9c7}#nfAIPlanner .nf-ai-protected{color:#99e8ad;font-size:11px}#nfAIPlanner .nf-ai-exhead{font-size:11px;opacity:.7} @media(max-width:500px){#nfAIPlanner .nf-ai-ex{grid-template-columns:minmax(90px,1fr) 55px 48px 48px;font-size:12px}}</style><style id="nf-hybrid-planner-styles">
 /* Hybrid strength + cardio scheduling */
 #nfAIPlanner .nf-hybrid-explainer{font-size:13px;line-height:1.5;color:#afcccd;border-left:3px solid #45cba2;padding:9px 12px;background:rgba(51,125,116,.14);border-radius:4px}
@@ -886,131 +886,131 @@ button.nf-tactile:focus-visible{outline:2px solid #80ebce!important;outline-offs
 @media(max-width:390px){#nfAIPlanner .nf-ai-addrow button{padding:7px 9px;font-size:12px}#nfAIPlanner .nf-ai-ex{grid-template-columns:minmax(85px,1fr) 49px 45px 45px;gap:4px}}
 </style><style id="nf-coach-ux-v2">
 /* YOUR PATH Coach: compact three-stage mobile workflow */
-#train #nfAIPlanner{--coach-line:#31525b;--coach-mint:#73e3b0;--coach-text:#e7f6f4;--coach-muted:#a8c1c7;--coach-raised:#142c35;background:linear-gradient(145deg,#122934 0%,#0e202c 55%,#0c1e28 100%);box-shadow:0 8px 32px rgba(0,0,0,.16)}
-#train #nfAIPlanner>.nf-ai-collapse-trigger{padding:6px 1px}
-#train #nfAIPlanner .nf-ai-collapse-body{padding-top:18px;margin-top:10px}
-#train #nfAIPlanner .nf-coach-body{min-width:0}
-#train #nfAIPlanner .nf-coach-intro{display:flex;align-items:flex-start;gap:13px;margin-bottom:20px}
-#train #nfAIPlanner .nf-coach-intro-icon{width:43px;height:43px;border-radius:13px;flex:0 0 43px;display:grid;place-items:center;color:#b9fae2;font-size:24px;border:1px solid #347766;background:linear-gradient(135deg,#235e58,#153b4b)}
-#train #nfAIPlanner .nf-coach-intro strong{display:block;color:var(--coach-text);font-size:16px;line-height:1.4}
-#train #nfAIPlanner .nf-coach-intro p{margin:4px 0 0;color:var(--coach-muted);font-size:13px;line-height:1.5}
-#train #nfAIPlanner .nf-coach-step-head{display:flex;align-items:center;gap:11px;margin:6px 0 14px}
-#train #nfAIPlanner .nf-coach-step-index{display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;border:1px solid #418a79;border-radius:10px;background:#193f3d;color:#88f2c6;font-size:12px;font-weight:850;letter-spacing:.06em}
-#train #nfAIPlanner .nf-coach-step-head strong{display:block;color:#f0f7f8;font-size:16px;line-height:1.3}
-#train #nfAIPlanner .nf-coach-step-head small{display:block;color:#9bb8c1;margin-top:3px;font-size:12px;line-height:1.4}
-#train #nfAIPlanner .nf-coach-preferences{border:1px solid var(--coach-line);border-radius:14px;background:rgba(8,26,35,.6);padding:15px;margin-bottom:12px}
-#train #nfAIPlanner .nf-coach-preferences .grid2{gap:12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-#train #nfAIPlanner .nf-coach-preferences .field{min-width:0;margin:0}
-#train #nfAIPlanner .nf-coach-preferences .field label{display:block;color:#bcd2d7;font-size:12px;font-weight:650;margin:0 0 7px;line-height:1.35}
-#train #nfAIPlanner .nf-coach-preferences .field select,#train #nfAIPlanner .nf-coach-preferences .field input,#train #nfAIPlanner .nf-coach-preferences .field textarea{display:block;width:100%;max-width:100%;min-width:0;height:46px;box-sizing:border-box;border-radius:10px;border:1px solid #3d626d;background:#0b202b;color:#f0f6f8;padding:9px 11px;font-size:16px;line-height:1.4;box-shadow:none}
-#train #nfAIPlanner .nf-coach-preferences .field :is(select,input,textarea):focus-visible{outline:2px solid #8af2c5;outline-offset:1px;border-color:#7ae5b4}
-#train #nfAIPlanner .nf-coach-preferences .nf-coach-notes{margin-top:14px}
-#train #nfAIPlanner .nf-coach-preferences textarea#nfAINotes{height:auto;min-height:86px;max-height:230px}
-#train #nfAIPlanner .nf-coach-optional{font-size:11px;color:#8daab6;font-weight:400}
-#train #nfAIPlanner .nf-coach-help{display:block;font-size:11px;line-height:1.5;color:#829fa9;margin-top:7px}
-#train #nfAIPlanner .nf-coach-generate-bar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;margin-top:14px}
-#train #nfAIPlanner .nf-coach-generate-bar button{min-height:51px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:800;white-space:normal;line-height:1.25}
-#train #nfAIPlanner .nf-coach-generate-bar button span{padding-right:3px}
-#train #nfAIPlanner .nf-coach-generate-bar #nfAIImprove{color:#b7f6e1;background:#14333a;border:1px solid #398e7d}
-#train #nfAIPlanner .nf-coach-subcaption{color:#90acb4;font-size:11px;line-height:1.5;margin-top:9px}
-#train #nfAIPlanner .nf-coach-status:not(:empty){padding:12px 14px;border-radius:10px;border:1px solid #346567;background:#143039;color:#c5e6e8;font-size:13px;line-height:1.45;margin:14px 0}
-#train #nfAIPlanner .nf-coach-summary{margin-top:23px;padding:14px;border:1px solid #31625d;background:linear-gradient(155deg,#17383c,#102b34 65%);border-radius:16px}
-#train #nfAIPlanner .nf-coach-summary .nf-coach-step-head{margin:1px 0 15px}
-#train #nfAIPlanner .nf-coach-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-#train #nfAIPlanner .nf-coach-metrics>div{padding:12px 7px;border-radius:11px;background:rgba(2,19,27,.52);border:1px solid #35555c;text-align:center;min-width:0}
-#train #nfAIPlanner .nf-coach-metrics strong{display:block;color:#f2f7f8;font-size:20px;line-height:1.2;font-weight:850;font-variant-numeric:tabular-nums}
-#train #nfAIPlanner .nf-coach-metrics span{display:block;font-size:10px;color:#9fbdc2;line-height:1.35;margin-top:5px}
-#train #nfAIPlanner .nf-coach-tree-status{display:flex;gap:8px;align-items:center;margin:13px 0 12px;border-radius:10px;background:#1c493d;border:1px solid #35765c;padding:10px 11px;font-size:12px;color:#c3f1d7}
-#train #nfAIPlanner .nf-coach-tree-status strong{margin-left:auto;white-space:nowrap;font-size:12px;color:#dcffe9}
-#train #nfAIPlanner .nf-coach-coachnote{display:flex;gap:10px;border-top:1px solid #335961;padding-top:12px}
-#train #nfAIPlanner .nf-coach-coachnote-symbol{font-size:22px;color:#74e6ba;line-height:1.1}
-#train #nfAIPlanner .nf-coach-coachnote strong{font-size:12px;color:#d5eee5}
-#train #nfAIPlanner .nf-coach-coachnote p{margin:5px 0 0;color:#adc8ca;line-height:1.55;font-size:12px}
-#train #nfAIPlanner .nf-coach-week-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:20px 0 11px}
-#train #nfAIPlanner .nf-coach-week-heading strong{font-size:15px;color:#effafb}
-#train #nfAIPlanner .nf-coach-week-heading>span{color:#90b2b8;font-size:11px}
-#train #nfAIPlanner .nf-coach-week-scroll{overflow-x:auto;max-width:100%;margin:0 -2px 1px;padding:2px 2px 8px;overscroll-behavior-x:contain;scrollbar-width:thin}
-#train #nfAIPlanner .nf-coach-week-nav{display:grid;grid-template-columns:repeat(7,minmax(43px,1fr));gap:6px;min-width:330px}
-#train #nfAIPlanner button.nf-coach-day-tab{min-width:0;position:relative;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;padding:10px 3px 8px;border-radius:11px;background:#0d242e;border:1px solid #365660;color:#afc7c9;cursor:pointer;min-height:86px;transition:background .15s,border-color .15s,transform .15s}
-#train #nfAIPlanner button.nf-coach-day-tab.is-active{background:linear-gradient(145deg,#256453,#194f47);border-color:#7ce9b5;color:#fff;box-shadow:inset 0 0 0 1px #468d70,0 3px 11px #091d2099}
-#train #nfAIPlanner button.nf-coach-day-tab:active{transform:scale(.97)}
-#train #nfAIPlanner .nf-coach-tab-day{font-size:10px;letter-spacing:.09em;font-weight:800}
-#train #nfAIPlanner .nf-coach-tab-date{font-size:19px;font-weight:800;line-height:1.15}
-#train #nfAIPlanner .nf-coach-tab-types{font-size:13px;min-height:13px;line-height:1;color:#80dbc1}
-#train #nfAIPlanner .nf-coach-tab-alert{position:absolute;top:-5px;right:0;border-radius:50%;background:#d9ab65;color:#171f22;width:16px;height:16px;display:grid;place-items:center;font-size:11px;font-weight:bold}
-#train #nfAIPlanner .nf-coach-review-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#acc4c8;font-size:12px;margin:13px 0 10px}
-#train #nfAIPlanner button.nf-coach-view-toggle{background:transparent;color:#97ecd3;border:1px solid #426e70;padding:8px 11px;border-radius:8px;font-size:12px;min-height:36px}
-#train #nfAIPlanner .nf-coach-selected-day{background:#102835;border:1px solid #3d6670;border-radius:16px;padding:15px;margin:10px 0}
-#train #nfAIPlanner .nf-coach-day-overline{display:block;color:#85cdb8;letter-spacing:.12em;font-size:10px;font-weight:800;margin-bottom:5px}
-#train #nfAIPlanner .nf-ai-title{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:11px}
-#train #nfAIPlanner .nf-ai-title h3{color:#f0f8f8;font-size:19px;margin:0;font-weight:800}
-#train #nfAIPlanner .nf-ai-title h3 span{color:#98babe;font-size:14px;font-weight:500}
-#train #nfAIPlanner .nf-hybrid-count{padding:6px 8px;font-size:11px;background:#19353e;border-color:#39666f}
-#train #nfAIPlanner .nf-coach-session{border-radius:13px;padding:13px 11px;background:#0b202b;border:1px solid #33545e;margin:12px 0}
-#train #nfAIPlanner .nf-coach-session-label{display:flex;gap:10px;align-items:center;margin-bottom:13px}
-#train #nfAIPlanner .nf-coach-session-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;background:#205347;color:#aef6d5;border-radius:10px;font-size:19px}
-#train #nfAIPlanner .nf-coach-session-label strong{display:block;color:#edfaf7;font-size:15px;margin-bottom:3px}
-#train #nfAIPlanner .nf-coach-session-label span:last-child{color:#9bb8c2;font-size:12px}
-#train #nfAIPlanner .nf-hybrid-session-head{display:flex;flex-wrap:nowrap;align-items:center}
-#train #nfAIPlanner .nf-coach-kind-label{flex:1 1 60%;min-width:0}
-#train #nfAIPlanner .nf-hybrid-session-head select{width:100%;max-width:100%;min-width:0;height:41px;background:#142c37;border:1px solid #42646b;border-radius:9px;color:#eefafa;font-size:14px;padding:6px 10px}
-#train #nfAIPlanner button.nf-hybrid-delete{background:transparent;color:#d2aa9f;border:1px solid #62555e;min-width:70px;white-space:nowrap;border-radius:9px}
-#train #nfAIPlanner .nf-hybrid-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:11px 0 12px}
-#train #nfAIPlanner .nf-hybrid-controls label{font-size:11px;color:#a5c2c9;display:flex;min-width:0;gap:6px}
-#train #nfAIPlanner .nf-hybrid-controls input,#train #nfAIPlanner .nf-hybrid-controls select{border-radius:9px;border-color:#3c626e;background:#112a37;font-size:16px;min-height:43px}
-#train #nfAIPlanner .nf-coach-exercise-section{margin-top:12px}
-#train #nfAIPlanner .nf-coach-exercises-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 9px}
-#train #nfAIPlanner .nf-coach-exercises-title strong{font-size:13px;color:#e2f3f0}
-#train #nfAIPlanner .nf-coach-exercises-title span{font-size:11px;color:#9dbae0;color:#93afb8;text-align:right}
-#train #nfAIPlanner .nf-ai-ex{grid-template-columns:minmax(0,1fr) 56px 49px 49px;gap:6px;padding:10px 0;align-items:center;border-color:#2f4e58}
-#train #nfAIPlanner .nf-ai-exhead{padding:0 0 6px}
-#train #nfAIPlanner .nf-ai-exhead span{text-align:center;font-size:11px}
-#train #nfAIPlanner .nf-ai-exhead span:first-child{text-align:left}
-#train #nfAIPlanner .nf-ai-exname{font-size:12px;line-height:1.4;color:#e2f0f2}
-#train #nfAIPlanner .nf-ai-ex input{border:1px solid #47646e;border-radius:8px;background:#071924;color:#effafc;text-align:center;height:41px;padding:5px 2px;font-size:15px;-moz-appearance:textfield}
-#train #nfAIPlanner .nf-ai-ex input::-webkit-inner-spin-button,#train #nfAIPlanner .nf-ai-ex input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-#train #nfAIPlanner .nf-ai-protected{font-size:10px;margin-top:3px}
-#train #nfAIPlanner .nf-ai-remove{color:#bb9f98;font-size:11px}
-#train #nfAIPlanner .nf-coach-add-drawer{border-top:1px solid #304d58;margin-top:12px;padding-top:11px}
-#train #nfAIPlanner .nf-coach-add-drawer>summary{list-style:none;cursor:pointer;font-size:13px;font-weight:700;color:#a0eed0;padding:5px 0;min-height:33px}
-#train #nfAIPlanner .nf-coach-add-drawer>summary::-webkit-details-marker{display:none}
-#train #nfAIPlanner .nf-coach-add-drawer[open]>summary{margin-bottom:3px}
-#train #nfAIPlanner .nf-ai-add{margin-top:0;padding:10px;border-radius:9px}
-#train #nfAIPlanner .nf-coach-recovery-drawer{border-top:1px solid #34545b;margin:12px 0 3px;padding-top:11px}
-#train #nfAIPlanner .nf-coach-recovery-drawer>summary{display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;color:#bfddda;min-height:36px;font-size:12px;font-weight:750}
-#train #nfAIPlanner .nf-coach-recovery-drawer>summary::-webkit-details-marker{display:none}
-#train #nfAIPlanner .nf-coach-risk{margin-left:auto;font-size:10px;font-weight:700;background:#1d5347;color:#abf4d1;border-radius:999px;padding:6px 9px}
-#train #nfAIPlanner .nf-coach-risk-moderate{background:#4a402b;color:#f8d8a5}
-#train #nfAIPlanner .nf-coach-risk-high{background:#5b3829;color:#ffd2a0}
-#train #nfAIPlanner .nf-hybrid-recovery{margin:7px 0 0}
-#train #nfAIPlanner .nf-hybrid-add{margin-top:13px}
-#train #nfAIPlanner .nf-hybrid-add select{background:#112b35;color:#e9f6f2;border:1px solid #416773;min-height:43px}
-#train #nfAIPlanner .nf-coach-rest-message{border:1px dashed #45656f;padding:16px 11px;border-radius:12px;color:#b7cdd1;display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.5}
-#train #nfAIPlanner .nf-coach-day-pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:13px 0 24px}
-#train #nfAIPlanner .nf-coach-day-pager button{flex:1;min-height:43px;border-radius:10px;font-size:13px;background:#17343d;border:1px solid #3e636c}
-#train #nfAIPlanner .nf-coach-day-pager button:disabled{opacity:.3}
-#train #nfAIPlanner .nf-coach-day-pager span{font-size:11px;color:#a0bfc8;white-space:nowrap}
-#train #nfAIPlanner .nf-coach-approval{margin-top:22px;padding:16px 13px;border:1px solid #44765d;border-radius:16px;background:linear-gradient(150deg,#173a38,#0e2830)}
-#train #nfAIPlanner .nf-coach-approval .nf-ai-actions{display:grid;gap:9px;margin:12px 0 4px}
-#train #nfAIPlanner .nf-coach-approval button{min-height:48px;border-radius:11px;font-weight:800;font-size:14px}
-#train #nfAIPlanner .nf-coach-approval #nfAIApprove{background:linear-gradient(110deg,#279d81,#70f1ad);color:#0b2924;border:none}
-#train #nfAIPlanner .nf-coach-approval #nfAIApplyRecovery{background:#1d4043;border:1px solid #46796d;color:#b8f0de}
-#train #nfAIPlanner .nf-coach-fineprint{color:#a1b9b7;font-size:11px;line-height:1.55;margin:11px 0 0}
-#train #nfAIPlanner .nf-optional-skills{display:flex;align-items:flex-start;gap:10px;border:1px solid #39675d;border-radius:11px;background:#132d2d;padding:12px 13px;margin:12px 0;cursor:pointer;color:#d9f5e8}
-#train #nfAIPlanner .nf-optional-skills input{width:18px;height:18px;min-width:18px;margin-top:2px;accent-color:#6bdfab}
-#train #nfAIPlanner .nf-optional-skills strong{display:block;font-size:13px;line-height:1.4}
-#train #nfAIPlanner .nf-optional-skills small{display:block;color:#afc5bf;font-size:11px;line-height:1.5;margin-top:4px}
-#train #nfAIPlanner .nf-skill-edit-saved{color:#9be4c2;background:none;border:0;text-decoration:underline;cursor:pointer;font-size:12px;min-height:32px;padding:2px 0}
-#train #nfAIPlanner .nf-skill-skip-btn{color:#a9efcf;border:1px solid #518173;border-radius:8px;background:#193c38;padding:7px 10px;font-size:11px;cursor:pointer;min-height:34px}
-#train #nfAIPlanner .nf-ai-protected{color:#a0c5be}
-#train #nfAIPlanner .nf-ai-remove{display:inline-block;min-height:29px;padding:3px 0;touch-action:manipulation}
-#train #nfAIPlanner .nf-coach-approval .nf-ai-warning:empty{display:none}
-#train #nfAIPlanner .nf-coach-approval .nf-ai-warning:not(:empty){padding:10px 11px;background:#402f23;border:1px solid #926b44;border-radius:9px;line-height:1.45}
-#train #nfAIPlanner .nf-coach-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important}
-#train #nfAIPlanner :is(.nf-coach-day-tab,.nf-coach-view-toggle,.nf-coach-add-drawer>summary,.nf-coach-recovery-drawer>summary):focus-visible{outline:2px solid #8efad1;outline-offset:3px}
-@media(max-width:550px){#train #nfAIPlanner .nf-coach-preferences .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:380px){#train #nfAIPlanner .nf-coach-preferences{padding:10px}#train #nfAIPlanner .nf-coach-preferences .grid2{gap:10px}#train #nfAIPlanner .nf-coach-metrics strong{font-size:17px}#train #nfAIPlanner .nf-coach-metrics span{font-size:9px}#train #nfAIPlanner .nf-ai-ex{grid-template-columns:minmax(0,1fr) 49px 45px 45px;gap:4px}#train #nfAIPlanner .nf-hybrid-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){#train #nfAIPlanner button.nf-coach-day-tab{transition:none}}
+#train :is(#nfAIPlanner,#legacyWeek){--coach-line:#31525b;--coach-mint:#73e3b0;--coach-text:#e7f6f4;--coach-muted:#a8c1c7;--coach-raised:#142c35;background:linear-gradient(145deg,#122934 0%,#0e202c 55%,#0c1e28 100%);box-shadow:0 8px 32px rgba(0,0,0,.16)}
+#train :is(#nfAIPlanner,#legacyWeek)>.nf-ai-collapse-trigger{padding:6px 1px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-collapse-body{padding-top:18px;margin-top:10px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-body{min-width:0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-intro{display:flex;align-items:flex-start;gap:13px;margin-bottom:20px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-intro-icon{width:43px;height:43px;border-radius:13px;flex:0 0 43px;display:grid;place-items:center;color:#b9fae2;font-size:24px;border:1px solid #347766;background:linear-gradient(135deg,#235e58,#153b4b)}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-intro strong{display:block;color:var(--coach-text);font-size:16px;line-height:1.4}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-intro p{margin:4px 0 0;color:var(--coach-muted);font-size:13px;line-height:1.5}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-step-head{display:flex;align-items:center;gap:11px;margin:6px 0 14px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-step-index{display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;border:1px solid #418a79;border-radius:10px;background:#193f3d;color:#88f2c6;font-size:12px;font-weight:850;letter-spacing:.06em}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-step-head strong{display:block;color:#f0f7f8;font-size:16px;line-height:1.3}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-step-head small{display:block;color:#9bb8c1;margin-top:3px;font-size:12px;line-height:1.4}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-preferences{border:1px solid var(--coach-line);border-radius:14px;background:rgba(8,26,35,.6);padding:15px;margin-bottom:12px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-preferences .grid2{gap:12px 14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-preferences .field{min-width:0;margin:0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-preferences .field label{display:block;color:#bcd2d7;font-size:12px;font-weight:650;margin:0 0 7px;line-height:1.35}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-preferences .field select,#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-preferences .field input,#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-preferences .field textarea{display:block;width:100%;max-width:100%;min-width:0;height:46px;box-sizing:border-box;border-radius:10px;border:1px solid #3d626d;background:#0b202b;color:#f0f6f8;padding:9px 11px;font-size:16px;line-height:1.4;box-shadow:none}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-preferences .field :is(select,input,textarea):focus-visible{outline:2px solid #8af2c5;outline-offset:1px;border-color:#7ae5b4}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-preferences .nf-coach-notes{margin-top:14px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-preferences textarea#nfAINotes{height:auto;min-height:86px;max-height:230px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-optional{font-size:11px;color:#8daab6;font-weight:400}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-help{display:block;font-size:11px;line-height:1.5;color:#829fa9;margin-top:7px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-generate-bar{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px;margin-top:14px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-generate-bar button{min-height:51px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:800;white-space:normal;line-height:1.25}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-generate-bar button span{padding-right:3px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-generate-bar #nfAIImprove{color:#b7f6e1;background:#14333a;border:1px solid #398e7d}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-subcaption{color:#90acb4;font-size:11px;line-height:1.5;margin-top:9px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-status:not(:empty){padding:12px 14px;border-radius:10px;border:1px solid #346567;background:#143039;color:#c5e6e8;font-size:13px;line-height:1.45;margin:14px 0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-summary{margin-top:23px;padding:14px;border:1px solid #31625d;background:linear-gradient(155deg,#17383c,#102b34 65%);border-radius:16px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-summary .nf-coach-step-head{margin:1px 0 15px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-metrics>div{padding:12px 7px;border-radius:11px;background:rgba(2,19,27,.52);border:1px solid #35555c;text-align:center;min-width:0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-metrics strong{display:block;color:#f2f7f8;font-size:20px;line-height:1.2;font-weight:850;font-variant-numeric:tabular-nums}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-metrics span{display:block;font-size:10px;color:#9fbdc2;line-height:1.35;margin-top:5px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-tree-status{display:flex;gap:8px;align-items:center;margin:13px 0 12px;border-radius:10px;background:#1c493d;border:1px solid #35765c;padding:10px 11px;font-size:12px;color:#c3f1d7}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-tree-status strong{margin-left:auto;white-space:nowrap;font-size:12px;color:#dcffe9}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-coachnote{display:flex;gap:10px;border-top:1px solid #335961;padding-top:12px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-coachnote-symbol{font-size:22px;color:#74e6ba;line-height:1.1}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-coachnote strong{font-size:12px;color:#d5eee5}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-coachnote p{margin:5px 0 0;color:#adc8ca;line-height:1.55;font-size:12px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-week-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:20px 0 11px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-week-heading strong{font-size:15px;color:#effafb}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-week-heading>span{color:#90b2b8;font-size:11px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-week-scroll{overflow-x:auto;max-width:100%;margin:0 -2px 1px;padding:2px 2px 8px;overscroll-behavior-x:contain;scrollbar-width:thin}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-week-nav{display:grid;grid-template-columns:repeat(7,minmax(43px,1fr));gap:6px;min-width:330px}
+#train :is(#nfAIPlanner,#legacyWeek) button.nf-coach-day-tab{min-width:0;position:relative;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;padding:10px 3px 8px;border-radius:11px;background:#0d242e;border:1px solid #365660;color:#afc7c9;cursor:pointer;min-height:86px;transition:background .15s,border-color .15s,transform .15s}
+#train :is(#nfAIPlanner,#legacyWeek) button.nf-coach-day-tab.is-active{background:linear-gradient(145deg,#256453,#194f47);border-color:#7ce9b5;color:#fff;box-shadow:inset 0 0 0 1px #468d70,0 3px 11px #091d2099}
+#train :is(#nfAIPlanner,#legacyWeek) button.nf-coach-day-tab:active{transform:scale(.97)}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-tab-day{font-size:10px;letter-spacing:.09em;font-weight:800}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-tab-date{font-size:19px;font-weight:800;line-height:1.15}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-tab-types{font-size:13px;min-height:13px;line-height:1;color:#80dbc1}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-tab-alert{position:absolute;top:-5px;right:0;border-radius:50%;background:#d9ab65;color:#171f22;width:16px;height:16px;display:grid;place-items:center;font-size:11px;font-weight:bold}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-review-tools{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#acc4c8;font-size:12px;margin:13px 0 10px}
+#train :is(#nfAIPlanner,#legacyWeek) button.nf-coach-view-toggle{background:transparent;color:#97ecd3;border:1px solid #426e70;padding:8px 11px;border-radius:8px;font-size:12px;min-height:36px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-selected-day{background:#102835;border:1px solid #3d6670;border-radius:16px;padding:15px;margin:10px 0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-day-overline{display:block;color:#85cdb8;letter-spacing:.12em;font-size:10px;font-weight:800;margin-bottom:5px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-title{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:11px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-title h3{color:#f0f8f8;font-size:19px;margin:0;font-weight:800}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-title h3 span{color:#98babe;font-size:14px;font-weight:500}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-hybrid-count{padding:6px 8px;font-size:11px;background:#19353e;border-color:#39666f}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-session{border-radius:13px;padding:13px 11px;background:#0b202b;border:1px solid #33545e;margin:12px 0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-session-label{display:flex;gap:10px;align-items:center;margin-bottom:13px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-session-icon{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;background:#205347;color:#aef6d5;border-radius:10px;font-size:19px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-session-label strong{display:block;color:#edfaf7;font-size:15px;margin-bottom:3px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-session-label span:last-child{color:#9bb8c2;font-size:12px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-hybrid-session-head{display:flex;flex-wrap:nowrap;align-items:center}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-kind-label{flex:1 1 60%;min-width:0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-hybrid-session-head select{width:100%;max-width:100%;min-width:0;height:41px;background:#142c37;border:1px solid #42646b;border-radius:9px;color:#eefafa;font-size:14px;padding:6px 10px}
+#train :is(#nfAIPlanner,#legacyWeek) button.nf-hybrid-delete{background:transparent;color:#d2aa9f;border:1px solid #62555e;min-width:70px;white-space:nowrap;border-radius:9px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-hybrid-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:11px 0 12px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-hybrid-controls label{font-size:11px;color:#a5c2c9;display:flex;min-width:0;gap:6px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-hybrid-controls input,#train :is(#nfAIPlanner,#legacyWeek) .nf-hybrid-controls select{border-radius:9px;border-color:#3c626e;background:#112a37;font-size:16px;min-height:43px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-exercise-section{margin-top:12px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-exercises-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 0 9px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-exercises-title strong{font-size:13px;color:#e2f3f0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-exercises-title span{font-size:11px;color:#9dbae0;color:#93afb8;text-align:right}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-ex{grid-template-columns:minmax(0,1fr) 56px 49px 49px;gap:6px;padding:10px 0;align-items:center;border-color:#2f4e58}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-exhead{padding:0 0 6px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-exhead span{text-align:center;font-size:11px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-exhead span:first-child{text-align:left}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-exname{font-size:12px;line-height:1.4;color:#e2f0f2}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-ex input{border:1px solid #47646e;border-radius:8px;background:#071924;color:#effafc;text-align:center;height:41px;padding:5px 2px;font-size:15px;-moz-appearance:textfield}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-ex input::-webkit-inner-spin-button,#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-ex input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-protected{font-size:10px;margin-top:3px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-remove{color:#bb9f98;font-size:11px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-add-drawer{border-top:1px solid #304d58;margin-top:12px;padding-top:11px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-add-drawer>summary{list-style:none;cursor:pointer;font-size:13px;font-weight:700;color:#a0eed0;padding:5px 0;min-height:33px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-add-drawer>summary::-webkit-details-marker{display:none}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-add-drawer[open]>summary{margin-bottom:3px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-add{margin-top:0;padding:10px;border-radius:9px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-recovery-drawer{border-top:1px solid #34545b;margin:12px 0 3px;padding-top:11px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-recovery-drawer>summary{display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;color:#bfddda;min-height:36px;font-size:12px;font-weight:750}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-recovery-drawer>summary::-webkit-details-marker{display:none}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-risk{margin-left:auto;font-size:10px;font-weight:700;background:#1d5347;color:#abf4d1;border-radius:999px;padding:6px 9px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-risk-moderate{background:#4a402b;color:#f8d8a5}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-risk-high{background:#5b3829;color:#ffd2a0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-hybrid-recovery{margin:7px 0 0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-hybrid-add{margin-top:13px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-hybrid-add select{background:#112b35;color:#e9f6f2;border:1px solid #416773;min-height:43px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-rest-message{border:1px dashed #45656f;padding:16px 11px;border-radius:12px;color:#b7cdd1;display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.5}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-day-pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:13px 0 24px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-day-pager button{flex:1;min-height:43px;border-radius:10px;font-size:13px;background:#17343d;border:1px solid #3e636c}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-day-pager button:disabled{opacity:.3}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-day-pager span{font-size:11px;color:#a0bfc8;white-space:nowrap}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-approval{margin-top:22px;padding:16px 13px;border:1px solid #44765d;border-radius:16px;background:linear-gradient(150deg,#173a38,#0e2830)}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-approval .nf-ai-actions{display:grid;gap:9px;margin:12px 0 4px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-approval button{min-height:48px;border-radius:11px;font-weight:800;font-size:14px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-approval #nfAIApprove{background:linear-gradient(110deg,#279d81,#70f1ad);color:#0b2924;border:none}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-approval #nfAIApplyRecovery{background:#1d4043;border:1px solid #46796d;color:#b8f0de}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-fineprint{color:#a1b9b7;font-size:11px;line-height:1.55;margin:11px 0 0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-optional-skills{display:flex;align-items:flex-start;gap:10px;border:1px solid #39675d;border-radius:11px;background:#132d2d;padding:12px 13px;margin:12px 0;cursor:pointer;color:#d9f5e8}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-optional-skills input{width:18px;height:18px;min-width:18px;margin-top:2px;accent-color:#6bdfab}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-optional-skills strong{display:block;font-size:13px;line-height:1.4}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-optional-skills small{display:block;color:#afc5bf;font-size:11px;line-height:1.5;margin-top:4px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-skill-edit-saved{color:#9be4c2;background:none;border:0;text-decoration:underline;cursor:pointer;font-size:12px;min-height:32px;padding:2px 0}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-skill-skip-btn{color:#a9efcf;border:1px solid #518173;border-radius:8px;background:#193c38;padding:7px 10px;font-size:11px;cursor:pointer;min-height:34px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-protected{color:#a0c5be}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-remove{display:inline-block;min-height:29px;padding:3px 0;touch-action:manipulation}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-approval .nf-ai-warning:empty{display:none}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-approval .nf-ai-warning:not(:empty){padding:10px 11px;background:#402f23;border:1px solid #926b44;border-radius:9px;line-height:1.45}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important}
+#train :is(#nfAIPlanner,#legacyWeek) :is(.nf-coach-day-tab,.nf-coach-view-toggle,.nf-coach-add-drawer>summary,.nf-coach-recovery-drawer>summary):focus-visible{outline:2px solid #8efad1;outline-offset:3px}
+@media(max-width:550px){#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-preferences .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-preferences{padding:10px}#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-preferences .grid2{gap:10px}#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-metrics strong{font-size:17px}#train :is(#nfAIPlanner,#legacyWeek) .nf-coach-metrics span{font-size:9px}#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-ex{grid-template-columns:minmax(0,1fr) 49px 45px 45px;gap:4px}#train :is(#nfAIPlanner,#legacyWeek) .nf-hybrid-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#train :is(#nfAIPlanner,#legacyWeek) button.nf-coach-day-tab{transition:none}}
 </style><style id="nf-equipment-icon-repair-20261029">
 /* Separate the collectible thumbnails from tiny body-fitted/avatar overlays. */
 .nf-equip-card img.nf-equip-inventory-thumbnail{display:block!important;width:100%!important;height:128px!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;padding:5px 3px 2px!important;box-sizing:border-box!important;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35))!important}
@@ -1525,11 +1525,11 @@ body.nf-secondary-view:has(#train:not(.hidden)) .nf-compact-status{display:none!
 #train .nf-cardio-disclosure>summary strong{font-size:14px}
 #train .nf-train-past{margin:7px 0 14px;padding:10px 13px}
 #train .nf-train-past summary{font-size:12px;font-weight:750}
-#train #nfAIPlanner{margin:22px 0 14px;box-shadow:none;border-radius:13px}
-#train #nfAIPlanner>.nf-ai-collapse-trigger{min-height:50px;padding:4px 1px}
-#train #nfAIPlanner .nf-ai-collapse-name{font-size:15px}
-#train #nfAIPlanner .nf-ai-collapse-kicker{font-size:9px;letter-spacing:.12em}
-#train #nfAIPlanner .nf-ai-collapse-chevron{font-size:22px}
+#train :is(#nfAIPlanner,#legacyWeek){margin:22px 0 14px;box-shadow:none;border-radius:13px}
+#train :is(#nfAIPlanner,#legacyWeek)>.nf-ai-collapse-trigger{min-height:50px;padding:4px 1px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-collapse-name{font-size:15px}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-collapse-kicker{font-size:9px;letter-spacing:.12em}
+#train :is(#nfAIPlanner,#legacyWeek) .nf-ai-collapse-chevron{font-size:22px}
 #train .nf-training-rules{opacity:.85}
 #train :is(.nf-train-quick-cardio-btn,.nf-train-session-disclosure-summary,#nfTrainQuickEdit):focus-visible{outline:3px solid var(--train-accent);outline-offset:2px}
 body:is([data-nf-theme="lavender"],[data-nf-theme="blush"],[data-nf-theme="forest"]) #train.nf-train-focused{--train-ink:var(--nf-ink);--train-line:var(--nf-border);--train-accent:var(--nf-main)}
@@ -2568,7 +2568,64 @@ body:is([data-nf-theme=forest],[data-nf-theme=blush],[data-nf-theme=lavender]) #
 @media(prefers-reduced-motion:no-preference){#train .ec-info:not([hidden]){animation:ecIn .18s ease-out}@keyframes ecIn{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}}
 
 #ghostHistory [hidden]{display:none!important}
-</style></head><body><div id="nfStartupSplash" role="status" aria-live="polite" aria-label="YOUR PATH loading">
+</style><style>#weekStudio{--mint:#90e7d5;--edge:#35495f;--faint:#b4c5da;background:radial-gradient(ellipse at 100% 0%,#20364d,transparent 57%),#101d30;color:#edf4ff;border:1px solid var(--edge);border-radius:26px;width:min(96vw,470px);height:min(90vh,760px);height:min(calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px),760px);max-width:none;max-height:none;position:fixed;inset:0;padding:0;margin:auto;overflow:hidden;color-scheme:dark;box-shadow:0 24px 80px #020815aa;font:15px/1.35 system-ui,sans-serif;text-align:left}
+#weekStudio:not([open]){display:none!important}
+#weekStudio::backdrop{background:#040914d9;backdrop-filter:blur(7px)}
+body:has(#weekStudio[open]){overflow:hidden}
+#weekStudio *{box-sizing:border-box;min-width:0}
+#weekStudio .wsFrame{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;padding:16px 18px;gap:14px}
+#weekStudio :is(header,section,footer){position:static;display:grid;align-content:start;gap:10px;background:none;margin:0;border:none;padding:0;text-align:left;color:inherit}
+#weekStudio section{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#weekStudio header strong{color:var(--mint);font-size:11px;letter-spacing:1.7px}
+#weekStudio h2{font-size:clamp(21px,6vw,28px);letter-spacing:-.8px;line-height:1.14;color:inherit;margin:4px 0 0;outline:0}
+#weekStudio small{font-size:13px;color:var(--faint);display:block;line-height:1.35}
+#weekStudio .wsSteps{display:flex;gap:5px}
+#weekStudio i{flex:1;height:3px;border-radius:3px;background:var(--edge)}
+#weekStudio i.lit{background:var(--mint)}
+#weekStudio .wsLine{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:0}
+#weekStudio :is(button,input,select,textarea,.wsBox){border-radius:14px;color:inherit;background:#1a2b40;border:1px solid var(--edge);padding:10px;margin:0;font:600 14px/1.3 system-ui,sans-serif;box-shadow:none;min-height:44px;white-space:normal;text-transform:none;letter-spacing:normal;cursor:pointer}
+#weekStudio button{width:auto;position:relative;touch-action:manipulation}
+#weekStudio button:active{background:#365068}
+#weekStudio :is(button,input,textarea,select):focus-visible{outline:2px solid var(--mint);outline-offset:-3px}
+#weekStudio :is(input,textarea,select){width:100%;font-size:16px;background:#0d192b;font-weight:400;cursor:auto}
+#weekStudio .wsLine select[data-limit]{width:42%}
+#weekStudio label{display:grid;flex:1;gap:5px;color:var(--faint)}
+#weekStudio .wsBox{background:#142438;color:#c7d8eb;font-weight:400;line-height:1.55;overflow-wrap:anywhere}
+#weekStudio .wsGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#weekStudio button.tile{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;height:clamp(74px,12dvh,108px);padding:16px 4px 6px;font-size:clamp(12px,3.5vw,15px);overflow-wrap:anywhere}
+#weekStudio .tile b{font-size:12px;font-weight:400}
+#weekStudio button.tile:before{content:'';position:absolute;right:8px;top:7px;border:1px solid #60738a;border-radius:5px;width:15px;height:15px;font:700 12px/15px system-ui}
+#weekStudio button[aria-pressed=true]{background:#1b3b43;color:var(--mint);border-color:#73cabc}
+#weekStudio button.tile[aria-pressed=true]:before{content:'✓';background:var(--mint);color:#0a232b;border-color:transparent}
+#weekStudio button.toggle[aria-pressed=true]:before{content:'✓  '}
+#weekStudio button.main{flex:1;color:#092234;background:var(--mint);min-height:50px;font-weight:750;font-size:16px}
+#weekStudio .wsTabs{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+#weekStudio .wsTabs button{padding:6px 0;font-size:11px;border-radius:11px}
+#weekStudio .wsTabs b{display:block;font-size:16px;line-height:1.6}
+#weekStudio .wsTabs small{font-size:10px;letter-spacing:1px}
+#weekStudio button.wsRow{display:flex;align-items:center;text-align:left;justify-content:space-between;gap:6px;padding:8px 10px;font-size:13px}
+#weekStudio .wsRow small{flex-shrink:0;font-size:12px}
+#weekStudio .session span{color:var(--mint)}
+#weekStudio .wsBalance{text-align:left;color:var(--mint);font-size:13px;background:#142e36}
+#weekStudio .warn,#weekStudio [role=alert],#weekStudio .danger{color:#ffd195;font-size:13px}
+#weekStudio .warn{background:#332d29;border-color:#66513f}
+#weekStudio footer{padding-top:10px;border-top:1px solid var(--edge)}
+@media(max-height:760px),(max-width:360px){
+ #weekStudio .wsFrame{padding:10px;gap:9px}
+ #weekStudio :is(section,footer,header){gap:6px}
+ #weekStudio button.tile{height:clamp(60px,11dvh,80px)}
+ #weekStudio .wsGrid{gap:6px}
+ #weekStudio h2{font-size:21px}
+ #weekStudio small{font-size:12px}
+ #weekStudio button.wsRow{min-height:40px}
+}
+#weekStudio .slotLine{display:grid;align-items:center;grid-template-columns:36px repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:13px}
+#weekStudio .slotLine button,#weekStudio button.slotMini{padding:4px 1px;font-size:13px;min-height:46px;border-radius:12px}
+#weekStudio .slotLine small,#weekStudio .slotMini small{font-size:11px}
+#weekStudio .slotLine button[aria-pressed=true] small,#weekStudio .slotMini[aria-pressed=true] small{color:#d6fff5}
+#weekStudio .slotLine button[aria-pressed=false]{border-style:dashed;background:#142338;color:#b5cada}
+#weekStudio .slotLine button:focus-visible{border-style:solid}
+</style><style>#train #nfAIPlanner{margin:0 0 14px}#train #legacyWeek{margin-top:18px}#train #legacyWeek>summary{font-size:13px;color:var(--nf-muted,#a9bed4)}</style></head><body><div id="nfStartupSplash" role="status" aria-live="polite" aria-label="YOUR PATH loading">
  <div class="nf-startup-content">
   <div class="nf-startup-symbol" aria-hidden="true"><img src="./your-path-mark.svg" alt="" decoding="async"></div>
   <h1 class="nf-startup-brand">YOUR <span>PATH</span></h1>
@@ -2784,10 +2841,10 @@ body:is([data-nf-theme=forest],[data-nf-theme=blush],[data-nf-theme=lavender]) #
 <p aria-live="polite" class="muted" id="nfTrainSource"></p>
 <button class="secondary nf-train-legacy" hidden="" id="nfTrainImportLegacy" onclick="nfImportLegacySessionDraft()" type="button">Import old unsaved sets</button>
 <div class="nf-session-progress"><span id="nfTrainProgress">0 sets ready to save</span><div class="nf-session-progress-track"><span id="nfTrainProgressFill"></span></div></div>
-<details class="nf-session-outline" id="nfSessionOutline"><summary id="nfSessionExercisesSummary">Exercise list · jump to any exercise</summary><div class="nf-session-exercise-list" id="nfSessionExerciseList"></div></details><p class="nf-workout-one-line">Enter what you actually lifted. Grey suggestions are not logged.</p>
+<p class="nf-workout-one-line">Enter what you actually lifted. Grey suggestions are not logged.</p>
 <div class="nf-train-empty-prompt" hidden="" id="nfTrainEmptyPrompt"></div><p class="nf-ghost-hint" id="nfGhostHint">Today’s ghost weights adapt to completed lifting, running and recovery. AI recommendations are bounded; only weights you enter count as completed sets.</p><div id="exercises"></div>
 <div class="nf-train-pager" hidden="" id="nfTrainPager"><button class="secondary" id="nfTrainPrevious" onclick="nfSelectTrainFocus(nfFocusExercise-1)" type="button">‹ Previous</button><span id="nfTrainPagerLabel"></span><button class="secondary" id="nfTrainNext" onclick="nfTrainNextExercise()" type="button" title="Move on without losing your unfinished draft">Next exercise ›</button></div>
-<div class="nf-train-rest" hidden="" id="nfTrainRest"><span>Rest · <strong id="nfTrainRestCountdown">1:30</strong></span><select aria-label="Rest duration" onchange="nfSetRestSeconds(Number(this.value))"><option value="60">60s</option><option value="90" selected>90s</option><option value="120">120s</option><option value="180">180s</option></select><button class="secondary" onclick="nfSkipRestTimer()" type="button">Skip rest</button></div><div class="exercise" id="overloadTrainTip"></div><div aria-live="polite" class="nf-advanced-metrics nf-workout-advanced" id="nfAdvancedMetrics"></div><div class="nf-simple-edit"><button class="secondary" data-nf-edit-workout="true" type="button">Edit exercises</button></div><button class="primary" id="nfTrainSaveSets" onclick="finishWorkout({advance:true})">Save completed sets</button><div class="muted" id="draftStatus" style="margin-top:10px" role="status" aria-live="polite"></div><div class="nf-train-next-hint" id="nfTrainNextHint" aria-live="polite"></div><details class="nf-train-corrections" hidden id="nfTrainSavedDisclosure"><summary>Saved sets &amp; corrections</summary><div class="nf-train-saved-controls" id="nfTrainSavedControls"></div></details><details aria-label="Today’s training recommendation" class="panel nf-daily-coach" id="nfDailyCoachPanel">
+<div class="nf-train-rest" hidden="" id="nfTrainRest"><span>Rest · <strong id="nfTrainRestCountdown">1:30</strong></span><select aria-label="Rest duration" onchange="nfSetRestSeconds(Number(this.value))"><option value="60">60s</option><option value="90" selected>90s</option><option value="120">120s</option><option value="180">180s</option></select><button class="secondary" onclick="nfSkipRestTimer()" type="button">Skip rest</button></div><div class="exercise" id="overloadTrainTip"></div><div aria-live="polite" class="nf-advanced-metrics nf-workout-advanced" id="nfAdvancedMetrics"></div><div class="nf-simple-edit"><button class="secondary" data-nf-edit-workout="true" type="button">Edit exercises</button></div><button class="primary" id="nfTrainSaveSets" onclick="finishWorkout({advance:true})">Save completed sets</button><div class="muted" id="draftStatus" style="margin-top:10px" role="status" aria-live="polite"></div><div class="nf-train-next-hint" id="nfTrainNextHint" aria-live="polite"></div><details class="nf-session-outline" id="nfSessionOutline"><summary id="nfSessionExercisesSummary">Exercise list · jump to any exercise</summary><div class="nf-session-exercise-list" id="nfSessionExerciseList"></div></details><details class="nf-train-corrections" hidden id="nfTrainSavedDisclosure"><summary>Saved sets &amp; corrections</summary><div class="nf-train-saved-controls" id="nfTrainSavedControls"></div></details><details aria-label="Today’s training recommendation" class="panel nf-daily-coach" id="nfDailyCoachPanel">
 <summary class="nf-daily-coach-header"><span aria-hidden="true" class="nf-daily-coach-spark">✦</span><span class="nf-daily-coach-label"><small>THE SYSTEM / QUICK GUIDANCE</small><strong>Today’s training guidance</strong><span aria-live="polite" class="nf-daily-coach-teaser" id="nfDailyCoachTeaser">Your ghost targets adjust to recovery and recent training.</span></span><span aria-hidden="true" class="nf-daily-coach-arrow">⌄</span></summary>
 <div class="nf-daily-coach-body">
 <p class="nf-daily-coach-intro">The ghost numbers above are your only recommended loads. THE SYSTEM explains the reasoning here; it does not create competing targets.</p>
@@ -2801,14 +2858,14 @@ body:is([data-nf-theme=forest],[data-nf-theme=blush],[data-nf-theme=lavender]) #
 <p class="nf-daily-coach-error" hidden="" id="nfDailyCoachError" role="alert"></p>
 <p class="nf-daily-coach-note">Ghost suggestions never mark sets complete. Warm up, check your form and how you feel, then log what you actually lift.</p>
 </div>
-</details></section><section id="ecRecovery" class="ec-info" hidden></section><section id="trainSchedule" aria-label="Schedule" hidden><section class="nf-train-scheduled-block" id="nfTrainScheduledBlock" aria-label="Scheduled session"><div class="nf-train-primary-head"><strong>Scheduled Session</strong><button type="button" class="secondary" id="nfTrainQuickEdit">Edit Session</button></div><div id="nfTrainPrimarySummary" aria-live="polite"></div></section><details class="nf-train-session-manage" id="nfTrainSessionManage"><summary>Manage this session</summary><div class="nf-train-session-editor" hidden="" id="nfTrainSessionEditor"></div></details><details class="workout-builder nf-workout-advanced" id="workoutBuilder"><summary>Customise this training day</summary><p class="muted">Change exercises, set counts and rep targets. Your five training days remain available. Previously logged workouts are never rewritten.</p><div id="builderRows"></div><div class="builder-actions"><button class="secondary" onclick="ascBuilderAdd()" type="button">+ Add exercise</button><button class="secondary" onclick="ascBuilderReset()" type="button">Restore default day</button></div><button class="primary" onclick="ascBuilderSave()" type="button">SAVE WORKOUT PLAN</button><p class="muted">Saving changes clears unsaved set drafts for this day, after confirmation.</p></details>
-
-
-<details class="panel nf-ai-collapsible" id="nfAIPlanner">
+</details></section><section id="ecRecovery" class="ec-info" hidden></section><section id="trainSchedule" aria-label="Schedule" hidden><details class="panel nf-ai-collapsible" id="nfAIPlanner">
 <summary class="nf-ai-collapse-trigger">
 <span class="nf-ai-collapse-label"><span class="nf-ai-collapse-kicker">PLAN AHEAD / AI WEEKLY COACH</span><span class="nf-ai-collapse-name">Build your next week</span><span aria-live="polite" class="nf-ai-approved-label" hidden="" id="nfAIApprovedLabel" role="status"></span></span>
 <span aria-hidden="true" class="nf-ai-collapse-chevron">⌄</span>
-</summary><div class="nf-ai-collapse-body nf-coach-body">
+</summary></details><section class="nf-train-scheduled-block" id="nfTrainScheduledBlock" aria-label="Scheduled session"><div class="nf-train-primary-head"><strong>Scheduled Session</strong><button type="button" class="secondary" id="nfTrainQuickEdit">Edit Session</button></div><div id="nfTrainPrimarySummary" aria-live="polite"></div></section><details class="nf-train-session-manage" id="nfTrainSessionManage"><summary>Manage this session</summary><div class="nf-train-session-editor" hidden="" id="nfTrainSessionEditor"></div></details><details class="workout-builder nf-workout-advanced" id="workoutBuilder"><summary>Customise this training day</summary><p class="muted">Change exercises, set counts and rep targets. Your five training days remain available. Previously logged workouts are never rewritten.</p><div id="builderRows"></div><div class="builder-actions"><button class="secondary" onclick="ascBuilderAdd()" type="button">+ Add exercise</button><button class="secondary" onclick="ascBuilderReset()" type="button">Restore default day</button></div><button class="primary" onclick="ascBuilderSave()" type="button">SAVE WORKOUT PLAN</button><p class="muted">Saving changes clears unsaved set drafts for this day, after confirmation.</p></details>
+
+
+<details class="panel nf-ai-collapsible" id="legacyWeek"><summary class="nf-ai-collapse-trigger">Advanced controls · Classic planner</summary><div class="nf-ai-collapse-body nf-coach-body">
 <div class="nf-coach-intro"><span aria-hidden="true" class="nf-coach-intro-icon">✦</span><div><strong>Build a week that works together</strong><p>Make a week that fits your schedule. <button aria-label="How the AI Coach works" class="nf-tip-trigger" data-nf-tip="coach" type="button">ⓘ</button></p></div></div>
 <div class="nf-coach-step-head"><span class="nf-coach-step-index">01</span><div><strong>Plan your week</strong><small>Set your schedule and priorities</small></div></div>
 <div class="nf-coach-preferences"><div class="grid2"><div class="field"><label for="nfAIWeek">Week starting (Monday)</label><input id="nfAIWeek" type="date"/></div><div class="field"><label for="nfAIGoal">Priority</label><select id="nfAIGoal"><option value="strength">Strength + muscle</option><option value="balanced">Balanced fitness</option><option value="endurance">Endurance</option><option value="fat_loss">Fat loss</option></select></div><div class="field"><label for="nfAIRunDay">Run day</label><select id="nfAIRunDay"><option value="0">Monday</option><option selected="" value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></div><div class="field"><label for="nfAIRideDay">Ride day</label><select id="nfAIRideDay"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option selected="" value="5">Saturday</option><option value="6">Sunday</option></select></div><div class="field"><label for="nfAIMinutes">Strength minutes/session</label><input id="nfAIMinutes" max="120" min="15" type="number" value="30"/></div><div class="field"><label for="nfAIRideMinutes">Ride minutes</label><input id="nfAIRideMinutes" max="300" min="10" type="number" value="75"/></div></div><div class="field nf-coach-notes"><label for="nfAINotes">Notes for your coach <span class="nf-coach-optional">Optional</span></label><textarea id="nfAINotes" maxlength="500" placeholder="Keep Friday for arms and shoulders. Easy run Tuesday. Don't overload legs before Saturday's ride." rows="3"></textarea><small class="nf-coach-help">Include events, training preferences or anything you want the coach to consider.</small></div></div>
@@ -3761,7 +3818,7 @@ function nfTrainSessionCatalog(date){
    if(item?.kind!=='strength'||!Array.isArray(item.exercises)||!item.exercises.length)continue;
    const sessionId=stamp+'|approved-strength'+(strengthIndex?'|'+strengthIndex:'');strengthIndex++;
    const ex=item.exercises.filter(x=>x&&String(x.name||'').trim()).slice(0,15).map(x=>[String(x.name).trim().slice(0,80),Math.min(15,Math.max(1,Math.round(Number(x.sets)||3))),Math.min(30,Math.max(1,Math.round(Number(x.reps)||8)))]);
-   if(ex.length)result.push({sessionId,date:stamp,dayIndex:idx,day:dayName,name:String(item.title||'Planned Strength').slice(0,100),sub:'Approved AI workout',ex,source:'approved',minutes:Number(item.minutes)||0,approvedExercises:item.exercises,cardio:entries.filter(s=>s?.kind==='run'||s?.kind==='cycle')});
+   if(ex.length)result.push({sessionId,date:stamp,dayIndex:idx,day:dayName,name:String(item.title||'Planned Strength').slice(0,100),sub:'Approved AI workout',ex,source:'approved',time:String(item.time||''),minutes:Number(item.minutes)||0,approvedExercises:item.exercises,cardio:entries.filter(s=>s?.kind==='run'||s?.kind==='cycle')});
   }
  }else if(!week&&idx<5){
   const p=plan[idx];result.push({sessionId:stamp+'|standard',date:stamp,dayIndex:idx,day:dayName,name:p.name,sub:p.sub,ex:p.ex.filter(x=>Array.isArray(x)&&x[0]).map(x=>[x[0],Math.min(15,Math.max(1,Math.round(Number(x[1])||3))),x[2]]),source:'standard',cardio:[]});
@@ -4344,9 +4401,10 @@ function renderTrain(){
  $('trainRestText').textContent=cardioItems.length?cardioItems.map(x=>x.title+(x.logged?' · logged':'')).join(' · '):'Choose another date below or tap Add session to start a workout.';
  const primary=$('nfTrainPrimarySummary');
  if(primary){
-   const strengthText=scheduledStrength?`<div class="nf-train-primary-session"><span class="nf-train-primary-icon" aria-hidden="true">▰</span><span class="nf-train-primary-copy"><strong>${nfSafeMarkup(session.name)}</strong><small>${session.ex.length} exercises · ${session.ex.reduce((n,e)=>n+Number(e[1]||0),0)} sets${session.minutes?' · '+session.minutes+' min':''}</small></span><span class="nf-train-primary-status">${(db.workouts||[]).some(w=>nfTrainMatches(session,w)&&w.sets?.length)?'◐ Started':'Planned'}</span></div>`:'';
-   const cardioText=cardioItems.map(c=>`<div class="nf-train-primary-session"><span class="nf-train-primary-icon" aria-hidden="true">${c.kind==='run'?'↗':c.kind==='cycle'?'◉':'◌'}</span><span class="nf-train-primary-copy"><strong>${nfSafeMarkup(c.title)}</strong><small>${nfSafeMarkup([c.time,c.minutes?c.minutes+' min':'',c.logged?'Recorded':'Planned'].filter(Boolean).join(' · '))}</small></span><button class="secondary nf-train-cardio-log" type="button" onclick="nfTrainOpenCardio('${session.date}','${c.kind}')">${c.logged?'View log':'Log Session'}</button></div>`).join('');
-   primary.innerHTML=strengthText+cardioText||'<div class="nf-train-no-schedule">Nothing scheduled for this date. Tap Add Session to choose strength or cardio.</div>';
+   const slotLabel=t=>t?((t<'11:00'?'Morning':t<'16:00'?'Midday':'Evening')+' · '+t):'';
+   const strengthText=scheduledStrength?`<div class="nf-train-primary-session"><span class="nf-train-primary-icon" aria-hidden="true">▰</span><span class="nf-train-primary-copy"><strong>${nfSafeMarkup(session.name)}</strong><small>${session.time?nfSafeMarkup(slotLabel(session.time))+' · ':''}${session.ex.length} exercises · ${session.ex.reduce((n,e)=>n+Number(e[1]||0),0)} sets${session.minutes?' · '+session.minutes+' min':''}</small></span><span class="nf-train-primary-status">${(db.workouts||[]).some(w=>nfTrainMatches(session,w)&&w.sets?.length)?'◐ Started':'Planned'}</span></div>`:'';
+   const cardioText=cardioItems.map(c=>`<div class="nf-train-primary-session"><span class="nf-train-primary-icon" aria-hidden="true">${c.kind==='run'?'↗':c.kind==='cycle'?'◉':'◌'}</span><span class="nf-train-primary-copy"><strong>${nfSafeMarkup(c.title)}</strong><small>${nfSafeMarkup([slotLabel(c.time),c.minutes?c.minutes+' min':'',c.logged?'Recorded':'Planned'].filter(Boolean).join(' · '))}</small></span><button class="secondary nf-train-cardio-log" type="button" onclick="nfTrainOpenCardio('${session.date}','${c.kind}')">${c.logged?'View log':'Log Session'}</button></div>`);
+   primary.innerHTML=[{time:session.time||'',html:strengthText},...cardioItems.map((c,i)=>({time:c.time||'99:99',html:cardioText[i]}))].sort((a,b)=>a.time.localeCompare(b.time)).map(x=>x.html).join('')||'<div class="nf-train-no-schedule">Nothing scheduled for this date. Tap Add Session to choose strength or cardio.</div>';
  }
  const trainView=$('train');if(trainView){
   trainView.classList.toggle('nf-train-no-strength',!scheduledStrength);
@@ -7640,10 +7698,10 @@ function build(){
  $ai('nfAIStatus').textContent=alert?'Hybrid week ready. Higher-fatigue days are flagged for review.':'Hybrid week ready. You can schedule multiple sessions on one day.';
  render();
 }
-function checkPlan(){
- if(!draftAI||draftAI.days.length!==7)return 'Generate a plan first.';
- if(draftAI.days.some((x,i)=>x.date!==dateAt(draftAI.weekStart,i)))return 'Week dates are invalid.';
- for(const d of draftAI.days){
+function checkPlan(candidate=draftAI){
+ if(!candidate||candidate.days.length!==7)return 'Generate a plan first.';
+ if(candidate.days.some((x,i)=>x.date!==dateAt(candidate.weekStart,i)))return 'Week dates are invalid.';
+ for(const d of candidate.days){
   if(!Array.isArray(d.sessions)||d.sessions.length>3)return 'Maximum three sessions per day.';
   const seenTypes=new Set();
   for(const s of d.sessions){
@@ -7825,7 +7883,7 @@ function approve(){
  // Only collapse after a successful local save. Leave the approved week available when reopened.
  const savedLabel=$ai('nfAIApprovedLabel');
  if(savedLabel){savedLabel.textContent='✓ Week of '+new Date(draftAI.weekStart+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'})+' saved to calendar';savedLabel.hidden=false;}
- const planner=$ai('nfAIPlanner');
+ const planner=$ai('legacyWeek');
  if(planner){
   planner.open=false;
   // Avoid leaving the user stranded at the bottom of a very tall collapsed form.
@@ -7905,6 +7963,525 @@ function setup(){
  $ai('nfAINotes').value='Keep Friday for shoulders and arms. Protect recovery before my Saturday ride.';
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup);else setup();
+function weekStudio(){
+ const host=$ai('nfAIPlanner'),ui=document.createElement('dialog');
+ ui.id='weekStudio';ui.setAttribute('aria-labelledby','wsTitle');document.body.append(ui);
+ const short=MON.map(x=>x.slice(0,3)),fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'});
+ const focus=['Strength','Muscle gain','Upper body','Legs','Core','Running','Cycling','Full body','Arms'];
+ const gear=['Bodyweight','Barbell + rack','Bench','Dumbbells','Cables','Ab roller','Pull-up bar','Machines','Bands'];
+ const catalogue=[
+ ['Push Up',0,'upper'],['Bodyweight Squat',0,'legs'],['Reverse Lunge',0,'legs'],['Glute Bridge',0,'legs'],['Reverse Crunch',0,'core'],['Calf Raise',0,'legs'],['Pike Push Up',0,'upper'],['Diamond Push Up',0,'arms'],
+ ['Barbell Squat',1,'legs'],['Barbell Romanian Deadlift',1,'legs'],['Barbell Bench Press',1,'upper',2],['Barbell Overhead Press',1,'upper'],['Barbell Row',1,'upper'],['Barbell Curl',1,'arms'],
+ ['Dumbbell Bench Press',3,'upper',2],['Dumbbell Row',3,'upper'],['Dumbbell Shoulder Press',3,'upper'],['Goblet Squat',3,'legs'],['Dumbbell Romanian Deadlift',3,'legs'],['Dumbbell Curl',3,'arms'],['Hammer Curl',3,'arms'],['Dumbbell Lateral Raise',3,'upper'],
+ ['Lat Pulldown',4,'upper'],['Seated Cable Row',4,'upper'],['Tricep Pushdown',4,'arms'],['Cable Curl',4,'arms'],['Cable Crunch',4,'core'],['Face Pull',4,'upper'],['Pallof Press',4,'core'],
+ ['Ab Roller',5,'core'],['Pull Up',6,'upper'],['Chin Up',6,'upper'],['Leg Press',7,'legs'],['Leg Curl',7,'legs'],['Machine Chest Press',7,'upper'],['Leg Extension',7,'legs'],['Band Row',8,'upper'],['Band Curl',8,'arms'],['Band Squat',8,'legs'],['Band Pallof Press',8,'core']
+ ];
+ let start='',days=[0,1,2,3,4],goals=[0],kit=[0,1,2,3,4,5],duration=40,limits={},notes='',step=0,week=null,day=0,screen='',msg='',serial=0,busy=false,page=0,edit=null,original='',skills=true;
+ const allowed=()=>catalogue.filter(([n,g,_,extra])=>kit.includes(g)&&(extra==null||kit.includes(extra))&&(skills||!required.includes(n)));
+ const goalsKinds=()=>[...(goals.some(i=>i!==5&&i!==6)?['strength']:[]),...(goals.includes(5)?['run']:[]),...(goals.includes(6)?['cycle']:[])];
+ const usual=i=>limits[i]||duration;
+ const names=['Morning','Midday','Evening'],times=['06:30','12:00','18:00'];
+ const period=t=>t<'11:00'?0:t<'16:00'?1:2;
+ const activity=k=>({strength:'Gym',run:'Run',cycle:'Ride'})[k]||k;
+ let slots={},pickDay=0,pickTime=0,pickKind='',pickMin=30,addTime=-1;
+ const fixed=i=>Object.values(slots[i]||{});
+ const pinned=()=>days.flatMap(i=>fixed(i).map(t=>({...t,day:i})));
+ const kinds=()=>[...new Set([...goalsKinds(),...pinned().map(s=>s.kind)])];
+ const cap=i=>fixed(i).reduce((t,s)=>t+s.minutes,0)||usual(i);
+ const freeTime=(row,kind)=>{const p=(kind==='strength'?[0,1,2]:[2,1,0]).find(i=>!row.some(s=>period(s.time)===i));return times[p]||''};
+ function validateSlots(){
+  const missing=kinds().filter(k=>!pinned().some(s=>s.kind===k));
+  const available=days.filter(i=>!fixed(i).length).reduce((t,i)=>t+Math.min(3,Math.floor(usual(i)/10)),0);
+  if(missing.length>available)throw Error('Add a slot for '+missing.map(activity).join(', ')+' or leave a day open for the coach.');
+ }
+ function checkTimes(ds){
+  for(const d of ds){
+   const used=new Set();
+   for(const s of d.sessions){
+    const i=period(s.time);
+    if(used.has(i))throw Error(d.day+' already has a '+names[i].toLowerCase()+' session. Choose another slot.');
+    if(parseTime(s.time)+s.minutes>1440)throw Error('This session extends past midnight.');
+    used.add(i);
+   }
+  }
+ }
+ function scheduleDefaults(){
+  const flex=days.filter(i=>!fixed(i).length),orders={};
+  const missing=kinds().filter(k=>!pinned().some(s=>s.kind===k));
+  flex.forEach(i=>orders[i]=[]);
+  for(const k of missing){
+   const candidates=flex.filter(i=>usual(i)>=(orders[i].length+1)*10);
+   const i=candidates.sort((a,b)=>orders[a].length-orders[b].length||Number(fixed(a-1).length>0)-Number(fixed(b-1).length>0))[0];
+   if(i==null)throw Error('Allow more time or choose another training day.');
+   orders[i].push(k);
+  }
+  flex.forEach((i,j)=>{if(!orders[i].length)orders[i]=[goalsKinds()[j%goalsKinds().length]]});
+  return orders;
+ }
+ const label=k=>({strength:'Strength',run:'Run',cycle:'Ride'})[k]||k;
+ const btn=(a,t,on=null,c='')=>`<button type="button" data-op="${a}" class="${c}" ${on===null?'':'aria-pressed="'+on+'"'}>${t}</button>`;
+ const grid=(a,items,values)=>'<div class="wsGrid">'+items.map((x,i)=>btn(a+i,x,values.includes(i),'tile')).join('')+'</div>';
+ const opts=(items,val)=>items.map(([v,x])=>`<option value="${esc(v)}" ${v==val?'selected':''}>${esc(x)}</option>`).join('');
+ const shortRange=()=>fmt(start)+' – '+fmt(dateAt(start,6));
+ const saved=()=>db.nfAIPlans?.[start];
+ const copy=x=>JSON.parse(JSON.stringify(x));
+ const setsTime=s=>Math.max(10,5+s.exercises.reduce((t,e)=>t+3*e.sets,0));
+ function touched(d){
+  const groups={},kinds=[],legs=[];
+  for(const s of d?.sessions||[]){
+   kinds.push(s.kind);
+   for(const e of s.exercises||[]){
+    const [_,direct=[],assist=[]]=window.nfWeekMuscles(e.name==='Band Curl'?'Bicep Curl':e.name);
+    if(direct.some(m=>['glutes','quads','hamstrings','calves'].includes(m)))legs.push(e.name);
+    for(const m of direct)groups[m]=(groups[m]||0)+Number(e.sets);
+    for(const m of assist)groups[m]=(groups[m]||0)+e.sets/2;
+   }
+  }
+  return {groups,legs:legs.length,run:kinds.includes('run'),ride:kinds.includes('cycle')};
+ }
+ function balance(){
+  const warnings=[],totals={},last=db.nfAIPlans?.[dateAt(start,-7)]?.days?.[6],next=db.nfAIPlans?.[dateAt(start,7)]?.days?.[0];
+  let prev=touched(last);
+  [...week.days,next].forEach((d,i)=>{
+   if(!d)return;
+   const now=touched(d),name=i===7?'Next Mon':short[i],pair=(i?short[i-1]:'Last Sun')+' → '+name;
+   const warn=t=>warnings.push(t);
+   if(now.legs&&(now.run||now.ride))warn(name+' · Cardio and legs share the day. Consider separating them.');
+   if((now.legs&&(prev.run||prev.ride))||(prev.legs&&(now.run||now.ride)))warn(pair+' · '+(prev.legs?'Legs before '+(now.run?'a run':'a ride'):(prev.run?'Run':'Ride')+' before legs')+'. Try an upper-body day between them.');
+   const repeat=Object.keys(now.groups).filter(g=>prev.groups[g]>=2&&now.groups[g]>=2);
+   if(repeat.length)warn(pair+' · Repeated work for '+repeat.join(', ')+'. Consider moving a set or exercise.');
+   if(i<7){
+    const minutes=d.sessions.reduce((t,s)=>t+(s.kind==='strength'?Math.max(s.minutes,setsTime(s)):s.minutes),0);
+    for(const s of d.sessions)if(s.kind==='strength'&&setsTime(s)>s.minutes)warn(name+' · Allow about '+setsTime(s)+' min for your gym session or trim sets.');
+    if(minutes&&!days.includes(i))warn(name+' · Outside your chosen days.');
+    for(const [g,n] of Object.entries(now.groups))totals[g]=(totals[g]||0)+n;
+   }
+   prev=now;
+  });
+  if(week.days.every(d=>d.sessions.length))warnings.push('Seven active days. Consider keeping a recovery day.');
+  const high=Object.keys(totals).filter(g=>totals[g]>18);
+  if(high.length)warnings.push('Review weekly volume for '+high.join(', ')+'. Over 18 weighted sets.');
+  if(week.days.some(d=>d.sessions.some(s=>s.kind==='strength'))&& !Object.keys(totals).length)warnings.push('No recognised strength exercises to assess.');
+  if(!week.days.some(d=>d.sessions.length))warnings.push('No sessions planned.');
+  return {warnings,totals};
+ }
+ let useLog=true,useRing=false;
+ function historySummary(){
+  const now=today(),end=start>now?now:dateAt(start,-1),from=dateAt(end,-27);
+  const valid=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&d>=from&&d<=end&&dateAt(d,0)===d;
+  const num=(x,a,b)=>((typeof x==='number'||typeof x==='string'&&x.trim())&&Number.isFinite(+x)&&+x>=a&&+x<=b)?+x:null;
+  const round=x=>Math.round(10*x)/10;
+  const info={from,through:end,asOf:now};
+  if(useLog){
+   const weeks=Array.from({length:4},(_,i)=>({from:dateAt(from,7*i),through:dateAt(from,7*i+6),sets:0,run:[],cycle:[]}));
+   const lastMonday=dateAt(monday(dateAt(end,1)),-7);
+   const prev={from:lastMonday,through:dateAt(lastMonday,6),sets:{}},recent={},lifts=new Map(),trained=new Set(),seen=new Set();
+   const names=new Map(allowed().map(([n])=>[n.toLowerCase(),n]));
+   const add=(row,m,x)=>{row[m]=(row[m]||0)+x};
+   const loads=(row,direct,assist)=>{direct.forEach(m=>add(row,m,1));assist.forEach(m=>add(row,m,.5))};
+   for(const w of db.workouts||[]){
+    if(!valid(w?.date)||!Array.isArray(w.sets))continue;
+    const weekRow=weeks.find(r=>w.date<=r.through);
+    for(const a of w.sets){
+     const kg=num(a?.kg,0,500),reps=num(a?.reps,1,200),raw=String(a?.exercise||'').trim();
+     if(!raw||kg===null||reps===null||!Number.isInteger(reps))continue;
+     if(w.sessionId&&a.set!=null){
+      const k=JSON.stringify([w.date,w.sessionId,raw,a.set]);if(seen.has(k))continue;seen.add(k);
+     }
+     const [,direct=[],assist=[]]=window.nfWeekMuscles(raw==='Band Curl'?'Bicep Curl':raw);
+     if(w.date>=prev.from&&w.date<=prev.through)loads(prev.sets,direct,assist);
+     if(w.date>=dateAt(end,-6))loads(recent,direct,assist);
+     trained.add(w.date);weekRow.sets++;
+     const name=names.get(raw.toLowerCase());if(!name)continue;
+     if(!lifts.has(name))lifts.set(name,new Map());
+     const map=lifts.get(name),row=map.get(w.date)||{date:w.date,sets:0,kg,reps};
+     row.sets++;
+     if(kg>row.kg||kg===row.kg&&reps>row.reps){row.kg=kg;row.reps=reps}
+     map.set(w.date,row);
+    }
+   }
+   const cardioIDs=new Set();
+   for(const c of db.cardio||[]){
+    if(!valid(c?.date)||!['run','cycle'].includes(c.type))continue;
+    const minutes=num(c.minutes,.01,1440),km=num(c.distance,.01,1500);
+    if(minutes===null&&km===null)continue;
+    const id=c.stravaId?'s'+c.stravaId:c.ouraId?'o'+c.ouraId:c.id;
+    if(id&&cardioIDs.has(id))continue;if(id)cardioIDs.add(id);
+    weeks.find(r=>c.date<=r.through)[c.type].push({minutes,km,date:c.date});
+   }
+   for(const w of weeks)for(const k of ['run','cycle']){
+    const a=w[k],total=key=>a.every(x=>x[key]!=null)?round(a.reduce((t,x)=>t+x[key],0)):null;
+    if(!a.length){delete w[k];continue}
+    w[k]={sessions:a.length,minutes:total('minutes'),km:total('km'),last:a.map(x=>x.date).sort().at(-1)};
+   }
+   const progress=[...lifts].map(([name,map])=>({name,days:[...map.values()].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3)})).sort((a,b)=>b.days[0].date.localeCompare(a.days[0].date)).slice(0,14);
+   const log={strengthDays:trained.size,weeks,lastFullWeek:prev,last7WeightedSets:recent,progress};
+   if(!db.ghostLearningPaused){
+    const grouped=new Map();
+    for(const g of window.nfWeekOutcomes?.()||[]){
+     if(!valid(g.date)||!g.valid||!names.has(g.name.toLowerCase()))continue;
+     const name=names.get(g.name.toLowerCase()),v=grouped.get(name)||{name,compared:0,met:0,lastThree:[]};
+     v.compared++;v.met+=Number(g.met);if(v.lastThree.length<3)v.lastThree.push(g.met?'met':'miss');
+     grouped.set(name,v);
+    }
+    if(grouped.size)log.ghost=[...grouped.values()].slice(0,14);
+   }
+   if(trained.size||weeks.some(w=>w.run||w.cycle))info.training=log;
+  }
+  if(useRing){
+   const rows=Object.values(db.ouraRecovery||{}).filter(r=>valid(r?.date)&&r.date>=dateAt(end,-13)).sort((a,b)=>b.date.localeCompare(a.date));
+   const recovery={};
+   for(const [key,min,max] of [['readiness',0,100],['sleepHours',0,24],['hrv',5,250],['restingHR',25,180]]){
+    const observations=rows.filter(r=>num(r[key],min,max)!=null);
+    if(!observations.length)continue;
+    const most=observations[0],last=observations.filter(x=>x.date>=dateAt(end,-6)),prior=observations.filter(x=>x.date<dateAt(end,-6));
+    const mean=xs=>xs.length?round(xs.reduce((t,x)=>t+Number(x[key]),0)/xs.length):null;
+    recovery[key]={date:most.date,value:round(+most[key]),last7:mean(last),days:last.length,previous7:mean(prior),previousDays:prior.length,nearPlan:most.date>=dateAt(start,-2)&&most.date>=dateAt(now,-2)};
+   }
+   if(Object.keys(recovery).length)info.oura=recovery;
+  }
+  return info;
+ }
+ function historyLabel(h){
+  const a=h.training,r=h.oura;
+  if(!useLog&&!useRing)return 'History off';
+  const parts=[];
+  if(useLog){
+   if(a){
+    const count=k=>a.weeks.reduce((n,w)=>n+(w[k]?.sessions||0),0);
+    parts.push(a.strengthDays+' gym days',count('run')+' runs',count('cycle')+' rides');
+   }else parts.push('No training logs');
+  }
+  if(useRing)parts.push(r?'Oura included':'No Oura data');
+  return parts.join(' · ');
+ }
+ function historyCards(h){
+  const t=h.training,o=h.oura,out=[];
+  if(useLog){
+   if(!t)out.push('No saved workouts or cardio in this period.');
+   else{
+    const show=sets=>Object.entries(sets).sort((a,b)=>b[1]-a[1]).map(([m,x])=>m+' '+x).join(', ')||'No matched sets';
+    out.push('Weighted sets · '+fmt(t.lastFullWeek.from)+' – '+fmt(t.lastFullWeek.through)+' · '+show(t.lastFullWeek.sets),'Last 7 days · '+show(t.last7WeightedSets));
+    for(const w of [...t.weeks].reverse()){
+     const desc=k=>w[k]?[' · '+activity(k)+' × '+w[k].sessions,w[k].minutes!=null?w[k].minutes+' min':'',w[k].km!=null?w[k].km+' km':''].filter(Boolean).join(' '):'';
+     out.push(fmt(w.from)+' – '+fmt(w.through)+' · '+w.sets+' logged sets'+desc('run')+desc('cycle'));
+    }
+    out.push(db.ghostLearningPaused?'Ghost learning paused.':t.ghost?'Ghost targets · '+t.ghost.reduce((n,x)=>n+x.met,0)+' of '+t.ghost.reduce((n,x)=>n+x.compared,0)+' complete comparisons met.':'No complete ghost comparisons yet.');
+    for(const x of t.progress){
+     const g=t.ghost?.find(v=>v.name===x.name);
+     out.push(x.name+' · '+x.days.map(d=>fmt(d.date)+' '+d.kg+' kg × '+d.reps).join(' · ')+(g?' · Targets met '+g.met+'/'+g.compared:''));
+    }
+   }
+  }
+  if(useRing){
+   if(!o)out.push('No Oura readings from the last 14 days.');
+   else for(const [key,x] of Object.entries(o))out.unshift(({readiness:'Readiness',sleepHours:'Sleep (h)',hrv:'HRV (ms)',restingHR:'Resting pulse (bpm)'})[key]+' · '+fmt(x.date)+' · '+x.value+' · 7-day average '+(x.last7??'—')+' · Prior '+(x.previous7??'—')+(x.nearPlan?'':' · Historical only'));
+  }
+  return out.length?out:['History is off. The coach will use your selections and written request.'];
+ }
+
+ function offline(h=historySummary()){
+  const past=h.training;
+  const familiar=new Set(past?.progress.map(x=>x.name)||[]);
+  const hold=new Set((past?.ghost||[]).filter(g=>g.lastThree.filter(x=>x==='miss').length>=2).map(g=>g.name));
+  const order=kinds(),sessions=[],pool=allowed().slice().sort((a,b)=>Number(familiar.has(b[0]))-Number(familiar.has(a[0]))||Number(!a[1])-Number(!b[1]));
+  const orders=scheduleDefaults();let lift=0;
+  for(const [j,i] of days.entries()){
+   const cardio=order.filter(k=>k!=='strength');
+   const types=fixed(i).length?fixed(i).map(t=>t.kind):orders[i];
+   for(const kind of types){
+    const minutes=fixed(i).find(t=>t.kind===kind)?.minutes||Math.floor(cap(i)/types.length);
+    const exercises=[];
+    if(kind==='strength'){
+     const targets=goals.map(g=>({2:'upper',3:'legs',4:'core',8:'arms'})[g]).filter(Boolean);
+     const region=targets.length?targets[lift%targets.length]:types.length>1||cardio.length&&j&&sessions.some(s=>s.day===i-1&&s.kind!=='strength')?'upper':lift%2?'legs':'upper';
+     const choices=pool.filter(x=>x[2]===region);
+     const sorted=[...choices.slice(lift%Math.max(1,choices.length)),...choices.slice(0,lift%Math.max(1,choices.length)),...pool.filter(x=>x[2]!==region)];
+     let sets=Math.floor((minutes-5)/3);
+     for(const [name] of sorted.slice(0,6)){if(!sets)break;exercises.push({name,sets:Math.min(hold.has(name)?2:3,sets),reps:goals.includes(1)?10:8});sets-=exercises.at(-1).sets}
+     lift++;
+    }
+    sessions.push({day:i,kind,title:label(kind),minutes,intensity:'easy',exercises});
+   }
+  }
+  return {sessions,note:(past?'Offline draft prioritises familiar exercises where available and limits sets after repeated missed ghost targets. ':'Offline draft based on your selections. ')+'No AI request was sent. Written instructions and Oura were not used.'};
+ }
+ function assemble(data){
+  const err=()=>{throw Error('The plan missed a day, time or equipment constraint. Try again or use the offline draft.')};
+  const w={weekStart:start,approved:false,createdAt:new Date().toISOString(),coachNote:String(data?.note||'').slice(0,350),prefs:{weekStart:start,goal:'balanced',includeSkillTree:skills,strengthMinutes:duration,studio:copy({days,goals,kit,duration,limits,skills,slots})},days:MON.map((day,i)=>({day,date:dateAt(start,i),sessions:[]}))};
+  if(!Array.isArray(data?.sessions))err();
+  for(const s of [...data.sessions].sort((a,b)=>['strength','run','cycle'].indexOf(a?.kind)-['strength','run','cycle'].indexOf(b?.kind))){
+   if(!s||!days.includes(s.day)||!kinds().includes(s.kind)||!Number.isInteger(s.minutes)||s.minutes<10||!Array.isArray(s.exercises))err();
+   const row=w.days[s.day].sessions;
+   const pin=fixed(s.day).find(x=>x.kind===s.kind);
+   if(fixed(s.day).length&&(!pin||pin.minutes!==s.minutes))err();
+   if(row.some(r=>r.kind===s.kind)||row.reduce((t,r)=>t+r.minutes,s.minutes)>cap(s.day))err();
+   const strength=s.kind==='strength';
+   if(strength!==!!s.exercises.length||s.exercises.length>6||new Set(s.exercises.map(e=>e.name)).size!==s.exercises.length)err();
+   const ex=s.exercises.map(e=>{
+    if(!allowed().some(x=>x[0]===e.name)||!Number.isInteger(e.sets)||e.sets<1||e.sets>4||!Number.isInteger(e.reps)||e.reps<4||e.reps>20)err();
+    return plannedExercise(e.name,e.sets,e.reps);
+   });
+   const session=makeSession(s.kind,String(s.title||label(s.kind)).slice(0,46),s.minutes,pin?.time||freeTime(row,s.kind),ex);
+   session.intensity=['easy','moderate','hard'].includes(s.intensity)?s.intensity:'easy';
+   if(strength&&setsTime(session)>s.minutes)err();
+   if(!strength)session.notes=session.intensity+' effort';
+   row.push(session);
+  }
+  if(days.some(i=>!w.days[i].sessions.length)||kinds().some(k=>!data.sessions.some(s=>s.kind===k)))err();
+  if(pinned().some(p=>!w.days[p.day].sessions.some(s=>s.kind===p.kind&&s.time===p.time)))err();
+  for(const d of w.days){d.sessions.sort((a,b)=>a.time.localeCompare(b.time));primaryDay(d)}
+  checkTimes(w.days);return w;
+ }
+ async function generate(local){
+  if(busy)return;
+  if(week&&!confirm('Replace this draft with a new one? Your saved calendar stays unchanged.'))return;
+  const id=++serial;
+  try{
+   original=JSON.stringify(saved()||null);
+   validateSlots();
+   if(kinds().length>days.reduce((n,i)=>n+Math.floor(cap(i)/10),0))throw Error('Choose more time or another training day.');
+   if(kinds().includes('strength')&&!allowed().length)throw Error('Choose equipment that supports strength exercises.');
+   let data;
+   const context=historySummary();
+   if(local)data=offline(context);
+   else{
+    const ctx=window.nfSocialCloudContext?.();
+    if(!ctx?.user||!ctx.client)throw Error('Sign in to use AI or choose an offline draft.');
+    busy=true;draw();
+    const body={weekStart:start,days,lockedSessions:pinned(),focus:goals.map(i=>focus[i]),kinds:kinds(),limits:Object.fromEntries(days.map(i=>[i,cap(i)])),equipment:kit.map(i=>gear[i]),allowed:allowed().map(x=>x[0]),description:notes,...(context.training||context.oura?{history:context}:{})};
+    const {data:result,error}=await ctx.client.functions.invoke('ascension-build-week',{body});
+    if(id!==serial)return;
+    if(error){const problem=await explainFunctionError(error);throw problem.message.startsWith('HTTP 404')?Error('The new week generator is not deployed yet. Use an offline draft for now.'):problem}
+    data=result;
+   }
+   week=assemble(data);day=days[0];step=6;screen='';page=0;
+  }catch(e){if(id===serial)msg=String(e.message).slice(0,170)}
+  finally{if(id===serial){busy=false;draw()}}
+ }
+ const sizes=[20,30,40,45,60,75,90,120,150];
+ const title=['When can you train?','What’s your focus?','How much time?','When will you train?','What’s available?','Brief your coach','Review your week'];
+ const tip=['Pick the days you can commit to.','Choose one or more. Include any cardio you want scheduled.','Set your usual session length. You can give each run or ride its own time.','Tap a slot to plan it. Leave a whole day blank for the coach to arrange.','Tick the equipment you can use this week.','Add specific requests or leave this blank.','Tap a day, then an exercise to move or edit it.'];
+ const tabs=()=>'<div class="wsTabs">'+week.days.map((d,i)=>btn('view'+i,short[i]+'<b>'+d.date.slice(-2)+'</b><small>'+ (d.sessions.map(s=>({strength:'S',run:'R',cycle:'C'})[s.kind]||'•').join('')||'–')+'</small>',day===i)).join('')+'</div>';
+ function rows(){
+  const result=[];
+  week.days[day].sessions.forEach((s,j)=>{
+   result.push([j,-1,s.title,s.minutes+' min · '+s.time]);
+   s.exercises.forEach((e,k)=>result.push([j,k,e.name,e.sets+' × '+e.reps]));
+  });return result;
+ }
+ function draw(){
+  let h=title[step],desc=tip[step],body='',foot='',status='';
+  const next=btn('next','Continue  ›',null,'main'),back=btn('back','‹ Back');
+  const nav=btn('return','‹ Review');
+  const pages=(a,render,n=5)=>{
+   const max=Math.max(0,Math.ceil(a.length/n)-1);page=Math.min(max,Math.max(0,page));
+   return a.slice(page*n,page*n+n).map(render).join('')+(max?'<div class="wsLine">'+btn('less','‹ Previous')+'<small>'+(page+1)+' / '+(max+1)+'</small>'+btn('more','More ›')+'</div>':'');
+  };
+  if(screen==='history'){
+   const hst=historySummary();
+   h='Training history';desc=fmt(hst.from)+' – '+fmt(hst.through)+' · Saved records only. Missing logs are unknown.';
+   body=btn('useLog','Training and ghost targets '+(useLog?'✓':'＋'),useLog,'toggle')+btn('useRing','Oura recovery and sleep '+(useRing?'✓':'＋'),useRing,'toggle')+'<small>Build with AI shares enabled summaries with OpenAI. Top sets are shown newest first. Oura includes up to 14 days.</small>'+pages(historyCards(hst),x=>'<div class="wsBox">'+esc(x)+'</div>',ui.clientHeight<710?1:2);
+   foot=btn('return','Done',null,'main');
+  }else if(screen==='slot'){
+   h=short[pickDay]+' · '+names[pickTime];desc='Starts at '+times[pickTime]+'. You can fine-tune the start time in review.';
+   body='<div class="wsGrid">'+['strength','run','cycle'].map(k=>btn('choose'+k,activity(k),k===pickKind,'tile')).join('')+'</div><label>Session length<select id="slotLength">'+opts([15,...sizes].map(v=>[v,v+' min']),pickMin)+'</select></label>';
+   if(pickTime===2&&pickKind!=='strength'&&!slots[pickDay]?.[0]&&!fixed(pickDay).some(t=>t.kind==='strength'))body+=btn('pair','＋ Include morning gym · '+usual(pickDay)+' min',null,'wsBox');
+   if(slots[pickDay]?.[pickTime])body+=btn('empty','Clear this slot',null,'danger');
+   foot=btn('dismiss','Cancel')+btn('pin','Set session',null,'main');
+  }else if(screen==='time'){
+   h='Usual session length';desc='Change any day that needs more or less time.';
+   body=pages(days,i=>'<label class="wsLine">'+MON[i]+'<select data-limit="'+i+'">'+opts(sizes.map(n=>[n,n+' min']),usual(i))+'</select></label>',ui.clientHeight<680?4:7);
+   foot=btn('return','Done',null,'main');
+  }else if(screen==='balance'){
+   const {warnings,totals}=balance();h='Weekly balance';desc='These are planning cues, not a diagnosis. Direct sets count once and assisting sets count half.';
+   body=pages([...warnings,...Object.entries(totals).map(([g,n])=>g+' · '+n+' weighted sets')],x=>'<p class="wsBox">'+esc(x)+'</p>',4)||'No strength sets.';
+   foot=nav;
+  }else if(screen==='save'){
+   h=saved()?'Replace this week?':'Save to calendar?';desc=shortRange();
+   body='<p class="wsBox">'+week.days.filter(d=>d.sessions.length).length+' training days · '+week.days.reduce((n,d)=>n+d.sessions.length,0)+' sessions</p><p>'+ (saved()?'The approved schedule for these dates will be replaced. ':'')+'Completed workouts stay in your log.</p>'+ (balance().warnings.length?btn('balance','Review '+balance().warnings.length+' planning cues ›'):'');
+   foot=nav+btn('commit','Confirm save',null,'main');
+  }else if(screen==='edit'){
+   const {j,k}=edit,s=week.days[day].sessions[j],e=s.exercises[k];h=e?'Edit exercise':'Edit session';desc=e?.name||s.title;
+   body='<label>Move to<select id="wsDest">'+opts(MON.map((x,i)=>[i,x+' · '+fmt(dateAt(start,i))]),day)+'</select></label>';
+   if(e){
+    const nums=(n,v)=>opts(Array.from({length:n},(_,i)=>[i+1,i+1]),v);
+    body+='<div class="wsLine"><label>Sets<select id="wsSets">'+nums(6,e.sets)+'</select></label><label>Reps<select id="wsReps">'+nums(30,e.reps)+'</select></label></div><label>Position in session<select id="wsOrder">'+nums(s.exercises.length,k+1)+'</select></label>';
+   }else body+='<div class="wsGrid">'+names.map((x,i)=>btn('preset'+i,x,period(s.time)===i,'slotMini')).join('')+'</div><label>Start time<input type="time" id="wsTime" value="'+esc(s.time)+'"></label><label>Minutes<input id="wsMin" type="number" inputmode="numeric" min="10" max="300" value="'+s.minutes+'"></label>';
+   body+=btn('remove',e?'Remove exercise':'Remove session',null,'danger');foot=nav+btn('apply','Apply changes',null,'main');
+  }else if(screen==='remove'){
+   h='Remove from draft?';desc='Your saved calendar will stay unchanged until you approve this draft.';foot=nav+btn('delete','Remove',null,'danger');
+  }else if(screen==='add'){
+   h='Add to '+short[day];desc='Run or ride after the gym, or add an exercise to your strength session.';
+   body='<label>Activity<select id="wsAddition">'+opts([['run','Run'],['cycle','Ride'],...allowed().map(([n])=>[n,n])],goals.includes(6)&&!goals.includes(5)?'cycle':'run')+'</select></label><label>Time slot<select id="wsSlot">'+opts(names.map((x,i)=>[i,x+' · '+times[i]]),addTime<0?2:addTime)+'</select></label><label>Cardio duration<select id="wsLength">'+opts([15,...sizes].map(x=>[x,x+' min']),30)+'</select></label><small>Extra lifts join the existing gym session when there is one.</small>';foot=nav+btn('insert','Add',null,'main');
+  }else if(busy){
+   h='Building your week…';desc='Matching your available days, equipment and priorities.';body='<div class="wsBox">Your calendar stays unchanged until you approve.</div>';foot=btn('cancel','Cancel');
+  }else if(step===6){
+   const {warnings}=balance(),r=rows();
+   h=shortRange();desc='S · Strength　 R · Run　 C · Cycle';
+   body=tabs()+'<div class="wsGrid">'+names.map((x,p)=>{const j=week.days[day].sessions.findIndex(s=>period(s.time)===p),s=week.days[day].sessions[j];return btn(s?'edit'+j+'_-1':'quick'+p,x+'<small>'+(s?activity(s.kind)+' '+s.time:'＋ Add')+'</small>',!!s,'slotMini')}).join('')+'</div><div class="wsLine"><strong>'+MON[day]+' · '+week.days[day].sessions.reduce((a,s)=>a+s.minutes,0)+' min</strong>'+btn('add','＋ Add')+'</div>';
+   body+=r.length?pages(r,([j,k,t,v])=>btn('edit'+j+'_'+k,'<span>'+esc(t)+'</span><small>'+esc(v)+' ›</small>',null,'wsRow '+(k<0?'session':'')),ui.clientHeight<660?2:ui.clientHeight<756?3:4):'<p class="wsBox">Rest day</p>';
+   status=btn('balance',warnings.length?'Review '+warnings.length+' · '+esc(warnings[0]):'✓ Balanced spacing · View workload ›',null,'wsBalance '+(warnings.length?'warn':''));
+   foot=btn('back','‹ Brief')+btn('note','Coach')+btn('save','Save week',null,'main');
+  }else{
+   foot=(step?back:'')+(step===5?btn('build','✦ Build with AI',null,'main'):next);
+   if(step===0){
+    body='<div class="wsLine">'+btn('prevWeek','‹')+'<strong>'+shortRange()+'</strong>'+btn('nextWeek','›')+'</div>'+grid('day',short.map((x,i)=>x+'<b>'+fmt(dateAt(start,i))+'</b>'),days)+
+    '<div class="wsLine">'+btn('weekday','Weekdays')+btn('clear','Clear')+'</div>'+(saved()?btn('load','Edit approved week ›',null,'wsBox'):'');
+   }
+   if(step===1)body=grid('goal',focus,goals);
+   if(step===2)body=grid('size',sizes.map(x=>x+' min'),[sizes.indexOf(duration)])+btn('time','Customise individual days  ›',null,'wsBox');
+   if(step===3){
+    body='<div class="slotLine"><small>Day</small>'+names.map((x,i)=>'<small>'+x+'<br>'+times[i]+'</small>').join('')+'</div>'+pages(days,i=>'<div class="slotLine"><strong>'+short[i]+'</strong>'+names.map((x,p)=>{const t=slots[i]?.[p];return btn('pick'+i+'_'+p,t?activity(t.kind)+'<small>'+t.minutes+'m</small>':'＋',!!t)}).join('')+'</div>',ui.clientHeight<675?4:7);
+   }
+   if(step===4)body=grid('gear',gear,kit)+btn('home','Use home gym preset',null,'wsBox')+btn('skills','Allow Skill Tree lifts',skills,'toggle');
+   if(step===5)body='<div class="wsBox">'+days.map(i=>short[i]+' '+(fixed(i).length?fixed(i).map(t=>activity(t.kind)+' '+t.time).join(' + '):usual(i)+'m')).join(' · ')+'<br>'+goals.map(i=>focus[i]).join(' · ')+'<br>'+kit.map(i=>gear[i]).join(' · ')+'</div><textarea id="wsNotes" maxlength="600" rows="3" aria-label="Training preferences" placeholder="Saturday ride, easy run on Tuesday. Keep legs away from both. Prioritise chest.">'+esc(notes)+'</textarea>'+btn('history','History · '+esc(historyLabel(historySummary()))+' ›',null,'wsBox')+'<small>Build with AI sends your choices, note and enabled summaries to OpenAI. Tap History to review or include Oura.</small>'+btn('local','Create offline draft',null,'wsBox')+(week?btn('resume','Return to current draft ›'):'');
+  }
+  if(screen==='note'){h='Coach’s note';desc='From the original draft, before manual edits.';body='<p class="wsBox">'+esc(week.coachNote||'No note for this week.')+'</p>';foot=nav;status=''}
+  ui.innerHTML='<div class="wsFrame"><header><div class="wsLine"><strong>WEEKLY COACH　/　'+(step===6?'REVIEW':(step+1)+' OF 6')+'</strong>'+btn('close','Close ×')+'</div><div class="wsSteps">'+Array.from({length:6},(_,i)=>'<i class="'+(step>=i?'lit':'')+'"></i>').join('')+'</div><h2 id="wsTitle" tabindex="-1">'+esc(h)+'</h2><small>'+esc(desc)+'</small></header><section>'+body+'</section><footer>'+(msg?'<div role="alert">'+esc(msg)+'</div>':'')+status+'<div class="wsLine">'+foot+'</div></footer></div>';
+ }
+ function mutate(op){
+  const ds=copy(week.days),src=ds[day].sessions;
+  let dest=day;
+  function add(k,e){
+   const dst=ds[dest].sessions;
+   let t=dst.find(s=>s.kind===k);
+   if(t&&!e)throw Error('This day already has that session. Move it to another day.');
+   if(!t){
+    const time=op==='insert'?times[+$ai('wsSlot').value]||freeTime(dst,k):freeTime(dst,k);
+    if(!time)throw Error('All three slots are full.');
+    t=makeSession(k,label(k),e?usual(dest):Number($ai('wsLength').value)||30,time);dst.push(t)
+   }
+   if(e){
+    if(t.exercises.some(x=>x.name===e.name)||t.exercises.length>=15)throw Error('That exercise is already there or the session is full.');
+    t.exercises.push(e);t.title='Strength';t.minutes=setsTime(t);
+   }
+  }
+  if(op==='insert'){
+   const v=$ai('wsAddition').value;
+   if(['run','cycle'].includes(v))add(v);else add('strength',plannedExercise(v,3,8));
+  }else{
+   const {j,k}=edit,s=src[j];
+   if(op==='apply')dest=+$ai('wsDest').value;
+   if(k<0){
+    src.splice(j,1);
+    if(op==='apply'){
+     s.minutes=+$ai('wsMin').value;s.time=$ai('wsTime').value;
+     if(!Number.isInteger(s.minutes)||s.minutes<10||s.minutes>300||parseTime(s.time)===null)throw Error('Choose a time and 10–300 minutes.');
+     if(ds[dest].sessions.some(x=>x.kind===s.kind))throw Error('That session type is already there. Move individual exercises instead.');
+     ds[dest].sessions.push(s);
+    }
+   }else{
+    const [e]=s.exercises.splice(k,1);
+    if(op==='apply'){
+     e.sets=e.baseSets=+$ai('wsSets').value;e.reps=+$ai('wsReps').value;e.userEdited=true;
+     if(day===dest)s.exercises.splice(+$ai('wsOrder').value-1,0,e);else add('strength',e);
+    }
+    if(!s.exercises.length)src.splice(j,1);else {if(dest!==day||op==='delete')s.title='Strength';s.minutes=setsTime(s)}
+   }
+  }
+  for(const d of ds){d.sessions.sort((a,b)=>a.time.localeCompare(b.time));primaryDay(d)}
+  checkTimes(ds);const issue=checkPlan({...week,days:ds});if(issue)throw Error(issue);
+  week.days=ds;day=dest;screen='';page=0;
+ }
+ function commit(){
+  if(!week.days.some(d=>d.sessions.length))throw Error('Add a session before saving.');
+  const issue=checkPlan(week);if(issue)throw Error(issue);
+  if(JSON.stringify(saved()||null)!==original)throw Error('The saved week changed. Reopen the approved week to avoid overwriting it.');
+  const before=saved();db.nfAIPlans??={};
+  const approved=copy({...week,approved:true,approvedAt:new Date().toISOString()});
+  db.nfAIPlans[start]=approved;
+  try{save()}catch(e){if(before)db.nfAIPlans[start]=before;else delete db.nfAIPlans[start];throw Error('Could not save. Check storage and retry.')}
+  original=JSON.stringify(approved);
+  const badge=$ai('nfAIApprovedLabel');badge.hidden=false;badge.textContent='✓ '+shortRange()+' saved';
+  ui.close();host.open=false;step=0;screen='';week=null;
+  renderTrain();if(typeof renderCalendar==='function')renderCalendar();
+  window.dispatchEvent(new Event('nf:approved-week-changed'));
+ }
+ ui.oninput=e=>{if(e.target.id==='slotLength')pickMin=+e.target.value;if(e.target.id==='wsNotes')notes=e.target.value;if(e.target.dataset.limit!=null)limits[e.target.dataset.limit]=+e.target.value};
+ ui.onclick=e=>{
+  const b=e.target.closest('[data-op]');if(!b)return;
+  const op=b.dataset.op,n=Number(op.match(/\d+$/)?.[0]);msg='';
+  const toggle=a=>a.includes(n)?a.filter(i=>i!==n):[...a,n].sort((a,b)=>a-b);
+  try{
+   if(op==='close'){ui.close();return}
+   if(op==='cancel'){busy=false;serial++}
+   if(op.startsWith('pick')){
+    [pickDay,pickTime]=op.slice(4).split('_').map(Number);
+    const old=slots[pickDay]?.[pickTime];
+    pickKind=old?.kind||((pickTime===2||fixed(pickDay).some(x=>x.kind==='strength'))?(goals.includes(6)&&!goals.includes(5)?'cycle':'run'):'strength');
+    pickMin=old?.minutes||(pickKind==='strength'?usual(pickDay):30);
+    screen='slot';
+   }
+   if(op.startsWith('choose')){pickKind=op.slice(6);pickMin=pickKind==='strength'?usual(pickDay):30}
+   if(op==='dismiss')screen='';
+   if(op==='empty'){delete slots[pickDay][pickTime];screen=''}
+   if(op==='pin'||op==='pair'){
+    const row={...slots[pickDay]};
+    row[pickTime]={kind:pickKind,time:times[pickTime],minutes:pickMin};
+    if(op==='pair')row[0]={kind:'strength',time:times[0],minutes:usual(pickDay)};
+    if(new Set(Object.values(row).map(t=>t.kind)).size!==Object.keys(row).length)throw Error('This activity already has a slot. Clear it before moving it.');
+    slots[pickDay]=row;screen='';
+   }
+   if(op==='history'){screen='history';page=0}
+   if(op==='useLog'){useLog=!useLog;page=0}
+   if(op==='useRing'){useRing=!useRing;page=0}
+   if(op==='next'){
+    if(step===3)validateSlots();
+    if(!days.length)throw Error('Select at least one day.');
+    if(step===1&&!goals.length)throw Error('Pick a focus.');
+    if(step===4&&kinds().includes('strength')&&!allowed().length)throw Error('Choose suitable equipment or Bodyweight.');
+    step++;page=0;
+   }
+   if(op==='back'){step--;page=0}
+   if(op==='prevWeek'||op==='nextWeek'){if(week&&!confirm('Discard your unsaved draft and switch weeks?'))return;start=dateAt(start,op==='prevWeek'?-7:7);week=null}
+   if(op==='weekday')days=[0,1,2,3,4];
+   if(op==='clear'){days=[];slots={}}
+   if(op.startsWith('day'))days=toggle(days);
+   if(op.startsWith('goal'))goals=toggle(goals);
+   if(op.startsWith('gear'))kit=toggle(kit);
+   if(op.startsWith('size')){duration=sizes[n];limits={}}
+   if(op==='home')kit=[0,1,2,3,4,5];
+   if(op==='skills')skills=!skills;
+   if(op.startsWith('quick')){addTime=n;screen='add';page=0}
+   if(op==='add')addTime=period(freeTime(week.days[day].sessions,'run')||'18:00');
+   if(['time','add','balance','note','save','remove'].includes(op)){screen=op;page=0}
+   if(op==='return'){screen='';page=0}
+   if(op==='build'||op==='local'){generate(op==='local');return}
+   if(op==='resume')step=6;
+   if(op==='load'){
+    if(week&&!confirm('Reload the saved week and discard your draft?'))return;
+    original=JSON.stringify(saved());week=copy(saved());
+    const pref=week.prefs?.studio;
+    days=pref?.days||week.days.flatMap((d,i)=>d.sessions?.length?[i]:[]);
+    goals=pref?.goals||[0];duration=pref?.duration||week.prefs?.strengthMinutes||40;limits=pref?.limits||{};kit=pref?.kit||[0,1,2,3,4,5];skills=pref?.skills??true;slots=copy(pref?.slots||{});
+    for(const d of week.days){d.sessions=normalizeSavedSessions(d);for(const s of d.sessions)s.exercises??=[]}
+    day=days[0]??0;step=6;page=0;
+   }
+   if(op.startsWith('view')){day=n;page=0}
+   if(op==='less')page--;if(op==='more')page++;
+   if(op.startsWith('preset')){
+    $ai('wsTime').value=times[n];
+    ui.querySelectorAll('[data-op^="preset"]').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===n)));return;
+   }
+   if(op.startsWith('edit')){const [j,k]=op.slice(4).split('_').map(Number);edit={j,k};screen='edit'}
+   if(['apply','delete','insert'].includes(op))mutate(op);
+   if(op==='commit'){commit();return}
+  }catch(err){msg=err.message}
+  draw();
+ };
+ ui.onclose=()=>{busy=false;serial++;msg='';screen=''};
+ function open(){
+  if(ui.open)return;
+  useRing=false;
+  if(!start||(!week&&start<monday(today())))start=dateAt(monday(today()),7);
+  ui.showModal();draw();$ai('wsTitle').focus();
+ }
+ host.addEventListener('toggle',()=>{if(host.open){host.open=false;open()}});
+ host.querySelector('summary').addEventListener('click',e=>{e.preventDefault();open()});
+}
+weekStudio();
+
 window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
 
 })();
@@ -8264,6 +8841,7 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   const key=String(label||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
   return musclePatterns.find(([pattern])=>pattern.test(key))||[];
  }
+ window.nfWeekMuscles=musclesFor;
  function muscleWork(day){
   const totals={},end=Date.parse(day+'T12:00:00Z');
   for(const w of db.workouts||[]){
@@ -8460,6 +9038,7 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
    }
    return out.sort((a,b)=>b.date.localeCompare(a.date));
  }
+ window.nfWeekOutcomes=outcomes;
  function learn(c,t,opt,history,signals){
    const base={...t,signals,original:t.kg,originalDecision:t.decision};
    if(!c.isToday||!opt||!t.kg||db.ghostLearningPaused===true)return base;
