@@ -2508,6 +2508,40 @@ body:is([data-nf-theme=forest],[data-nf-theme=blush],[data-nf-theme=lavender]) #
 #ghostHistory p,#train .ghostWhy p{color:var(--nf-soft-ink,inherit);margin:5px 0 10px;font-size:12px;line-height:1.5}
 #train .ghostWhy{font-size:12px;color:var(--nf-main,var(--nf-accent));margin:0;max-width:100%}
 #train .ghostWhy summary{min-height:36px;justify-content:flex-start}
+#train .ec-tabs{display:flex;align-items:stretch;gap:2px;margin:12px 0 15px;padding:3px;border:1px solid var(--nf-edge,#35485e);border-radius:14px;background:#829bbc0c}
+#train .ec-tabs button[data-view]{flex:1 1 auto;width:auto;min-width:0;min-height:39px;padding:5px 2px;border:0!important;border-radius:11px;white-space:normal;line-height:1.2;font:600 clamp(10px,2.78vw,13px) system-ui;letter-spacing:0;color:inherit!important;background:transparent!important;box-shadow:none!important;margin:0}
+#train .ec-tabs button[data-view][aria-pressed=true]{color:#081923!important;background:var(--nf-main,#8be8d2)!important}
+#train .ec-log[hidden],#train .ec-info [hidden],#train .ec-info[hidden]{display:none!important}
+#train .ec-info{font-size:13px;line-height:1.5;text-align:left;overflow-wrap:anywhere}
+#train .ec-info small{display:block;margin:6px 0 10px;color:inherit;font-size:11px;opacity:.82}
+#train .ec-info p{font-size:13px;line-height:1.55;margin:6px 0 12px}
+#train .ec-info details{border:0;border-top:1px solid var(--nf-edge,#35485e);border-radius:0;background:none;margin:0;padding:0}
+#train .ec-info summary{padding:13px 0;font-weight:600;cursor:pointer}
+#train .ec-info select{margin:6px 0;width:100%;min-height:42px}
+#train .ec-info button[data-choice],#train .ec-row{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:12px 4px;text-align:left;border:0;border-radius:0;border-top:1px solid var(--nf-edge,#35485e);background:transparent!important;color:inherit!important;box-shadow:none!important;font-size:13px;line-height:1.5}
+#train .ec-info button[data-choice] small{margin:3px 0 0;font-weight:400}
+#train .ec-row b{text-transform:capitalize}
+#train .ec-row strong{border-left:3px solid;padding-left:7px;font-size:12px}
+#train #ecRecovery .ec-map{height:264px}
+#ecRecovery [data-muscle]{cursor:pointer}
+#ecRecovery .ec-legend{display:flex;gap:9px;flex-wrap:wrap;font-size:11px;margin:10px 0 18px}
+.ec-legend span:before{content:'';display:inline-block;height:8px;width:8px;border-radius:50%;margin-right:4px;background:#8be8d2}
+.ec-legend span:nth-child(2):before{background:#ffcd83}
+.ec-legend span:nth-child(3):before{background:#ff918e}
+.ec-legend span:nth-child(4):before{background:#8294aa}
+.ec-readout,.ec-review{margin:13px 0;padding:14px;border-radius:15px;background:#709dab10;border:1px solid var(--nf-edge,#36485e);font-size:13px;line-height:1.5}
+.ec-readout h3{text-transform:capitalize}
+.ec-review summary{cursor:pointer;padding:12px 0}
+.ec-review progress{accent-color:var(--nf-main,#8be8d2);width:100%}
+.ec-review small{display:block;letter-spacing:.15em;margin-top:12px}
+.ec-review button{width:100%;min-height:44px;font-size:13px}
+#train .ec-motion{position:relative}
+#train .ec-map,#train .ec-motion svg{display:block;background:radial-gradient(ellipse at 50% 20%,#203653,#0b1424);width:100%;height:200px;border-radius:15px}
+#train .ec-motion button{position:absolute;bottom:7px;right:7px;min-height:36px;width:auto;padding:6px 10px;background:#122039ed!important;border:1px solid #7896ac;color:#e3f3ff!important;font-size:11px}
+@container (max-width:275px){#train .ec-tabs{display:grid;grid-template-columns:1fr 1fr}}
+#train .nf-train-exercise[data-ec]{container-type:inline-size;min-width:0}
+@media(prefers-reduced-motion:no-preference){#train .ec-info:not([hidden]){animation:ecIn .18s ease-out}@keyframes ecIn{from{opacity:.4;transform:translateY(3px)}to{opacity:1;transform:none}}}
+
 #ghostHistory [hidden]{display:none!important}
 </style></head><body><div id="nfStartupSplash" role="status" aria-live="polite" aria-label="YOUR PATH loading">
  <div class="nf-startup-content">
@@ -2728,7 +2762,7 @@ body:is([data-nf-theme=forest],[data-nf-theme=blush],[data-nf-theme=lavender]) #
 <details class="nf-train-display-options" id="nfTrainDisplayOptions"><summary>Display options</summary><div class="nf-train-option-label">Workout detail</div><div aria-label="Workout detail level" class="nf-training-mode" role="group"><button aria-pressed="true" data-nf-workout-view="beginner" id="nfBeginnerMode" type="button">Simple</button><button aria-pressed="false" data-nf-workout-view="advanced" id="nfAdvancedMode" type="button">Detailed</button></div><div class="nf-train-option-label">Exercise layout</div><div aria-label="Workout layout" class="nf-train-view-controls" role="group"><button class="secondary" id="nfTrainFocusButton" onclick="nfTrainingView('focus')" type="button">One at a time</button><button class="secondary" id="nfTrainAllButton" onclick="nfTrainingView('all')" type="button">All exercises</button></div></details>
 <div class="nf-train-empty-prompt" hidden="" id="nfTrainEmptyPrompt"></div><p class="nf-ghost-hint" id="nfGhostHint">Today’s ghost weights adapt to completed lifting, running and recovery. AI recommendations are bounded; only weights you enter count as completed sets.</p><div id="exercises"></div>
 <div class="nf-train-pager" hidden="" id="nfTrainPager"><button class="secondary" id="nfTrainPrevious" onclick="nfSelectTrainFocus(nfFocusExercise-1)" type="button">‹ Previous</button><span id="nfTrainPagerLabel"></span><button class="secondary" id="nfTrainNext" onclick="nfTrainNextExercise()" type="button" title="Move on without losing your unfinished draft">Next exercise ›</button></div>
-<div class="nf-train-rest" hidden="" id="nfTrainRest"><span>Rest · <strong id="nfTrainRestCountdown">1:30</strong></span><select aria-label="Rest duration" onchange="nfSetRestSeconds(Number(this.value))"><option value="60">60s</option><option value="90" selected>90s</option><option value="120">120s</option><option value="180">180s</option></select><button class="secondary" onclick="nfSkipRestTimer()" type="button">Skip rest</button></div><div class="exercise" id="overloadTrainTip"></div><div aria-live="polite" class="nf-advanced-metrics nf-workout-advanced" id="nfAdvancedMetrics"></div><div class="nf-simple-edit"><button class="secondary" data-nf-edit-workout="true" type="button">Edit exercises</button></div><button class="primary" id="nfTrainSaveSets" onclick="finishWorkout({advance:true})">Save completed sets</button><div class="muted" id="draftStatus" style="margin-top:10px" role="status" aria-live="polite"></div><div class="nf-train-next-hint" id="nfTrainNextHint" aria-live="polite"></div><div id="logTools"><div id="logActions" role="group" aria-label="Workout options"><button type="button" aria-expanded="false" aria-controls="logDates">Dates</button><button type="button" aria-expanded="false" aria-controls="nfTrainScheduledBlock">Schedule</button><button type="button" aria-expanded="false" aria-controls="nfAHTrain" hidden>Apple Health</button><button type="button" aria-expanded="false" aria-controls="nfTrainOther">＋ Add session</button></div><div id="logDates" hidden><div aria-label="Today and the next four days" class="days nf-rolling-days" id="days"></div>
+<div class="nf-train-rest" hidden="" id="nfTrainRest"><span>Rest · <strong id="nfTrainRestCountdown">1:30</strong></span><select aria-label="Rest duration" onchange="nfSetRestSeconds(Number(this.value))"><option value="60">60s</option><option value="90" selected>90s</option><option value="120">120s</option><option value="180">180s</option></select><button class="secondary" onclick="nfSkipRestTimer()" type="button">Skip rest</button></div><div class="exercise" id="overloadTrainTip"></div><div aria-live="polite" class="nf-advanced-metrics nf-workout-advanced" id="nfAdvancedMetrics"></div><div class="nf-simple-edit"><button class="secondary" data-nf-edit-workout="true" type="button">Edit exercises</button></div><button class="primary" id="nfTrainSaveSets" onclick="finishWorkout({advance:true})">Save completed sets</button><div class="muted" id="draftStatus" style="margin-top:10px" role="status" aria-live="polite"></div><div class="nf-train-next-hint" id="nfTrainNextHint" aria-live="polite"></div><div id="logTools"><div id="logActions" role="group" aria-label="Workout options"><button type="button" aria-expanded="false" aria-controls="logDates">Dates</button><button type="button" aria-expanded="false" aria-controls="ecRecovery">Recovery</button><button type="button" aria-expanded="false" aria-controls="nfTrainScheduledBlock">Schedule</button><button type="button" aria-expanded="false" aria-controls="nfAHTrain" hidden>Apple Health</button><button type="button" aria-expanded="false" aria-controls="nfTrainOther">＋ Add session</button></div><section id="ecRecovery" class="ec-info" hidden></section><div id="logDates" hidden><div aria-label="Today and the next four days" class="days nf-rolling-days" id="days"></div>
 <p class="nf-train-date-caption" id="nfTrainDateCaption"></p></div><section hidden class="nf-train-scheduled-block" id="nfTrainScheduledBlock" aria-label="Scheduled session"><div class="nf-train-primary-head"><strong>Scheduled Session</strong><button type="button" class="secondary" id="nfTrainQuickEdit">Edit Session</button></div><div id="nfTrainPrimarySummary" aria-live="polite"></div></section><details id="nfAHTrain" class="nf-ah-train" hidden><summary><span>Apple Health workouts</span><span id="nfAHWorkoutCount">0</span></summary><div><label for="nfAHDate">Imported activity date</label><input type="date" id="nfAHDate"><p class="muted" id="nfAHTrainSteps"></p><div id="nfAHWorkoutList" aria-live="polite"></div><p class="muted">Review before logging. Workouts already in Strava, Oura or your training log should not be logged again. Importing the summary alone does not award XP.</p></div></details><details class="nf-train-add-other" id="nfTrainOther"><summary>＋ Add Other Session <span aria-hidden="true">⌄</span></summary><div class="nf-train-other-inner"><p class="nf-train-other-helper">Add another strength workout or record running, cycling, walking or other exercise for the selected date.</p><div class="nf-train-other-actions" aria-label="Choose session type"><button type="button" class="secondary" onclick="nfTrainAddBlankSession()">＋ Strength</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'run')">↗ Run</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'cycle')">◉ Ride</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'walk')">◌ Walk</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'exercise')">＋ Other</button></div><details class="nf-train-session-chooser" id="nfTrainSessionChooser"><summary class="nf-train-session-disclosure-summary">Other strength sessions <span aria-hidden="true">⌄</span></summary><div class="nf-train-session-cards" id="nfTrainSessionCards"></div></details><details class="nf-cardio-disclosure" id="nfCardioDisclosure"><summary><span class="nf-cardio-disclosure-icon">↗</span><span><strong>Cardio &amp; endurance</strong><small>Run, ride, walk or other activity</small></span><span aria-hidden="true" class="nf-cardio-chevron">⌄</span></summary><div class="panel" id="cardioPanel"><div class="tag">CARDIO / ACTIVITY LOG</div><h2>Run · Cycle · Walk · Other Exercise</h2><p class="muted">Log distance activities or other exercise sessions (Yoga, HIIT, Pilates, Weight Training and more). Imported Strava and Oura sessions also appear in your history. Other Exercise contributes bounded XP and consistency, but not running, cycling or lifting milestones without those measurements.</p><div class="grid2"><div class="field"><label for="cardioType">Activity</label><select id="cardioType" onchange="renderCardioGoals()"><option value="run">Run</option><option value="cycle">Cycle</option><option value="walk">Walk</option><option value="exercise">Other Exercise</option></select></div><div class="field"><label for="cardioDate">Date</label><input id="cardioDate" type="date"/></div><div class="field" id="cardioDistanceField"><label for="cardioDistance">Distance (km)</label><input id="cardioDistance" min="0.01" placeholder="e.g. 3.0" step="0.1" type="number"/></div><div class="field" id="cardioActivityNameField" style="display:none"><label for="cardioActivityName">Exercise (optional)</label><input id="cardioActivityName" maxlength="65" placeholder="Yoga, HIIT, weights, Pilates…"/></div><div class="field"><label for="cardioMinutes">Duration (minutes)</label><input id="cardioMinutes" min="1" placeholder="e.g. 25" step="1" type="number"/></div></div><div class="cardio-target" id="cardioTargetInfo"></div><button class="primary" onclick="saveCardio()">LOG ACTIVITY &amp; EARN XP</button><div class="cardio-recent" id="cardioRecent"></div></div></details></div></details></div><details class="nf-train-skills" id="nfTrainSkillsDetails"><summary>What this workout builds</summary><div class="nf-v3-panel" hidden="" id="nfV3TrainSkill"></div></details><details class="nf-training-rules"><summary>How workout saving, XP and rank work</summary><p>Enter actual weight and reps for each set, then tap Save completed sets. No ticking is required. Empty and incomplete sets stay in your draft for later. XP is awarded only once for each newly saved set.</p><p>Each promotion starts new XP, session, repetition and volume requirements at zero. Completed Strength Trials are permanently retained. Lifetime records remain intact, while inactivity may temporarily affect your visible rank.</p></details><details id="ghostHistory"><summary>Ghost weight history</summary><div><label><input id="ghostLearning" type="checkbox" checked> Personalise future targets</label><p>For rep ranges, complete every set at the same weight to build reps before increasing the load. Older logs count towards progression. Recovery comparisons need three days with saved targets. Pausing personalisation keeps standard progression and recovery checks active.</p><p>Muscle load estimates use the previous two calendar days. Direct sets count once and assisting sets count half. Progression pauses at six weighted sets for a primary muscle or eight for a supporting muscle. A possible plateau means three matching sessions within eight weeks without improvement in total reps or the lowest set.</p><p id="ghostScore"></p><select id="ghostFilter" aria-label="Filter ghost history by exercise"></select><div id="ghostList"></div><button id="ghostMore" type="button" class="secondary" hidden>Show older sessions</button></div></details><details aria-label="Today’s training recommendation" class="panel nf-daily-coach" id="nfDailyCoachPanel">
 <summary class="nf-daily-coach-header"><span aria-hidden="true" class="nf-daily-coach-spark">✦</span><span class="nf-daily-coach-label"><small>THE SYSTEM / QUICK GUIDANCE</small><strong>Today’s training guidance</strong><span aria-live="polite" class="nf-daily-coach-teaser" id="nfDailyCoachTeaser">Your ghost targets adjust to recovery and recent training.</span></span><span aria-hidden="true" class="nf-daily-coach-arrow">⌄</span></summary>
 <div class="nf-daily-coach-body">
@@ -3678,7 +3712,7 @@ function nfTrainStore(){
  return db.nfTrainSessionArchiveV1;
 }
 function nfTrainSnapshot(session){
- return {sessionId:session.sessionId,date:session.date,day:session.day,dayIndex:session.dayIndex,name:session.name,sub:session.sub,minutes:session.minutes||0,source:session.source,ex:session.ex.map(e=>[e[0],e[1],e[2]]),approvedExercises:session.approvedExercises||null};
+ return {sessionId:session.sessionId,date:session.date,day:session.day,dayIndex:session.dayIndex,name:session.name,sub:session.sub,minutes:session.minutes||0,source:session.source,ex:session.ex.map(e=>[e[0],e[1],e[2]]),ecOriginal:{...session.ecOriginal},approvedExercises:session.approvedExercises||null};
 }
 function nfTrainRemember(session,custom=false){
  if(!session.sessionId||session.source==='empty')return;
@@ -3750,7 +3784,7 @@ function nfActiveTrainSession(){
  const start=nfWeekMonday(nfTrainSelectedDate),idx=Math.round((new Date(nfTrainSelectedDate+'T12:00:00')-new Date(start+'T12:00:00'))/86400000);
  return {sessionId:'',date:nfTrainSelectedDate,dayIndex:idx,day:nfTrainDayNames[idx],name:'No strength session scheduled',sub:'Add a blank session to start from scratch',ex:[],source:'empty',cardio:[]};
 }
-function nfTrainSwitchSession(sessionId,date=nfTrainSelectedDate){
+function nfTrainSwitchSession(sessionId,date=nfTrainSelectedDate){nfExerciseCards.reset();
  nfTrainSelectedDate=date;nfTrainChosenSessionID=sessionId;nfTrainEditingSaved=false;nfTrainPendingSaved={};nfFocusSessionID='';
  day=Math.min(4,Math.max(0,nfActiveTrainSession().dayIndex));renderTrain();
  queueMicrotask(()=>window.nfRefreshGhostTargets?.());
@@ -3800,7 +3834,7 @@ function nfTrainRemoveExercise(index){
  const session=nfActiveTrainSession(),item=session.ex[Number(index)];if(session.source!=='custom'||!item)return;
  if((db.workouts||[]).some(w=>nfTrainMatches(session,w)&&w.sets?.some(x=>x.exercise===item[0]))){alert('This exercise has saved sets. You can edit those sets, but cannot remove them from the saved history.');return;}
  if(!confirm('Remove '+item[0]+' from this session?'))return;
- nfTrainStore()[session.sessionId].ex.splice(Number(index),1);save();nfFocusSessionID='';renderTrain();
+ if(session.ecOriginal)delete session.ecOriginal[item[0]];nfTrainStore()[session.sessionId].ex.splice(Number(index),1);save();nfFocusSessionID='';renderTrain();
 }
 function nfTrainEditSavedSets(){nfTrainEditingSaved=true;nfTrainPendingSaved={};renderTrain()}
 function nfTrainCancelSavedEdits(){nfTrainEditingSaved=false;nfTrainPendingSaved={};renderTrain()}
@@ -3928,7 +3962,7 @@ function nfSessionSetInput(key,field,value,input){setDraft(key,field,value);nfTr
 function nfTrainAdvanceInput(event){
  if(event.key!=='Enter')return;
  const input=event.target;if(!input||input.disabled)return;
- const rows=[...document.querySelectorAll('#exercises .nf-train-set')];
+ const rows=[...document.querySelectorAll('#exercises .ec-log:not([hidden]) .nf-train-set')];
  const row=input.closest('.nf-train-set'),index=rows.indexOf(row);
  const fields=rows.flatMap(r=>[...r.querySelectorAll('input[type="number"]:not(:disabled)')]);
  const pos=fields.indexOf(input);
@@ -3937,7 +3971,7 @@ function nfTrainAdvanceInput(event){
  if(fields[pos+1]){fields[pos+1].focus();fields[pos+1].select?.();}
  else document.getElementById('nfTrainSaveSets')?.focus();
 }
-function nfSelectTrainFocus(index){
+function nfSelectTrainFocus(index){nfExerciseCards.reset();
  const session=nfActiveTrainSession();if(!session.ex.length)return;
  nfFocusExercise=Math.min(session.ex.length-1,Math.max(0,Number(index)||0));
  nfFocusSessionID=session.sessionId;try{localStorage.setItem('nf.training.focusIndex.'+session.sessionId,String(nfFocusExercise))}catch(_){ }
@@ -3979,6 +4013,244 @@ function nfLastExerciseResult(name,beforeDate){
  }
  return null;
 }
+const nfExerciseCards=(()=>{
+// Each movement has two key poses. Points describe head, shoulder, hip,
+// knee, ankle, elbow and hand. Additional points show a split stance.
+const moves={
+ bench:['60 110 85 110 155 110 194 110 196 166 108 133 108 94','60 110 85 110 155 110 194 110 196 166 86 73 86 36','M39 120H170M55 120V170M150 120V170'],
+ press:['120 32 120 55 120 105 132 137 132 166 116 90 150 78','120 32 120 55 120 105 132 137 132 166 156 54 193 54'],
+ overhead:['125 76 125 96 125 126 125 147 125 168 150 111 150 78','125 76 125 96 125 126 125 147 125 168 130 61 127 26'],
+ fly:['130 38 130 55 130 106 130 137 130 168 165 66 200 68','130 38 130 55 130 106 130 137 130 168 147 65 132 73','front'],
+ raise:['130 38 130 55 130 106 130 137 130 168 145 88 152 121','130 38 130 55 130 106 130 137 130 168 165 52 198 59','front'],
+ curl:['120 34 120 54 120 106 120 137 120 168 123 89 136 122','120 34 120 54 120 106 120 137 120 168 123 89 143 60'],
+ down:['120 34 120 54 120 106 120 137 120 168 123 89 158 86','120 34 120 54 120 106 120 137 120 168 123 89 135 122','M194 15H240V169'],
+ row:['158 59 142 72 93 98 110 132 102 168 142 107 142 142','158 59 142 72 93 98 110 132 102 168 112 55 115 90'],
+ seat:['98 36 98 57 98 111 150 104 197 134 133 66 168 75','98 36 98 57 98 111 150 104 197 134 74 83 109 87','M60 122H126M80 122V170M211 118L193 149'],
+ pull:['114 88 114 106 114 137 155 137 155 168 121 72 129 38','114 88 114 106 114 137 155 137 155 168 126 137 139 105','M80 146H142M96 146V170'],
+ sweep:['140 38 129 57 108 106 116 137 110 168 160 45 192 34','140 38 129 57 108 106 116 137 110 168 132 91 123 124'],
+ face:['115 36 115 56 115 106 115 137 115 168 150 53 185 50','115 36 115 56 115 106 115 137 115 168 102 62 136 41'],
+ squat:['128 24 125 43 120 87 124 126 122 168 105 63 129 47','119 69 108 85 83 122 125 127 122 168 88 105 112 89'],
+ split:['130 29 124 48 120 91 143 126 161 168 127 81 132 114 95 125 68 168','130 64 125 83 117 125 160 127 161 168 128 116 133 149 102 159 65 168'],
+ hinge:['156 65 138 75 89 95 110 130 110 168 138 110 138 145','122 21 119 42 116 92 116 130 110 168 126 76 130 110'],
+ wheel:['144 83 127 93 74 122 83 165 44 160 144 124 162 154','194 124 175 132 119 147 83 165 44 160 208 141 240 154'],
+ core:['115 35 115 55 115 106 115 137 115 168 131 85 136 55','115 35 115 55 115 106 115 137 115 168 150 55 185 55']
+};
+const library=[
+ ['Barbell Bench Press|Dumbbell Bench Press','bench','Plant your feet and settle your shoulder blades against the bench.','Lower towards your chest with wrists over elbows. Press back up smoothly.','Bouncing the load or letting wrists fold back.'],
+ ['Cable Chest Press|Cable Incline Chest Press','press','Face away from the pulleys with a staggered stance. For incline, set the pulleys lower.','Press forwards, slightly upwards for incline. Return slowly without twisting.','Leaning into the handles.'],
+ ['Cable Chest Fly|Dumbbell Chest Fly','fly','Stand between cables or lie on the bench with dumbbells. Keep a soft elbow bend.','Bring your hands towards each other in a wide arc. Open only as far as comfortable.','Turning the fly into a press.'],
+ ['Cable Triceps Pressdown|Cable Rope Pressdown','down','Face a high pulley. Keep elbows by your sides.','Extend your elbows, then guide the attachment back up.','Swinging the shoulders to move the load.'],
+ ['Barbell Bent-Over Row|Dumbbell Bent-Over Row','row','Hinge at the hips with soft knees. Brace your trunk and let your arms hang.','Draw elbows towards your hips. Lower the weights without changing your torso angle.','Jerking upright to finish the pull.'],
+ ['Cable Lat Pulldown|Cable Neutral Grip Pulldown','pull','Position yourself under a high pulley with a stable base.','Pull elbows down towards your ribs. Let your arms extend slowly overhead.','Pulling behind your neck or rocking backwards.'],
+ ['Cable Row|Cable Seated Row|Cable Wide Grip Row','seat','Sit facing a low pulley with feet supported and knees slightly bent.','Draw the handle towards your lower ribs. Reach forwards with control.','Using a large backward lean.'],
+ ['Cable Biceps Curl|Dumbbell Hammer Curl|Dumbbell Biceps Curl|Barbell Curl','curl','Stand tall with elbows close to your ribs. Use palms facing in for hammer curls.','Bend your elbows and lower slowly, keeping upper arms quiet.','Swinging the torso.'],
+ ['Barbell Squat|Dumbbell Goblet Squat|Dumbbell Squat','squat','Set a balanced stance. For barbell work, set the rack safeties before unracking.','Bend at hips and knees. Keep feet planted and drive up evenly.','Letting heels lift or knees collapse inward.'],
+ ['Cable Pull-Through','hinge','Stand facing away from a low pulley with the rope between your legs.','Push hips back, then extend the hips to stand tall. Keep your arms relaxed.','Leaning back at the top.'],
+ ['Cable Split Squat|Dumbbell Split Squat|Bodyweight Split Squat','split','Take a staggered stance with feet hip width apart.','Lower the rear knee towards the floor. Rise through the front foot and repeat on both sides.','Narrowing your stance until you lose balance.'],
+ ['Cable Pallof Press|Kneeling Cable Pallof Press','core','Set the cable at chest height and turn side-on. Start with hands near your sternum.','Press straight out, resist the sideways pull and return. Repeat facing the other way.','Rotating towards the pulley.'],
+ ['Barbell Romanian Deadlift|Dumbbell Romanian Deadlift','hinge','Stand tall with the load close to your thighs. Soften the knees.','Hinge back until the hamstrings tension, then stand tall. Keep the load close.','Reaching for the floor by rounding the back.'],
+ ['Cable Straight-Arm Pulldown|Cable Rope Straight-Arm Pulldown','sweep','Face the high pulley and hinge slightly. Keep elbows soft.','Sweep both arms towards your thighs, then control the return.','Bending your elbows to press down.'],
+ ['Barbell Overhead Press|Dumbbell Overhead Press','overhead','Stand with feet planted and load at shoulder height. Brace your trunk.','Press overhead, keeping ribs stacked over hips. Lower under control.','Arching your lower back or driving with your legs.'],
+ ['Cable Lateral Raise|Dumbbell Lateral Raise','raise','Start with hands near your sides and a slight elbow bend.','Lead with your elbows and lift out to about shoulder level. Lower slowly.','Shrugging or swinging.'],
+ ['Cable Rear-Delt Fly|Dumbbell Rear-Delt Fly','fly','Face chest-height cables, or hinge forwards with dumbbells.','Open your arms out to the sides with soft elbows, then return slowly.','Shrugging or rowing the load.'],
+ ['Cable Face Pull','face','Face a high pulley with a rope attachment.','Bring the rope towards your face, separating the ends. Return under control.','Craning your neck towards the rope.'],
+ ['Ab Wheel Rollout','wheel','Kneel with the wheel under your shoulders and brace your trunk.','Roll forwards within a controlled range, then draw the wheel back.','Letting the lower back sag.']
+];
+const esc=nfSafeMarkup,normal=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const guides=new Map();
+for(const [names,...data] of library)for(const title of names.split('|'))guides.set(normal(title),{title,data});
+function demo(move,title){
+ let [start,end,base]=moves[move];
+ if(/rear.delt|romanian/i.test(title))[start,end]=[end,start];
+ const a=start.split(' ').map(Number),b=end.split(' ').map(Number);
+ const point=(v,i)=>v.slice(i*2,i*2+2).join(',');
+ // Interpolate joint angles along the shortest arc. The shorter projected
+ // lengths account for motion towards or away from the viewing plane.
+ const frames=Array.from({length:25},(_,frame)=>{
+  const t=(1-Math.cos(Math.PI*frame/12))/2;
+  const out=a.map((v,j)=>v+(b[j]-v)*t);
+  function rotate(root,tip){
+   const r=root*2,k=tip*2;
+   const vector=v=>[v[k]-v[r],v[k+1]-v[r+1]];
+   const [x,y]=vector(a),[u,v]=vector(b);
+   const angle=Math.atan2(y,x)+t*Math.atan2(x*v-y*u,x*u+y*v);
+   const length=Math.hypot(x,y)*(1-t)+Math.hypot(u,v)*t;
+   out[k]=out[r]+length*Math.cos(angle);out[k+1]=out[r+1]+length*Math.sin(angle);
+  }
+  if(base!=='front'){rotate(1,5);rotate(5,6)}
+  return out.map(n=>Math.round(n*10)/10);
+ });
+ function animate(key,get){
+  const vals=frames.map(get);
+  return vals.every(v=>v===vals[0])?'':'<animate attributeName="'+key+'" values="'+vals.join(';')+'" dur="3.8s" repeatCount="indefinite"/>';
+ }
+ function line(from,to,colour,width){
+  const pair=v=>point(v,from)+' '+point(v,to);
+  return '<polyline points="'+pair(a)+'" stroke="'+colour+'" stroke-width="'+width+'">'+animate('points',pair)+'</polyline>';
+ }
+ function dot(i,r,color){return '<circle fill="'+color+'" cx="'+a[i*2]+'" cy="'+a[i*2+1]+'" r="'+r+'">'+animate('cx',v=>v[2*i])+animate('cy',v=>v[2*i+1])+'</circle>'}
+ const mint='#8be8d2',ink='#94afc8',limb=line(1,5,mint,10)+line(5,6,mint,8)+dot(6,6,'#f1fbff');
+ const body=line(0,1,ink,8)+dot(0,12,'#cedff3')+line(1,2,ink,19)+line(2,3,ink,14)+line(3,4,ink,10);
+ return '<div class="ec-motion"><svg viewBox="0 0 260 182" role="img" aria-label="'+esc(title)+' movement pattern" fill="none" stroke-linecap="round"><path stroke="#3c566e" stroke-width="3" d="M18 172H242 '+(base&&base!=='front'?base:'')+'"/><path stroke="#698197" stroke-dasharray="3 5" d="M'+frames.slice(0,13).map(v=>point(v,6)).join(' L')+'"/>'+(move==='split'?line(2,7,'#526b83',12)+line(7,8,'#526b83',9):'')+body+(base==='front'?'<g transform="translate(260 0) scale(-1 1)">'+limb+'</g>':'')+limb+(move==='wheel'?dot(6,15,'#638d91'):'')+'</svg><button type="button" data-motion>Pause</button></div>';
+}
+function technique(name){
+ const g=guides.get(normal(name));
+ if(!g)return '<p>No movement guide for this custom exercise. Check the exact movement with a coach before loading it.</p>';
+ const [move,...text]=g.data;
+ return demo(move,name)+'<small>Movement pattern · schematic</small>'+text.map((v,i)=>'<details '+(i===1?'open':'')+'><summary>'+['Setup','Execution','Common mistake'][i]+'</summary><p>'+esc(v)+'</p></details>').join('');
+}
+const anatomy=[
+ {chest:'M1 36Q12 30 20 37L18 49Q7 54 1 48Z','front delts':'M17 32Q27 30 27 44L20 41Z','side delts':'M26 35L30 49L26 49L24 42Z',biceps:'M23 46L30 50L32 64Q23 63 23 46',core:'M1 53L14 53L12 79L1 84Z',quads:'M3 89L18 84Q25 105 16 125L9 124Z'},
+ {'upper back':'M1 24L19 33L12 47L1 59Z','rear delts':'M17 33Q28 29 29 47L19 42Z',triceps:'M22 44L29 48L32 65Q24 62 22 44',lats:'M19 43L15 66L4 71L4 58Z','lower back':'M1 61L4 72L13 69L15 80L1 83Z',glutes:'M1 84L16 80L21 95Q10 102 1 96Z',hamstrings:'M4 100L20 98L16 124L9 124Z',calves:'M10 130Q19 124 19 143L15 156L11 150Z'}
+];
+function muscles(name,date,full,selected){
+ const data=window.nfCardLoad(name,date);
+ const {direct,assist,totals}=full?{...data,direct:full,assist:[]}:data;
+ if(!direct.length)return '<p>This exercise has no muscle mapping yet. Your saved sets still count towards total training volume.</p>';
+ const rows=[...direct,...assist].map(group=>{
+  const {direct:d,assist:a}=totals[group]||{direct:0,assist:0},score=d+a/2,primary=direct.includes(group);
+  const level=score>=(primary?6:8)?3:score>=4?2:score>0?1:0;
+  return {group,primary,d,a,color:['#8294aa','#8be8d2','#ffcd83','#ff918e'][level],label:['No recent sets','Low','Moderate','High'][level]};
+ });
+ function shape(side,i){
+  const half='<path d="M0 21H6L7 28L23 32Q28 34 30 48L38 76L41 89L37 94L32 81L22 55L16 50L13 70L21 88L21 108L18 126L20 143L16 161L20 170H9L8 155L8 126L1 94L0 92" fill="#293e56" stroke="#506883" stroke-width=".7"/>'+Object.entries(side).map(([k,d])=>'<path '+(full?'data-muscle="'+k+'" stroke="'+(selected===k?'white':'transparent')+'" stroke-width="'+(selected===k?1:3)+'" ':'')+'d="'+d+'" fill="'+(rows.find(r=>r.group===k)?.color||'#415875')+'"/>').join('');
+  return '<g transform="translate('+(i?150:50)+' 4)"><ellipse cy="13" rx="9" ry="12" fill="#526682"/>'+half+'<g transform="scale(-1 1)">'+half+'</g><text x="0" y="188" text-anchor="middle" font-size="9" fill="#bdcee2">'+(i?'BACK':'FRONT')+'</text></g>';
+ }
+ if(full)return '<svg class="ec-map" aria-hidden="true" viewBox="0 0 200 200">'+anatomy.map(shape).join('')+'</svg>';
+ return '<svg class="ec-map" aria-hidden="true" viewBox="0 0 200 200">'+anatomy.map(shape).join('')+'</svg><small>Estimated load · previous two days</small>'+rows.map(r=>'<div class="ec-row"><span><b>'+esc(r.group)+'</b> · '+(r.primary?'Primary':'Supporting')+'<br>'+r.d+' direct · '+r.a+' assisting</span><strong style="border-color:'+r.color+'">'+r.label+'</strong></div>').join('')+'<p>Each assisting set counts as half. High load begins at 6 weighted sets for primary muscles and 8 for supporting muscles. This estimates workload, not recovery.</p>';
+}
+function recoveryView(selected=''){
+ const host=document.getElementById('ecRecovery');
+ if(!host||!window.nfCardLoad)return;
+ const date=today(),groups=anatomy.flatMap(side=>Object.keys(side));
+ const totals=window.nfCardLoad('',nfAddDays(date,1)).totals;
+ const recent=groups.map(group=>{
+  const {direct:d,assist:a}=totals[group]||{direct:0,assist:0};
+  return {group,d,a,value:d+a/2};
+ }).sort((a,b)=>b.value-a.value);
+ const active=recent.find(r=>r.group===selected)||recent[0];
+ const week=window.nfWeekWork(date,active.group);
+ const level=v=>v>=6?'High':v>=4?'Moderate':v>0?'Low':'No sets';
+ const note=active.value>=6?'Recent work is high. Check the next target for this muscle before adding load.':active.value?'Review the logged exercises below when planning your next session.':'No mapped sets in the last two calendar days. This does not establish recovery.';
+ host.innerHTML='<small>STRENGTH · TODAY AND YESTERDAY</small><h3>Muscle recovery</h3><p>Tap a muscle or choose a group below to review your workload.</p>'+
+ muscles('',nfAddDays(date,1),groups,active.group)+
+ '<div class="ec-legend"><span>Low</span><span>Moderate</span><span>High</span><span>No sets</span></div>'+
+ '<label>Muscle group<select data-region>'+recent.map(r=>'<option value="'+r.group+'" '+(r===active?'selected':'')+'>'+r.group.toUpperCase()+' · '+level(r.value)+'</option>').join('')+'</select></label>'+
+ '<div class="ec-readout" aria-live="polite"><h3>'+esc(active.group)+' · '+level(active.value)+'</h3><b>'+active.d+' direct + '+active.a+' assisting</b><p>'+note+'</p><small>PAST 7 DAYS · '+week.reduce((sum,x)=>sum+x.count,0)+' SETS</small>'+
+ (week.map(r=>'<div class="ec-row"><span>'+esc(r.name)+'<small>'+esc(r.date)+' · '+r.role+'</small></span><b>× '+r.count+'</b></div>').join('')||'<p>No mapped exercises this week.</p>')+'</div>'+
+ '<details><summary>How load is estimated</summary><p>Saved strength sets count as one for direct work and half for assistance. Moderate starts at 4 and high at 6 weighted sets. Exercise cards use the two days before training and a higher threshold of 8 for assisting muscles. Unmapped exercises, cardio and flagged warm-ups are excluded. This is a workload estimate.</p></details>';
+ host.onclick=e=>{const part=e.target.closest('[data-muscle]');if(part)recoveryView(part.dataset.muscle)};
+ host.onchange=e=>{if(e.target.matches('[data-region]')){recoveryView(e.target.value);host.querySelector('select').focus({preventScroll:true})}};
+}
+window.nfRecoveryView=recoveryView;
+function ranked(s,i){
+ const origin=s.ecOriginal?.[s.ex[i][0]]||s.ex[i][0],load=window.nfCardLoad;
+ const date=s.date===today()?nfAddDays(s.date,1):s.date;
+ const from=load(origin,date);
+ return choices(s,i).map(name=>{
+  const {direct,assist,totals}=load(name,date),prev=nfLastExerciseResult(name,s.date);
+  const impact=group=>(totals[group]?.direct||0)+(totals[group]?.assist||0)/2;
+  const stress=Math.max(0,...direct.map(g=>impact(g)/6),...assist.map(g=>impact(g)/8));
+  const exact=guides.get(normal(origin))?.data===guides.get(normal(name))?.data;
+  const common=direct.some(g=>from.direct.includes(g));
+  const history=prev&&Date.parse(s.date)-Date.parse(prev.date)<=90*86400000;
+  const score=(name===origin?100:0)+(exact?4:common?2:0)+(history?1:0)-Math.min(3,stress)-(stress>=1?6:0);
+  const reason=(exact?'Same movement':common?'Shared primary muscle':'Related movement')+' · '+(stress>=1?'High overlap':stress>=.65?'Moderate overlap':'Low overlap');
+  return {name,prev,score,reason};
+ }).sort((a,b)=>b.score-a.score);
+}
+const groups=[[0,1,2],[3],[4,6],[5,13,6],[7],[8,10],[9,12],[11,18],[14],[15],[16,17]];
+const tools=['Barbell','Cable','Dumbbell','Bodyweight','Ab wheel'];
+const equipment=n=>tools.find(t=>n.includes(t))||'Cable';
+function choices(session,i){
+ const [current]=session.ex[i],prior=session.ecOriginal?.[current],idx=library.findIndex(v=>v[0].split('|').some(x=>normal(x)===normal(current)));
+ const matches=groups.filter(g=>g.includes(idx)).flat();
+ const names=[...new Set([prior,...[idx,...matches].flatMap(k=>library[k]?.[0].split('|')||[])])];
+ return names.filter(n=>typeof n==='string'&&n&&!session.ex.some(e=>normal(e[0])===normal(n))&&!Object.values(session.ecOriginal||{}).some(v=>v===n&&v!==prior));
+}
+function locked(s,i){
+ if(!s.ex[i]||s.source==='history'||s.date<today()||nfTrainEditingSaved)return true;
+ if((db.workouts||[]).some(w=>nfTrainMatches(s,w)&&w.sets?.some(x=>x.exercise===s.ex[i][0])))return true;
+ return Array.from({length:s.ex[i][1]},(_,j)=>draft[nfTrainDraftKey(s,i,j)]).some(d=>d&&['kg','reps','rpe'].some(k=>String(d[k]??'').trim()));
+}
+function alternatives(s,i){
+ if(locked(s,i))return '<p>Swaps are available before the first entry. Saved sets and unfinished entries stay with their original exercise. Clear unfinished fields in Log to swap.</p>';
+ const ordered=ranked(s,i),names=ordered.map(r=>r.name),old=s.ecOriginal?.[s.ex[i][0]];
+ if(!names.length)return '<p>No mapped alternative is available outside this session. Use Edit Session to choose a custom exercise.</p>';
+ const tags=[...new Set(names.filter(n=>n!==old).map(equipment))];
+ return '<p>Ranked by movement, recent muscle load and your history. Swaps keep the set and rep plan for this session only.</p>'+(tags.length>1?'<label>Equipment<select data-gear><option value="">All equipment</option>'+tags.map(t=>'<option>'+t+'</option>').join('')+'</select></label>':'')+names.map(n=>{
+  const {prev,reason}=ordered.find(r=>r.name===n);
+  return '<button type="button" data-choice="'+esc(n)+'" data-kit="'+(old===n?'':equipment(n))+'"><span><b>'+(old===n?'Restore · ':'')+esc(n)+'</b><small>'+esc(reason)+'<br>'+(prev?'Last logged · '+esc(prev.kg)+' kg × '+esc(prev.reps):'No previous load')+'</small></span><span aria-hidden="true">↔</span></button>';
+ }).join('');
+}
+function swap(s,i,name){
+ if(locked(s,i)||!choices(s,i).includes(name))return false;
+ const next=nfTrainSnapshot(s),current=s.ex[i][0],original=s.ecOriginal?.[current]||current;
+ next.ecOriginal={...s.ecOriginal};delete next.ecOriginal[current];
+ if(name!==original)next.ecOriginal[name]=original;
+ next.ex[i][0]=name;
+ nfTrainRemember(next,next.source==='custom');reset();save();renderTrain();window.nfRefreshGhostTargets?.();
+ return true;
+}
+const tabs=['Log','Technique','Muscles','Alternatives'];
+const open=new Map();
+function reset(){open.clear()}
+const key=(s,i)=>s.sessionId+'|'+i+'|'+s.ex[i][0];
+function header(s,i){
+ return '<div class="ec-tabs" role="group" aria-label="Exercise views">'+tabs.map((t,k)=>'<button type="button" data-view="'+k+'" aria-pressed="'+(!k)+'">'+t+'</button>').join('')+'</div><div class="ec-info" hidden></div>';
+}
+function panel(card,v,focus=false){
+ const i=+card.dataset.ec,s=nfActiveTrainSession(),e=s.ex[i];
+ if(!e||v<0||v>3||card.dataset.token!==key(s,i))return;
+ const info=card.querySelector('.ec-info'),log=card.querySelector('.ec-log');
+ if(v)open.set(key(s,i),v);else open.delete(key(s,i));
+ info.innerHTML=v===1?technique(e[0]):v===2?muscles(e[0],s.date):v===3?alternatives(s,i):'';
+ info.hidden=!v;log.hidden=!!v;
+ card.querySelectorAll('[data-view]').forEach((b,j)=>{b.setAttribute('aria-pressed',String(j===v));if(focus&&j===v)b.focus({preventScroll:true})});
+ if(v===1&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const button=info.querySelector('[data-motion]');if(button)motion(button,true);
+ }
+}
+function motion(button,pause){
+ const svg=button.parentElement.querySelector('svg');
+ if(!svg?.pauseAnimations){button.hidden=true;return}
+ if(pause||!svg.animationsPaused()){svg.pauseAnimations();button.textContent='Play'}else{svg.unpauseAnimations();button.textContent='Pause'}
+}
+function restore(s){
+ if(!open.size)return;
+ document.querySelectorAll('#exercises [data-ec]').forEach(card=>{const v=open.get(card.dataset.token);if(v)panel(card,v)});
+}
+const root=document.getElementById('exercises');
+root.addEventListener('click',ev=>{
+ const b=ev.target.closest('button'),card=b?.closest('[data-ec]');if(!card)return;
+ if(b.hasAttribute('data-view'))panel(card,+b.dataset.view);
+ if(b.hasAttribute('data-motion'))motion(b);
+ if(b.hasAttribute('data-choice')){
+  const s=nfActiveTrainSession(),i=+card.dataset.ec;
+  if(!s.ex[i]||card.dataset.token!==key(s,i))return;
+  if(!swap(s,i,b.dataset.choice))panel(card,3);
+ }
+});
+root.addEventListener('change',e=>{
+ if(e.target.matches('[data-gear]'))e.target.closest('.ec-info').querySelectorAll('[data-kit]').forEach(b=>b.hidden=!!(b.dataset.kit&&e.target.value&&b.dataset.kit!==e.target.value));
+});
+root.addEventListener('keydown',e=>{
+ if(!e.target.matches('[data-view]')||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();panel(e.target.closest('[data-ec]'),(+e.target.dataset.view+(e.key==='ArrowRight'?1:3))%4,true);
+});
+let touch=null;
+root.addEventListener('touchstart',e=>{
+ const card=e.target.closest('[data-ec]');
+ touch=card&&e.touches.length===1&&!e.target.closest('input,select,button,summary,.ec-tabs,textarea')?{card,x:e.touches[0].clientX,y:e.touches[0].clientY}:null;
+},{passive:true});
+root.addEventListener('touchcancel',()=>touch=null);
+root.addEventListener('touchend',e=>{
+ const start=touch;touch=null;if(!start||!start.card.isConnected||e.touches.length)return;
+ const t=e.changedTouches[0],dx=t.clientX-start.x;
+ if(Math.abs(dx)>55&&Math.abs(dx)>2*Math.abs(t.clientY-start.y))panel(start.card,(open.get(start.card.dataset.token)||0)+(dx<0?1:-1));
+},{passive:true});
+return {header,key,reset,restore};
+})();
 function nfTrainingSetView(session,i){
  const e=session.ex[i],name=String(e[0]),setCount=e[1],allSaved=nfTrainFullySaved(session,i);
  const last=nfLastExerciseResult(name,session.date);
@@ -3990,7 +4262,7 @@ function nfTrainingSetView(session,i){
  const flags=[audit?.overlap?'Muscle load · high':'',audit?.plateau?'Possible plateau':''].filter(Boolean).join(' · ');
  const whyLoad=audit?`<details class="ghostWhy"><summary>${flags||((audit.personal?'Personalised · ':'')+'Why this target?')}</summary><p>${nfSafeMarkup(audit.reason)} ${nfSafeMarkup(audit.personal?'':audit.note||'')}</p></details>`:'';
  const targetLabel=firstGhost?`<p class="nf-train-target">Today’s target · <strong>${nfSafeMarkup(firstGhost.kg)} kg × ${nfSafeMarkup(firstGhost.reps)}</strong> <span>(ghost values; not logged)</span></p>`:'';
- return `<div class="exercise nf-train-exercise" id="nfTrainExerciseViewport-${i}"><div class="nf-train-exercise-head"><div><small>EXERCISE ${i+1} OF ${session.ex.length}</small><h3>${nfSafeMarkup(name)}</h3><p class="muted">${setCount} sets · ${nfSafeMarkup(e[2])} reps${allSaved?' · ✓ Complete':''}</p>${lastLabel}${targetLabel}${whyLoad}</div></div><div class="nf-train-set-head" aria-hidden="true"><span>SET</span><span>WEIGHT (KG)</span><span>REPS</span></div>`+
+ return `<div class="exercise nf-train-exercise" data-ec="${i}" data-token="${nfSafeMarkup(nfExerciseCards.key(session,i))}" id="nfTrainExerciseViewport-${i}"><div class="nf-train-exercise-head"><div><small>EXERCISE ${i+1} OF ${session.ex.length}</small><h3>${nfSafeMarkup(name)}</h3><p class="muted">${setCount} sets · ${nfSafeMarkup(e[2])} reps${allSaved?' · ✓ Complete':''}</p></div></div>${nfExerciseCards.header(session,i)}<div class="ec-log"><div class="nf-train-exercise-head"><div>${lastLabel}${targetLabel}${whyLoad}</div></div><div class="nf-train-set-head" aria-hidden="true"><span>SET</span><span>WEIGHT (KG)</span><span>REPS</span></div>`+
  Array.from({length:setCount},(_,s)=>{
   const k=nfTrainDraftKey(session,i,s),v=draft[k]||{},savedRecord=nfSavedSetRecord(session,name,s+1),saved=!!savedRecord;
   const ready=!saved&&nfValidDraftSet(v),partial=!saved&&!ready&&(String(v.kg??'').trim()!==''||String(v.reps??'').trim()!=='');
@@ -4002,7 +4274,7 @@ function nfTrainingSetView(session,i){
    `<input type="number" min="1" max="100" step="1" inputmode="numeric" onkeydown="nfTrainAdvanceInput(event)" placeholder="${nfSafeMarkup(repsSuggested??'reps')}" value="${nfSafeMarkup(saved?(pending.reps??savedRecord.reps):v.reps??'')}" class="${repsSuggested!=null?'nf-ai-target-input':''}" aria-label="Reps for ${nfSafeMarkup(name)} set ${s+1}" oninput="${saved?`nfTrainSavedField(decodeURIComponent('${nfExerciseToken(name)}'),${s+1},'reps',this.value)`:`nfSessionSetInput('${k}','reps',this.value,this)`}" ${saved&&!unlocked?'disabled':''}>`+
    `<select class="nf-rpe-select nf-workout-advanced" aria-label="RPE for ${nfSafeMarkup(name)} set ${s+1}" onchange="${saved?`nfTrainSavedField(decodeURIComponent('${nfExerciseToken(name)}'),${s+1},'rpe',this.value)`:`setDraft('${k}','rpe',this.value)`}" ${saved&&!unlocked?'disabled':''}><option value="">RPE</option>${[6,7,8,9,10].map(r=>`<option value="${r}" ${Number(saved?(pending.rpe??savedRecord.rpe):v.rpe)===r?'selected':''}>${r}</option>`).join('')}</select>`+
    `</div>`;
- }).join('')+'</div>';
+ }).join('')+'</div></div>';
 }
 function renderTrain(){
  const anchor=today();nfTrainCalendarAnchor=anchor;
@@ -4071,7 +4343,7 @@ function renderTrain(){
  if(focusButton){focusButton.setAttribute('aria-pressed',String(nfFocusEnabled));focusButton.disabled=!session.ex.length;}
  if(allButton){allButton.setAttribute('aria-pressed',String(!nfFocusEnabled));allButton.disabled=!session.ex.length;}
  const displayed=nfFocusEnabled&&session.ex.length?[nfFocusExercise]:session.ex.map((_,i)=>i);
- $('exercises').innerHTML=displayed.map(i=>nfTrainingSetView(session,i)).join('');
+ $('exercises').innerHTML=displayed.map(i=>nfTrainingSetView(session,i)).join('');nfExerciseCards.restore(session);
  const empty=$('nfTrainEmptyPrompt');if(empty){empty.hidden=!!session.ex.length;empty.textContent=session.source==='empty'?'Choose Add session below to create a workout.':'No exercises yet. Enter an exercise name, sets and reps in Build this session.';}
  const ghostHint=$('nfGhostHint');if(ghostHint)ghostHint.hidden=true;
  const saveSets=$('nfTrainSaveSets');if(saveSets){saveSets.hidden=!session.ex.length;saveSets.textContent=ready?`Save completed sets (${ready})`:'Save completed sets';saveSets.disabled=!ready;}
@@ -4087,10 +4359,11 @@ function renderTrain(){
 
 function setDraft(k,f,v){
  draft[k]??={};const row=draft[k];
+ if((f==='kg'||f==='reps')&&v!==''&&!row.ecFirst)row.ecFirst=Date.now();
  if((f==='kg'||f==='reps')&&v!==''&&[row.kg,row.reps].every(x=>x==null||x==='')&&row.nfCoachSuggested?.record){
   row.ghostStart={...row.nfCoachSuggested.record,signals:{...row.nfCoachSuggested.record.signals,part:new Date().getHours()<12?'morning':new Date().getHours()<17?'afternoon':'evening'}};
  }
- row[f]=v;if([row.kg,row.reps].every(x=>x==null||x===''))delete row.ghostStart;draft[k]._updatedAt=Date.now();nfPersistDrafts();
+ row[f]=v;if([row.kg,row.reps].every(x=>x==null||x==='')){delete row.ghostStart;delete row.ecFirst}draft[k]._updatedAt=Date.now();nfPersistDrafts();
 }
 function switchDay(n){
  const date=typeof n==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(n)?n:nfWeekDate(Math.max(0,Math.min(6,Number(n)||0)));
@@ -4098,12 +4371,13 @@ function switchDay(n){
 }
 
 function finishWorkout(options={}){
- const session=nfActiveTrainSession(),sets=[];
+ const session=nfActiveTrainSession(),sets=[],starts=[];
  if(session.date>today()){alert('This workout is scheduled for '+session.date+'. You can review your exercise list and AI targets now, but completed sets can only be saved on or after the session date.');return;}
  session.ex.forEach((e,i)=>{for(let s=0;s<e[1];s++){
   const v=draft[nfTrainDraftKey(session,i,s)];
   // Do not treat AI placeholders or partially entered rows as a logged set.
   if(!nfValidDraftSet(v)||nfSavedSet(session,e[0],s+1))continue;
+  if(v.ecFirst>0)starts.push(v.ecFirst);
   const g=v.ghostStart;
   const tracked=g&&g.date===session.date&&g.id===session.sessionId&&g.name===e[0]&&g.kg>0;
   sets.push({exercise:e[0],set:s+1,kg:Number(v.kg),reps:Number(v.reps),...(tracked?{ghostV5:g}:{}),...([6,7,8,9,10].includes(Number(v.rpe))?{rpe:Number(v.rpe)}:{})});
@@ -4116,12 +4390,17 @@ function finishWorkout(options={}){
  if(existing){existing.sets.push(...sets);if(!existing.sessionId)existing.sessionId=session.sessionId;}
  else{existing={date:session.date,day:session.day,name:session.name,sessionId:session.sessionId,sets:[...sets]};db.workouts.push(existing)}
  const total=session.ex.reduce((sum,e)=>sum+e[1],0),earned=sets.length*10+Math.round(200*sets.length/Math.max(total,1));
+ if(Number.isFinite(existing.ecXP)||existing.sets.length===sets.length)existing.ecXP=(existing.ecXP||0)+earned;
+ if(session.date===today()){
+  if(starts.length)existing.ecStart=Math.min(existing.ecStart||Infinity,...starts);
+  existing.ecEnd=Date.now();
+ }
  db.xp+=earned;
  for(const set of sets){const i=session.ex.findIndex(e=>e[0]===set.exercise);if(i>=0)delete draft[nfTrainDraftKey(session,i,set.set-1)];}
  nfPersistDrafts(true);
  const completed=total>0&&session.ex.every((_,i)=>nfTrainFullySaved(session,i));
  const next=options.advance&&!completed?nfTrainFollowingExercise(session,focusedBeforeSave):-1;
- if(options.advance&&next>=0){nfFocusEnabled=true;nfFocusExercise=next;nfFocusSessionID=session.sessionId;try{localStorage.setItem('nf.training.focusIndex.'+session.sessionId,String(next))}catch(_){}}
+ if(options.advance&&next>=0){nfExerciseCards.reset();nfFocusEnabled=true;nfFocusExercise=next;nfFocusSessionID=session.sessionId;try{localStorage.setItem('nf.training.focusIndex.'+session.sessionId,String(next))}catch(_){}}
  renderTrain();
  const info={sessionId:session.sessionId,date:session.date,name:session.name,setsAdded:sets.length,allSets:existing.sets.length,totalSets:total,xpEarned:(Number(db.xp)||0)-nfBeforeXP,previousBest:nfBeforeBest,complete:completed};
  // A nonblocking confirmation lets the athlete stay in the workout. Reserve
@@ -7948,6 +8227,26 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   }
   return totals;
  }
+ window.nfWeekWork=(date,group)=>{
+  const result=new Map(),start=nfAddDays(date,-6);
+  for(const w of db.workouts||[]){
+   if(!w?.date||w.date<start||w.date>date||!Array.isArray(w.sets))continue;
+   for(const a of w.sets){
+    if(!a||a.warmup||a.isWarmup||!(+a.reps>0)||a.kg==null||a.kg===''||!(+a.kg>=0))continue;
+    const [,p=[],q=[]]=musclesFor(a.exercise);
+    const role=p.includes(group)?'Direct':q.includes(group)?'Assisting':'';
+    if(!role)continue;
+    const id=w.date+'|'+a.exercise;
+    if(!result.has(id))result.set(id,{name:a.exercise,date:w.date,role,count:0});
+    result.get(id).count++;
+   }
+  }
+  return [...result.values()].sort((a,b)=>b.date.localeCompare(a.date));
+ };
+ window.nfCardLoad=(name,date)=>{
+  const [,direct=[],assist=[]]=musclesFor(name);
+  return {direct,assist,totals:muscleWork(date)};
+ };
  function overlapFor(name,totals){
   const [,direct=[],support=[]]=musclesFor(name);
   const hits=[];
@@ -8465,19 +8764,68 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   const train=el('nfV3TrainSkill');if(train){const items=skillItems(names);train.hidden=!names.length||!items.length;if(!train.hidden){const signature=session.sessionId+'|'+items.map(i=>i.id+':'+i.best+':'+i.kgTarget).join('|');if(train.dataset.signature!==signature){train.dataset.signature=signature;train.innerHTML='<div class="nf-v3-head"><div><div class="nf-v3-eyebrow">SKILL TREE / NEXT UNLOCK</div><h3>What this session can build</h3></div></div>'+skillMarkup(items,'train')}}}
   const home=el('nfV3HomeSkill');if(home){const items=skillItems();home.hidden=!items.length;if(!home.hidden){const signature=items.map(i=>i.id+':'+i.best+':'+i.kgTarget).join('|');if(home.dataset.signature!==signature){home.dataset.signature=signature;home.innerHTML='<div class="nf-v3-eyebrow">YOUR NEXT SKILL TREE UNLOCK</div>'+skillMarkup(items.slice(0,1),'home')}}}
  }
+ function sessionReport(info,sets,records,volume){
+  const workouts=(db.workouts||[]).filter(w=>w.date<info.date&&Array.isArray(w.sets)).sort((a,b)=>b.date.localeCompare(a.date));
+  const signature=rows=>JSON.stringify(rows.map(s=>s.exercise).sort());
+  const pattern=signature(sets),prior=workouts.find(w=>signature(w.sets)===pattern);
+  const previous=prior?.sets.reduce((n,s)=>n+num(s.kg)*num(s.reps),0);
+  const diff=previous>0?100*(volume-previous)/previous:null;
+  const comparison=diff===null?'No comparable volume yet.':(diff>0?'+':'')+fmt(diff,1)+'% volume vs '+esc(prior.date)+' · same lifts and set counts';
+  const start=records.map(r=>num(r.ecStart)).filter(Boolean).sort((a,b)=>a-b)[0];
+  const end=Math.max(0,...records.map(r=>num(r.ecEnd)));
+  const elapsed=start&&end>=start&&end-start<43200000?Math.round((end-start)/60000):null;
+  const xp=records.every(w=>Number.isFinite(w.ecXP))?records.reduce((sum,w)=>sum+w.ecXP,0):null;
+  const exercises=[...new Set(sets.map(s=>s.exercise))];
+  const rows=exercises.map(name=>{
+   const group=sets.filter(x=>x.exercise===name);
+   const scored=group.filter(x=>x.ghostV5?.kg>0&&x.ghostV5?.reps>0&&x.ghostV5.name===name);
+   const met=scored.filter(x=>+x.kg===+x.ghostV5.kg&&+x.reps>=+x.ghostV5.reps).length;
+   return {name,group,scored:scored.length,met,hard:group.some(x=>+x.rpe>=9)};
+  });
+  const targets=rows.reduce((v,r)=>v+r.scored,0),hits=rows.reduce((v,r)=>v+r.met,0);
+  const key=rows.find(r=>r.hard)||rows.find(r=>r.scored>r.met)||rows[0];
+  const next=key.hard?'You logged high effort on '+key.name+'. Check recovery before increasing that load.':key.scored>key.met?'Review '+key.name+' first next time. At least one set used a different weight or fell short of the suggested reps.':targets?'You met every recorded target at its suggested load. Check your next ghost targets for progression.':'Your next targets will use the saved loads and reps from this session.';
+  const line=r=>r.name+' · '+r.group.map(x=>x.kg+' × '+x.reps).join(', ');
+  const question='Review this saved workout from '+info.date+' (kg × reps). What went well and what should I focus on next? '+rows.map(line).join(' / ');
+  return {xp,html:'<div class="ec-review"><strong>'+comparison+'</strong><p>'+(elapsed!==null?(elapsed||'Under 1')+' min from first entry to save · ':'')+exercises.length+' exercises</p>'+
+   (targets?'<p>'+hits+' of '+targets+' saved ghost targets met at the suggested weight</p><progress max="'+targets+'" value="'+hits+'"></progress>':'')+
+   '<details><summary>Exercise breakdown</summary>'+rows.map(r=>'<p>'+esc(line(r))+'</p>').join('')+'</details><small>NEXT SESSION</small><p>'+esc(next)+'</p>'+
+   '<button class="secondary" type="button" data-review="'+esc(question.slice(0,420))+'">Draft an AI coach question ›</button></div>'};
+ }
+ el('nfV3CompletionBody').addEventListener('click',e=>{
+  const b=e.target.closest('[data-review]');if(!b)return;
+  const input=el('ypxQuestion');if(!input)return;
+  if(input.value.trim()&&!confirm('Replace your unsent coach question with this workout review?'))return;
+  closeCompletion();nfGo('insights');el('ypxAskPanel').open=true;input.value=b.dataset.review.slice(0,input.maxLength>0?input.maxLength:420);
+  requestAnimationFrame(()=>input.scrollIntoView({block:'center'}));
+ });
  // Session completion: actual saved stats, newly earned XP only, no XP for corrections.
  window.nfV3AfterSave=function(info){
   if(!info||!info.setsAdded)return;
   const session=typeof nfTrainSessionCatalog==='function'?nfTrainSessionCatalog(info.date).find(s=>s.sessionId===info.sessionId):null;
   const records=(db.workouts||[]).filter(w=>w.date===info.date&&(w.sessionId===info.sessionId||(!w.sessionId&&w.name===info.name)));
   const sets=records.flatMap(r=>r.sets||[]),volume=sets.reduce((n,x)=>n+num(x.kg)*num(x.reps),0),reps=sets.reduce((n,x)=>n+num(x.reps),0);
-  const names=sets.map(x=>x.exercise),currentBest=typeof bestLifts==='function'?bestLifts():{},newPR=prResults(info.previousBest,currentBest,names);
+  // Compare every set of this session to earlier training, including lifts saved on earlier pages.
+  if(info.complete){
+   const before={},after={};
+   function addBest(dest,a){
+    if(!a||!(+a.kg>0&&+a.reps>=1&&+a.reps<=10))return;
+    const k=nfCanonicalExercise(a.exercise);
+    dest[k]=Math.max(Number(dest[k])||0,+a.kg*(1+(+a.reps)/30));
+   }
+   for(const w of db.workouts||[])if(w.date<info.date&&Array.isArray(w.sets))w.sets.forEach(x=>addBest(before,x));
+   Object.assign(after,before);sets.forEach(x=>addBest(after,x));
+   info={...info,previousBest:before,sessionBest:after};
+  }
+  const names=sets.map(x=>x.exercise),currentBest=info.sessionBest||(typeof bestLifts==='function'?bestLifts():{}),newPR=prResults(info.previousBest,currentBest,names);
   const bw=typeof currentWeight==='function'?num(currentWeight()):num(db.startWeight),factor=typeof strengthBenchmarkFactor==='function'?strengthBenchmarkFactor():1;
   const earnedNodes=bw>0?trials.filter(t=>names.some(x=>(typeof nfCanonicalExercise==='function'?nfCanonicalExercise(x):x)===t[0])).flatMap(t=>strengthTargets(t,factor).filter(r=>num(info.previousBest?.[t[0]])<r*bw&&num(currentBest[t[0]])>=r*bw).map(()=>t[1])).length:0;
   const complete=info.complete===true;
+  const report=complete?sessionReport(info,sets,records,volume):null;
   const head=complete?'Session complete!':'Sets saved · Session in progress';
   const summary=`<p class="nf-v3-minor">${esc(info.name)} · ${esc(info.date)} · ${complete?'Great work finishing your planned sets.':'Your completed sets are preserved; return to finish the remainder.'}</p>`+
-   `<div class="nf-v3-week-grid"><div class="nf-v3-kpi"><b>${fmt(info.allSets)}/${fmt(info.totalSets)}</b><small>Sets saved</small></div><div class="nf-v3-kpi"><b>${fmt(reps)}</b><small>Reps logged</small></div><div class="nf-v3-kpi"><b>${fmt(volume)}</b><small>Total volume (kg)</small></div><div class="nf-v3-kpi"><b>+${fmt(info.xpEarned)}</b><small>New XP earned</small></div></div>`+
+   `<div class="nf-v3-week-grid"><div class="nf-v3-kpi"><b>${fmt(info.allSets)}/${fmt(info.totalSets)}</b><small>Sets saved</small></div><div class="nf-v3-kpi"><b>${fmt(reps)}</b><small>Reps logged</small></div><div class="nf-v3-kpi"><b>${fmt(volume)}</b><small>Total volume (kg)</small></div><div class="nf-v3-kpi"><b>+${fmt(report?.xp??info.xpEarned)}</b><small>${report?.xp!=null?'Session XP':'XP this save'}</small></div></div>`+
+   (report?.html||'')+
    (newPR.length?`<div class="nf-v3-pr"><strong>✦ New strength record${newPR.length>1?'s':''}</strong><div>${newPR.join('<br>')}</div></div>`:'')+
    (complete?`<div class="nf-v3-pr">${earnedNodes?`✦ ${earnedNodes} new strength Skill Tree milestone${earnedNodes>1?'s':''} reached. `:''}${skillItems(names).length?'Skill Tree progress refreshed from your completed sets.':'Your completed sets are recorded in training history.'}</div>`:'')+
    `<p class="nf-v3-minor">${complete?'Your next workout will use these results to inform ghost targets.':'Previously saved sets can be edited later without earning XP again.'}</p>`;
@@ -10336,6 +10684,7 @@ body[data-nf-theme="atelier"] #hunter .nch-tab-sticky button[aria-selected="true
  function select(id){
   if(id==='nfAHTrain'&&apple.hidden)id='';
   current=id;
+  if(id==='ecRecovery')window.nfRecoveryView();
   for(const button of buttons){
    const target=by(button.getAttribute('aria-controls')),active=target.id===id;
    button.setAttribute('aria-expanded',String(active));
@@ -10344,7 +10693,10 @@ body[data-nf-theme="atelier"] #hunter .nch-tab-sticky button[aria-selected="true
   }
  }
  window.logToolsOpen=select;
- function syncHealth(){buttons[2].hidden=apple.hidden;if(apple.hidden&&current===apple.id)select('')}
+ function updateRecovery(){if(current==='ecRecovery')window.nfRecoveryView(by('ecRecovery').querySelector('select')?.value)}
+ for(const evt of ['nf:local-saved','nf:cloud-save-loaded','pageshow'])window.addEventListener(evt,updateRecovery);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateRecovery()});
+ function syncHealth(){row.querySelector('[aria-controls="nfAHTrain"]').hidden=apple.hidden;if(apple.hidden&&current===apple.id)select('')}
  new MutationObserver(syncHealth).observe(apple,{attributes:true,attributeFilter:['hidden']});syncHealth();
  for(const button of buttons)button.addEventListener('click',()=>{
   const id=button.getAttribute('aria-controls');select(current===id?'':id);
