@@ -8730,8 +8730,8 @@ function weekStudio(){
    if(e){
     const nums=(n,v)=>opts(Array.from({length:n},(_,i)=>[i+1,i+1]),v);
     const used=s.exercises.filter((_,i)=>i!==k).map(x=>x.name.toLowerCase());
-    const list=[...new Set([e.name,...(e.alternative?[e.alternative]:[]),...allowed().map(x=>x[0]),...ycLibrary()])].filter(n=>!used.includes(n.toLowerCase()));
-    body+='<label>Exercise<select id="wsExercise">'+opts(list.map(n=>[n,n]),e.name)+'</select></label><label>Alternative (optional)<select id="wsAlternative">'+opts([['','None'],...list.filter(n=>n!==e.name).map(n=>[n,n])],e.alternative||'')+'</select></label>';
+    const list=[...new Set([e.name,...(e.alternative?[e.alternative]:[]),...allowed().map(x=>x[0]),...draftNames()])].filter(n=>!used.includes(n.toLowerCase()));
+    body+='<label>Exercise<select id="wsExercise">'+opts([['@custom','＋ Create exercise…'],...list.map(n=>[n,n])],e.name)+'</select></label><label>Alternative (optional)<select id="wsAlternative">'+opts([['','None'],['@custom','＋ Create alternative…'],...list.filter(n=>n!==e.name).map(n=>[n,n])],e.alternative||'')+'</select></label>';
     body+='<div class="wsLine"><label>Sets<select id="wsSets">'+nums(6,e.sets)+'</select></label><label>Reps<select id="wsReps">'+nums(30,e.reps)+'</select></label></div><label>Position in session<select id="wsOrder">'+nums(s.exercises.length,k+1)+'</select></label>';
    }else body+='<div class="wsGrid">'+names.map((x,i)=>btn('preset'+i,x,period(s.time)===i,'slotMini')).join('')+'</div><label>Start time<input type="time" id="wsTime" value="'+esc(s.time)+'"></label><label>Minutes<input id="wsMin" type="number" inputmode="numeric" min="10" max="300" value="'+s.minutes+'"></label>';
    body+=btn('remove',e?'Remove exercise':'Remove session',null,'danger');foot=nav+btn('apply','Apply changes',null,'main');
@@ -8739,7 +8739,7 @@ function weekStudio(){
    h='Remove from draft?';desc='Your saved calendar will stay unchanged until you approve this draft.';foot=nav+btn('delete','Remove',null,'danger');
   }else if(screen==='add'){
    h='Add to '+short[day];desc='Run or ride after the gym, or add an exercise to your strength session.';
-   body='<label>Activity<select id="wsAddition">'+opts([['run','Run'],['cycle','Ride'],...allowed().map(([n])=>[n,n]),...ycLibrary().map(n=>[n,n])],goals.includes(6)&&!goals.includes(5)?'cycle':'run')+'</select></label><label>Time slot<select id="wsSlot">'+opts(names.map((x,i)=>[i,x+' · '+times[i]]),addTime<0?2:addTime)+'</select></label><label>Cardio duration<select id="wsLength">'+opts([15,...sizes].map(x=>[x,x+' min']),30)+'</select></label><small>Extra lifts join the existing gym session when there is one.</small>';foot=nav+btn('insert','Add',null,'main');
+   body=btn('customLift','＋ Custom exercise · ✧ AI optional',null,'toggle')+'<label>Activity<select id="wsAddition">'+opts([['@custom','＋ Create exercise…'],['run','Run'],['cycle','Ride'],...allowed().map(([n])=>[n,n]),...draftNames().map(n=>[n,n])],goals.includes(6)&&!goals.includes(5)?'cycle':'run')+'</select></label><label>Time slot<select id="wsSlot">'+opts(names.map((x,i)=>[i,x+' · '+times[i]]),addTime<0?2:addTime)+'</select></label><label>Cardio duration<select id="wsLength">'+opts([15,...sizes].map(x=>[x,x+' min']),30)+'</select></label><small>Extra lifts join the existing gym session when there is one.</small>';foot=nav+btn('insert','Add',null,'main');
   }else if(busy){
    h='Building your week…';desc='Matching your available days, equipment and priorities.';body='<div class="wsBox">Your calendar stays unchanged until you approve.</div>';foot=btn('cancel','Cancel');
   }else if(step===6){
@@ -8767,7 +8767,51 @@ function weekStudio(){
   if(screen==='note'){h='Coach’s note';desc=week.autoChanges?.length?'Original AI note. Check Review for the adjusted sessions.':'From the original draft, before manual edits.';body='<p class="wsBox">'+esc(week.coachNote||'No note for this week.')+'</p>';foot=nav;status=''}
   ui.innerHTML='<div class="wsFrame"><header><div class="wsLine"><strong>WEEKLY COACH　/　'+(step===6?'REVIEW':(step+1)+' OF 6')+'</strong>'+btn('close','Close ×')+'</div><div class="wsSteps">'+Array.from({length:6},(_,i)=>'<i class="'+(step>=i?'lit':'')+'"></i>').join('')+'</div><h2 id="wsTitle" tabindex="-1">'+esc(h)+'</h2><small>'+esc(desc)+'</small></header><section>'+body+'</section><footer>'+(msg?'<div role="alert">'+esc(msg)+'</div>':'')+status+'<div class="wsLine">'+foot+'</div></footer></div>';
  }
- function mutate(op){
+ // Names in an unapproved week stay local to that draft.
+ function draftNames(){
+  const unique=new Map(),known=new Set(NF_WEEK_EXERCISE_CATALOGUE.map(x=>x[0].toLowerCase()));
+  for(const name of [...ycLibrary(),...(week?.days||[]).flatMap(d=>d.sessions.flatMap(s=>(s.exercises||[]).flatMap(e=>[e.name,e.alternative])))])
+   if(typeof name==='string'&&ycValid(name)&&!known.has(name.toLowerCase())&&!unique.has(name.toLowerCase()))unique.set(name.toLowerCase(),name);
+  return [...unique.values()];
+ }
+ function openMovement(mode){
+  const current=week,at=day,view=screen,owner=window.nfSocialCloudContext?.()?.user?.id||'';
+  const adding=mode==='add',alt=mode==='alt';
+  const lift=current.days[at].sessions.find(s=>s.kind==='strength');
+  const time=lift?.time||times[Number($ai('wsSlot')?.value)]||'';
+  const target=adding?null:$ai(alt?'wsAlternative':'wsExercise');
+  const entry={title:MON[at]+' · '+fmt(current.days[at].date)+' · Gym '+time,sets:adding?3:Number($ai('wsSets').value),reps:adding?8:Number($ai('wsReps').value)};
+  entry.apply=(raw,sets,reps)=>{
+   if(!ui.open||current!==week||day!==at||screen!==view||owner!==(window.nfSocialCloudContext?.()?.user?.id||''))return 'The draft changed. Reopen the exercise builder.';
+   const clean=ycClean(raw),k=clean.toLowerCase();
+   if(!ycValid(clean))return 'Enter an exercise name up to 80 characters without special symbols.';
+   if(!alt&&(!Number.isInteger(sets)||sets<1||sets>6||!Number.isInteger(reps)||reps<1||reps>30))return 'Choose 1–6 sets and 1–30 reps.';
+   const name=[...NF_WEEK_EXERCISE_CATALOGUE.map(x=>x[0]),...draftNames()].find(n=>n.toLowerCase()===k)||clean;
+   if(lift?.exercises.some((e,index)=>(adding||alt||index!==edit.k)&&ycClean(e.name).toLowerCase()===k))return 'That exercise is already in this session.';
+   if(adding){
+    try{
+     const row=plannedExercise(name,sets,reps);
+     mutate('insert',{...row,baseSets:sets,baseKg:row.kg,userEdited:true});
+    }catch(e){return e.message}
+    draw();
+   }else{
+    if((alt?$ai('wsExercise'):$ai('wsAlternative')).value.toLowerCase()===k)return 'Choose a different exercise and alternative.';
+    if(!Array.from(target.options).some(o=>o.value===name))target.add(new Option(name,name));
+    target.value=name;target.dataset.last=name;
+    if(!alt){$ai('wsSets').value=sets;$ai('wsReps').value=reps}
+   }
+   return '';
+  };
+  window.ycOpen(mode,-1,entry);
+ }
+ ui.onchange=ev=>{
+  const field=ev.target,mode=({wsAddition:'add',wsExercise:'replace',wsAlternative:'alt'})[field.id];
+  if(!mode||field.tagName!=='SELECT')return;
+  if(field.value!=='@custom'){field.dataset.last=field.value;return}
+  field.value=field.dataset.last??Array.from(field.options).find(o=>o.defaultSelected)?.value??'';
+  openMovement(mode);
+ };
+ function mutate(op,custom=null){
   const ds=copy(week.days),src=ds[day].sessions;
   let dest=day;
   function add(k,e){
@@ -8781,12 +8825,12 @@ function weekStudio(){
    }
    if(e){
     if(t.exercises.some(x=>x.name===e.name)||t.exercises.length>=15)throw Error('That exercise is already there or the session is full.');
-    t.exercises.push(e);t.title='Strength';t.minutes=setsTime(t);
+    t.exercises.push(e);if(!custom)t.title='Strength';t.minutes=custom?Math.max(t.minutes,setsTime(t)):setsTime(t);
    }
   }
   if(op==='insert'){
    const v=$ai('wsAddition').value;
-   if(['run','cycle'].includes(v))add(v);else add('strength',plannedExercise(v,3,8));
+   if(custom)add('strength',custom);else if(['run','cycle'].includes(v))add(v);else add('strength',plannedExercise(v,3,8));
   }else{
    const {j,k}=edit,s=src[j];
    if(op==='apply')dest=+$ai('wsDest').value;
@@ -8823,8 +8867,10 @@ function weekStudio(){
   const before=saved();db.nfAIPlans??={};
   const approved=copy({...week,approved:true,approvedAt:new Date().toISOString()});
   const previousArchive=nfTrainStore();db.nfTrainSessionArchiveV1=nfTrainArchiveForWeekChange(start,approved);
+  const previousNames=db.ypExerciseNames,updatedNames=draftNames();
   db.nfAIPlans[start]=approved;
-  try{save()}catch(e){db.nfTrainSessionArchiveV1=previousArchive;if(before)db.nfAIPlans[start]=before;else delete db.nfAIPlans[start];throw Error('Could not save. Check storage and retry.')}
+  if(updatedNames.length)db.ypExerciseNames=updatedNames;
+  try{save()}catch(e){if(previousNames===undefined)delete db.ypExerciseNames;else db.ypExerciseNames=previousNames;db.nfTrainSessionArchiveV1=previousArchive;if(before)db.nfAIPlans[start]=before;else delete db.nfAIPlans[start];throw Error('Could not save. Check storage and retry.')}
   original=JSON.stringify(approved);
   const badge=$ai('nfAIApprovedLabel');badge.hidden=false;badge.textContent='✓ '+shortRange()+' saved';
   ui.close();host.open=false;step=0;screen='';week=null;
@@ -8856,6 +8902,7 @@ function weekStudio(){
     if(new Set(Object.values(row).map(t=>t.kind)).size!==Object.keys(row).length)throw Error('This activity already has a slot. Clear it before moving it.');
     slots[pickDay]=row;screen='';
    }
+   if(op==='customLift'){openMovement('add');return}
    if(op==='history'){screen='history';page=0}
    if(op==='useLog'){useLog=!useLog;page=0}
    if(op==='useRing'){useRing=!useRing;page=0}
@@ -12023,25 +12070,26 @@ pathStats();
 <small>Uses one AI check-in and shares your description and usual coaching summaries. Your coach may save a note. Review the suggestion before saving.</small>
 <button type="button" id="ycSuggest" class="secondary">Suggest exercise</button></details>
 <output id="ycStatus" role="status"></output>
-<small>Saved names appear in your exercise lists. You can type a name and save without AI.</small>
+<small id="ycHint"></small>
 <div class="ycPair"><button id="ycCancel" type="button" class="secondary">Cancel</button><button id="ycSave" class="primary" type="submit">Add exercise</button></div>
 </form></dialog>
 <script>
 (()=>{
  const el=id=>document.getElementById(id),box=el('ypCreate'),form=el('ycForm'),name=el('ycName'),sets=el('ycSets'),reps=el('ycReps'),status=el('ycStatus'),ask=el('ycSuggest'),desc=el('ycPrompt');
  let ctx=null,serial=0;
- window.ycOpen=(mode='add',i=-1)=>{
-  const s=nfActiveTrainSession(),e=s.ex[i];
-  if(['empty','history'].includes(s.source)||mode!=='add'&&(!e||nfTrainExerciseLocked(s,e[0])))return;
-  ctx={mode,i,id:s.sessionId,day:s.date,original:e?.[0],owner:window.nfSocialCloudContext?.()?.user?.id||''};
+ window.ycOpen=(mode='add',i=-1,weekly=null)=>{
+  const s=weekly?null:nfActiveTrainSession(),e=s?.ex[i];
+  if(!weekly&&(['empty','history'].includes(s.source)||mode!=='add'&&(!e||nfTrainExerciseLocked(s,e[0]))))return;
+  ctx={mode,i,weekly,id:s?.sessionId,day:s?.date,original:e?.[0],owner:window.nfSocialCloudContext?.()?.user?.id||''};
   form.reset();serial++;ask.disabled=false;status.textContent='';el('ycAI').open=false;
   el('ycTitle').textContent=mode==='alt'?'Custom alternative':mode==='replace'?'Replace exercise':'Custom exercise';
-  el('ycSession').textContent=s.name+' · '+s.date+(e?' · '+e[0]:'');
-  el('ycSave').textContent=mode==='alt'?'Save alternative':mode==='replace'?'Replace':'Add exercise';
+  el('ycSession').textContent=weekly?weekly.title:s.name+' · '+s.date+(e?' · '+e[0]:'');
+  el('ycSave').textContent=weekly?(mode==='add'?'Add to draft':'Use in editor'):mode==='alt'?'Save alternative':mode==='replace'?'Replace':'Add exercise';
   el('ycNumbers').hidden=sets.disabled=reps.disabled=mode==='alt';
-  sets.max=nfTrainApprovedItem(s)?6:15;
-  sets.value=e?.[1]||el('nfNewTrainSets')?.value||3;
-  reps.value=parseInt(e?.[2],10)||el('nfNewTrainReps')?.value||8;
+  sets.max=weekly||nfTrainApprovedItem(s)?6:15;
+  sets.value=weekly?.sets||e?.[1]||el('nfNewTrainSets')?.value||3;
+  reps.value=weekly?.reps||parseInt(e?.[2],10)||el('nfNewTrainReps')?.value||8;
+  el('ycHint').textContent=weekly?(mode==='add'?'This adds the exercise to your draft. The session may extend to fit the new sets. Save the week to keep it.':'Apply your changes, then save the week to keep this name.'):'Saved names appear in your exercise lists. You can type a name and save without AI.';
   box.showModal();box.scrollTop=0;
  };
  box.addEventListener('close',()=>{serial++;ctx=null;form.reset();status.textContent=''});
@@ -12049,6 +12097,11 @@ pathStats();
  el('ycCancel').onclick=()=>box.close();
  form.onsubmit=ev=>{
   ev.preventDefault();if(!ctx)return;
+  if(ctx.weekly){
+   const error=ctx.weekly.apply(name.value,+sets.value,+reps.value);
+   if(error){status.textContent=error;return}
+   box.close();return;
+  }
   const err=ycSaveMovement(ctx,name.value,+sets.value,+reps.value);
   if(err){status.textContent=err;return}
   box.close();
