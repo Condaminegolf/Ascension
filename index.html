@@ -4274,6 +4274,73 @@ const library=[
 const esc=nfSafeMarkup,normal=s=>String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const guides=new Map();
 for(const [names,...data] of library)for(const title of names.split('|'))guides.set(normal(title),{title,data});
+// Joint coordinates follow the exercise card skeleton. Additional points
+// represent a rear leg, foot, anchor, or machine contact.
+const variants=[
+ ['Push Up','push','Place hands just outside shoulder width, with your body in one line.','Lower your chest between your hands, then press the floor away.','Letting your hips drop.'],
+ ['Diamond Push Up','narrow','Bring hands close together beneath your chest. Adjust the gap for wrist comfort.','Keep elbows close as you lower and press up as one unit.','Forcing your hands together despite discomfort.'],
+ ['Pike Push Up','pike','Lift hips high, hands shoulder width apart and knees soft.','Bend your elbows and lower your head slightly ahead of your hands. Press back without resting on your head.','Dropping the hips into a regular push-up.'],
+ ['Bodyweight Squat','air','Plant your feet in a comfortable stance. Reach forward for balance.','Bend hips and knees together, then push through the whole foot to stand.','Lifting your heels.'],
+ ['Reverse Lunge','lunge','Stand tall with space to step backwards.','Step back, lower the rear knee, then push through the front foot to return. Alternate sides.','Stepping directly behind the front foot and losing balance.'],
+ ['Glute Bridge','bridge','Lie on your back with knees bent and feet planted.','Lift the hips until shoulders, hips and knees line up. Lower slowly.','Arching the lower back to lift higher.'],
+ ['Reverse Crunch','tuck','Lie on your back, arms alongside your body and knees bent.','Curl your pelvis towards your ribs, lifting your tailbone slightly. Roll back down slowly.','Using a swing of the legs for momentum.'],
+ ['Calf Raise','calf','Stand near a stable support with feet parallel.','Rise onto the balls of your feet, pause, then lower your heels slowly.','Rolling onto the outside edges of your feet.'],
+ ['Cable Crunch','crunch','Kneel facing a high pulley. Hold the rope beside your head.','Bring ribs towards pelvis while keeping hips steady. Ease back up.','Pulling with your arms or sitting back.'],
+ ['Pull Up','hang','Use a secure bar with palms facing away and a comfortable grip.','Draw elbows down to lift your chest towards the bar. Lower with control.','Kicking or craning your neck.'],
+ ['Chin Up','chin','Hold a secure bar with palms facing you, hands near shoulder width.','Draw elbows towards your ribs and lift smoothly. Lower under control.','Swinging to start the rep.'],
+ ['Leg Press','sled','On a seated leg press, keep your back supported and feet flat on the plate.','Push the plate away, keeping knees soft. Return only as far as your pelvis stays supported.','Letting the hips roll off the seat.'],
+ ['Leg Curl','legcurl','On a seated curl machine, align knees with the pivot and place the roller behind your lower legs.','Bend your knees to draw the roller down and back. Return slowly.','Lifting your thighs against the pad.'],
+ ['Leg Extension','extend','Align knees with the machine pivot and place the pad across your lower shins.','Straighten your knees smoothly and lower the pad with control.','Kicking the pad or lifting your hips.'],
+ ['Machine Chest Press','chest','Adjust the seat so the handles are level with your chest.','Keep your back supported and press forwards. Let the handles return slowly.','Shrugging or reaching your shoulders off the pad.'],
+ ['Band Row','brow','Secure the band at chest height and step back until it is taut.','Draw elbows back and bring hands to your ribs. Return slowly.','Leaning back to stretch the band.'],
+ ['Band Squat','bsquat','Stand securely on the band with both feet. Hold the ends near your shoulders.','Keep the band secure while you squat and stand smoothly.','Letting the band slip under your feet.'],
+ ['Band Curl','bcurl','Stand on the middle of the band and hold the ends with palms forward.','Keep elbows at your sides as you curl and slowly lower.','Using your torso for momentum.'],
+ ['Band Pallof Press','bpallof','Stand side-on to a secure chest-height anchor. Hold the band at your sternum.','Press straight ahead without turning. Return to your chest and repeat on the other side.','Rotating towards the anchor.']
+];
+for(const [title,...data] of variants)guides.set(normal(title),{title,data});
+const otherNames={
+ 'Barbell Row':'Barbell Bent-Over Row','Dumbbell Row':'Dumbbell Bent-Over Row','Dumbbell Shoulder Press':'Dumbbell Overhead Press','Goblet Squat':'Dumbbell Goblet Squat','Dumbbell Curl':'Dumbbell Biceps Curl','Hammer Curl':'Dumbbell Hammer Curl','Lat Pulldown':'Cable Lat Pulldown','Seated Cable Row':'Cable Seated Row','Tricep Pushdown':'Cable Triceps Pressdown','Cable Curl':'Cable Biceps Curl','Face Pull':'Cable Face Pull','Pallof Press':'Cable Pallof Press','Ab Roller':'Ab Wheel Rollout'
+};
+for(const [title,key] of Object.entries(otherNames))guides.set(normal(title),{title,data:guides.get(normal(key)).data});
+const legacy=new Map();
+for(const [label,names] of Object.entries({
+ 'Push Up':'pushup|pushups|push ups|bodyweight push up','Pike Push Up':'pike pushup|pike push ups','Diamond Push Up':'diamond pushup|diamond push ups',
+ 'Pull Up':'pullup|pullups|pull ups','Chin Up':'chinup|chinups|chin ups','Leg Curl':'seated leg curl|seated leg curls','Leg Press':'seated leg press',
+ 'Tricep Pushdown':'triceps pushdown|tricep pressdown|triceps pressdown|cable tricep pushdown|cable triceps pushdown|rope pushdown|triceps push down',
+ 'Ab Roller':'ab wheel|ab roll out|ab roller rollout|ab wheel roll out','Lat Pulldown':'lat pull down|cable lat pull down',
+ 'Calf Raise':'standing calf raise|standing calf raises','Band Row':'resistance band row','Band Curl':'resistance band curl',
+ 'Barbell Romanian Deadlift':'barbell rdl|rdl|romanian deadlift','Barbell Squat':'back squat|barbell back squat','Barbell Bench Press':'bench press|flat barbell bench press',
+ 'Barbell Overhead Press':'ohp|barbell ohp','Dumbbell Romanian Deadlift':'dumbbell rdl','Cable Curl':'cable bicep curl','Dumbbell Curl':'dumbbell bicep curl'
+}))for(const n of names.split('|'))legacy.set(n,normal(label));
+function guideFor(name){
+ const n=normal(name).replace(/^db /,'dumbbell ').replace(/^bb /,'barbell ');
+ for(const k of [n,n.replace(/s$/,''),n.replace(/es$/,'')]){
+  const g=guides.get(legacy.get(k)||k);if(g)return g;
+ }
+}
+const seatBase='M62 51L74 121H152 M99 121V170 M73 170H137';
+const chair='75 41 79 60 86 110 139 110 ';
+const hands=' 88 92 111 112';
+Object.assign(moves,{
+ push:['198 87 179 97 123 119 81 136 39 154 179 131 179 165','212 136 191 136 131 143 85 148 39 154 158 145 179 165'],
+ narrow:['198 87 179 97 123 119 81 136 39 154 173 131 168 165','212 136 191 136 131 143 85 148 39 154 157 143 168 165'],
+ pike:['176 98 160 108 127 62 89 110 51 158 169 135 181 165','202 143 184 133 151 80 101 119 51 158 156 148 181 165'],
+ air:['128 25 125 44 120 89 124 127 122 165 149 70 180 79','122 73 108 87 82 124 122 127 122 165 143 87 178 87'],
+ lunge:['158 25 154 44 150 89 154 127 151 165 158 74 172 92 146 127 143 165','131 62 125 81 117 125 155 127 151 165 129 111 143 129 97 157 60 154'],
+ bridge:['40 158 62 158 123 158 158 116 191 165 94 162 126 165','40 158 62 158 112 124 158 96 191 165 94 162 126 165'],
+ tuck:['40 158 62 158 123 158 123 112 169 112 94 162 126 165','40 158 62 158 112 135 85 98 121 71 94 162 126 165'],
+ calf:['125 39 125 58 125 100 125 133 125 165 137 88 161 108 147 168','131 23 131 42 131 84 131 117 131 149 137 74 161 108 147 168','M165 65V170'],
+ crunch:['133 46 120 63 106 113 130 164 77 164 147 78 143 48 224 15','176 115 157 111 106 113 130 164 77 164 154 140 181 111 224 15','M224 15V168'],
+ hang:['130 65 130 81 130 120 130 143 121 166 149 58 155 30','130 13 130 31 130 72 130 102 121 130 168 48 155 30','front'],
+ chin:['130 65 130 81 130 120 130 143 121 166 144 58 146 30','130 13 130 31 130 72 130 102 121 130 161 47 146 30','front'],
+ sled:['75 41 79 60 86 110 126 80 165 111 88 92 111 112','75 41 79 60 86 110 138 100 188 111 88 92 111 112',seatBase+' M145 139H247'],
+ legcurl:[chair+'191 112'+hands,chair+'122 159'+hands,seatBase],
+ extend:[chair+'139 162'+hands,chair+'191 110'+hands,seatBase],
+ chest:[chair+'139 162 55 88 104 78',chair+'139 162 114 69 149 78',seatBase],
+ brow:['97 27 97 47 97 98 97 131 97 165 132 58 168 63 235 63','97 27 97 47 97 98 97 131 97 165 70 72 107 78 235 63','M235 20V170'],
+ bsquat:moves.squat,bcurl:moves.curl,bpallof:moves.core
+});
+
 function demo(move,title){
  let [start,end,base]=moves[move];
  if(/rear.delt|romanian/i.test(title))[start,end]=[end,start];
@@ -4292,7 +4359,29 @@ function demo(move,title){
    const length=Math.hypot(x,y)*(1-t)+Math.hypot(u,v)*t;
    out[k]=out[r]+length*Math.cos(angle);out[k+1]=out[r+1]+length*Math.sin(angle);
   }
-  if(base!=='front'){rotate(1,5);rotate(5,6)}
+  // Solve the middle joint for a planted foot or fixed grip.
+  function bend(i,j,k,len,sign){
+   const x=out[2*i],y=out[2*i+1],dx=out[2*k]-x,dy=out[2*k+1]-y;
+   const d=Math.hypot(dx,dy)||1,h=sign*Math.sqrt(Math.max(0,len*len-d*d/4));
+   out[2*j]=x+dx/2-h*dy/d;out[2*j+1]=y+dy/2+h*dx/d;
+  }
+  if(['push','narrow','pike'].includes(move))bend(1,5,6,34,1);
+  else if(['chin','hang'].includes(move))bend(1,5,6,28,1);
+  else if(['chest','brow'].includes(move))bend(1,5,6,37,1);
+  else if(base!=='front'&&move!=='crunch'&&move!=='calf'){rotate(1,5);rotate(5,6)}
+  if(['air','bsquat','lunge'].includes(move))bend(2,3,4,39,-1);
+  if(move==='lunge'){
+   out[17]-=13*Math.sin(t*Math.PI);bend(2,7,8,38,-1);
+  }
+  if(move==='bridge')bend(2,3,4,51,-1);
+  if(move==='sled'){out[8]=162+26*t;bend(2,3,4,52,-1)}
+  if(move==='legcurl'||move==='extend')rotate(3,4);
+  if(move==='calf'){out[8]=147-Math.sqrt(493-(168-out[9])**2);out.push(147,168)}
+  if(move==='bsquat'||move==='bcurl')out.push(out[8],out[9]);
+  if(move==='bpallof')out.push(39,56);
+  if(move==='sled')out.push(out[8]+5,out[9]-29,out[8]+5,out[9]+28);
+  if(['push','narrow','pike'].includes(move))out.push(out[8]+8,168);
+  if(move==='lunge')out.push(out[16]+11,out[17]+11*t);
   return out.map(n=>Math.round(n*10)/10);
  });
  function animate(key,get){
@@ -4301,16 +4390,24 @@ function demo(move,title){
  }
  function line(from,to,colour,width){
   const pair=v=>point(v,from)+' '+point(v,to);
-  return '<polyline points="'+pair(a)+'" stroke="'+colour+'" stroke-width="'+width+'">'+animate('points',pair)+'</polyline>';
+  return '<polyline points="'+pair(frames[0])+'" stroke="'+colour+'" stroke-width="'+width+'">'+animate('points',pair)+'</polyline>';
  }
- function dot(i,r,color){return '<circle fill="'+color+'" cx="'+a[i*2]+'" cy="'+a[i*2+1]+'" r="'+r+'">'+animate('cx',v=>v[2*i])+animate('cy',v=>v[2*i+1])+'</circle>'}
+ function dot(i,r,color){return '<circle fill="'+color+'" cx="'+frames[0][i*2]+'" cy="'+frames[0][i*2+1]+'" r="'+r+'">'+animate('cx',v=>v[2*i])+animate('cy',v=>v[2*i+1])+'</circle>'}
+ let rig='';
+ if(['brow','crunch','bsquat','bcurl','bpallof'].includes(move))rig=line(6,7,'#d6ba86',3)+dot(7,4,'#d6ba86');
+ if(move==='sled')rig=line(7,8,'#7391af',9);
+ if(move==='hang'||move==='chin')rig='<path d="M58 30H202" stroke="#94afc8" stroke-width="6"/>';
+ if(move==='calf'||['push','narrow','pike'].includes(move))rig=line(4,7,'#94afc8',7);
+ if(move==='legcurl'||move==='extend')rig=line(3,4,'#445d78',17)+dot(4,10,'#d6ba86');
+ if(move==='lunge')rig=line(8,9,'#526b83',7);
+ const track=['push','narrow','pike','hang','chin','calf','lunge','air','bsquat'].includes(move)?1:['bridge','tuck'].includes(move)?2:['legcurl','extend','sled'].includes(move)?4:6;
  const mint='#8be8d2',ink='#94afc8',limb=line(1,5,mint,10)+line(5,6,mint,8)+dot(6,6,'#f1fbff');
  const body=line(0,1,ink,8)+dot(0,12,'#cedff3')+line(1,2,ink,19)+line(2,3,ink,14)+line(3,4,ink,10);
- return '<div class="ec-motion"><svg viewBox="0 0 260 182" role="img" aria-label="'+esc(title)+' movement pattern" fill="none" stroke-linecap="round"><path stroke="#3c566e" stroke-width="3" d="M18 172H242 '+(base&&base!=='front'?base:'')+'"/><path stroke="#698197" stroke-dasharray="3 5" d="M'+frames.slice(0,13).map(v=>point(v,6)).join(' L')+'"/>'+(move==='split'?line(2,7,'#526b83',12)+line(7,8,'#526b83',9):'')+body+(base==='front'?'<g transform="translate(260 0) scale(-1 1)">'+limb+'</g>':'')+limb+(move==='wheel'?dot(6,15,'#638d91'):'')+'</svg><button type="button" data-motion>Pause</button></div>';
+ return '<div class="ec-motion"><svg viewBox="0 0 260 182" role="img" aria-label="'+esc(title)+' movement pattern" fill="none" stroke-linecap="round"><path stroke="#3c566e" stroke-width="3" d="M18 172H242 '+(base&&base!=='front'?base:'')+'"/><path stroke="#698197" stroke-dasharray="3 5" d="M'+frames.slice(0,13).map(v=>point(v,track)).join(' L')+'"/>'+rig+(move==='split'||move==='lunge'?line(2,7,'#526b83',12)+line(7,8,'#526b83',9):'')+body+(base==='front'?'<g transform="translate(260 0) scale(-1 1)">'+limb+'</g>':'')+limb+(move==='wheel'?dot(6,15,'#638d91'):'')+'</svg><button type="button" data-motion>Pause</button></div>';
 }
 function technique(name){
- const g=guides.get(normal(name));
- if(!g)return '<p>No movement guide for this custom exercise. Check the exact movement with a coach before loading it.</p>';
+ const g=guideFor(name);
+ if(!g)return '<p>Custom exercise · Choose a guide to view without changing your log.</p><label>Technique guide<select data-guide><option value="">Choose movement…</option>'+[...guides.values()].map(x=>x.title).sort().map(n=>'<option>'+esc(n)+'</option>').join('')+'</select></label><div data-example></div>';
  const [move,...text]=g.data;
  return demo(move,name)+'<small>Movement pattern · schematic</small>'+text.map((v,i)=>'<details '+(i===1?'open':'')+'><summary>'+['Setup','Execution','Common mistake'][i]+'</summary><p>'+esc(v)+'</p></details>').join('');
 }
@@ -4366,7 +4463,7 @@ function ranked(s,i){
   const {direct,assist,totals}=load(name,date),prev=nfLastExerciseResult(name,s.date);
   const impact=group=>(totals[group]?.direct||0)+(totals[group]?.assist||0)/2;
   const stress=Math.max(0,...direct.map(g=>impact(g)/6),...assist.map(g=>impact(g)/8));
-  const exact=guides.get(normal(origin))?.data===guides.get(normal(name))?.data;
+  const exact=!!guideFor(origin)&&guideFor(origin).data===guideFor(name)?.data;
   const common=direct.some(g=>from.direct.includes(g));
   const history=prev&&Date.parse(s.date)-Date.parse(prev.date)<=90*86400000;
   const score=(name===s.alternatives?.[s.ex[i][0]]?200:0)+(name===origin?100:0)+(exact?4:common?2:0)+(history?1:0)-Math.min(3,stress)-(stress>=1?6:0);
@@ -4376,7 +4473,10 @@ function ranked(s,i){
 }
 const groups=[[0,1,2],[3],[4,6],[5,13,6],[7],[8,10],[9,12],[11,18],[14],[15],[16,17]];
 const tools=['Barbell','Cable','Dumbbell','Bodyweight','Ab wheel'];
-const equipment=n=>tools.find(t=>n.includes(t))||'Cable';
+const equipment=n=>{
+ const tag=NF_WEEK_EXERCISE_CATALOGUE.find(x=>x[0]===n)?.[1];
+ return ['Bodyweight','Barbell','Bench','Dumbbell','Cable','Ab wheel','Pull-up bar','Machine','Band'][tag]||tools.find(t=>n.includes(t))||'Cable';
+};
 function choices(session,i){
  const [current]=session.ex[i],prior=session.ecOriginal?.[current],idx=library.findIndex(v=>v[0].split('|').some(x=>normal(x)===normal(current)));
  const matches=groups.filter(g=>g.includes(idx)).flat();
@@ -4442,6 +4542,13 @@ root.addEventListener('click',ev=>{
  }
 });
 root.addEventListener('change',e=>{
+ if(e.target.matches('[data-guide]')){
+  const box=e.target.closest('.ec-info').querySelector('[data-example]');
+  box.innerHTML=e.target.value?technique(e.target.value):'';
+  const button=box.querySelector('[data-motion]');
+  if(button&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)motion(button,true);
+  return;
+ }
  if(e.target.matches('[data-gear]'))e.target.closest('.ec-info').querySelectorAll('[data-kit]').forEach(b=>b.hidden=!!(b.dataset.kit&&e.target.value&&b.dataset.kit!==e.target.value));
 });
 root.addEventListener('keydown',e=>{
@@ -8965,6 +9072,9 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
  ];
  function musclesFor(label){
   const key=String(label||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  if(key==='band curl')return [null,['biceps']];
+  if(key==='pike push up')return [null,['front delts'],['triceps']];
+  if(key==='diamond push up')return [null,['triceps'],['chest','front delts']];
   return musclePatterns.find(([pattern])=>pattern.test(key))||[];
  }
  window.nfWeekMuscles=musclesFor;
