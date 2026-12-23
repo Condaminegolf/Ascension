@@ -2659,6 +2659,17 @@ body:has(#weekStudio[open]){overflow:hidden}
 #insights #ypxAskPanel,#psShortcut{scroll-margin-top:calc(16px + env(safe-area-inset-top))}
 .pathPanel button:focus-visible,#ypxAskPanel button:focus-visible{outline:2px solid #90e7d5;outline-offset:2px}
 @media(max-width:370px){.pathPanel{padding:10px}.pathPanel .psBars,.pathPanel .psNav{gap:3px}.pathPanel .psNav button,#psPrompts button{font-size:12px;padding:3px}.psLine{font-size:13px}}
+</style><style>
+.twinFigure{display:flex;justify-content:space-evenly;text-align:center;gap:6px;padding:12px 0;border-radius:14px;background:radial-gradient(ellipse at center,#214055,#101e30)}
+.twinFigure svg{display:block;max-width:100%}
+#pathTwinBody label,.finisher label{display:grid;gap:5px;min-width:0;flex:1;color:#c4d8e6;font-size:13px}
+#pathTwinBody input,.finisher input{min-width:0;box-sizing:border-box;width:100%;font:16px system-ui;padding:10px;border:1px solid #44667a;border-radius:10px;background:#0d1829;color:#edf6ff}
+#pathTwinBody details{margin:14px 0;font-size:14px}
+#pathTwinBody summary{color:#96e8d6;cursor:pointer}
+#pathTwinBody [data-metrics]{width:100%}
+#pathTwinBody [data-twinai],.finisher button.primary{color:#102331;background:#90e7d5}
+#twinReply:not(:empty){font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#111e31;border-radius:12px}
+.finisher p{font-size:14px;line-height:1.45;margin:6px 0}
 </style></head><body><div id="nfStartupSplash" role="status" aria-live="polite" aria-label="YOUR PATH loading">
  <div class="nf-startup-content">
   <div class="nf-startup-symbol" aria-hidden="true"><img src="./your-path-mark.svg" alt="" decoding="async"></div>
@@ -2914,7 +2925,7 @@ body:has(#weekStudio[open]){overflow:hidden}
 </div></details></section><details id="nfAHTrain" class="nf-ah-train" hidden><summary><span>Apple Health workouts</span><span id="nfAHWorkoutCount">0</span></summary><div><label for="nfAHDate">Imported activity date</label><input type="date" id="nfAHDate"><p class="muted" id="nfAHTrainSteps"></p><div id="nfAHWorkoutList" aria-live="polite"></div><p class="muted">Review before logging. Workouts already in Strava, Oura or your training log should not be logged again. Importing the summary alone does not award XP.</p></div></details><details class="nf-train-add-other" id="nfTrainOther"><summary>＋ Add Other Session <span aria-hidden="true">⌄</span></summary><div class="nf-train-other-inner"><p class="nf-train-other-helper">Add another strength workout or record running, cycling, walking or other exercise for the selected date.</p><div class="field addDate"><label for="cardioDate">Session date</label><input id="cardioDate" type="date" required min="1900-01-01" max="9999-12-31"></div><div class="nf-train-other-actions" aria-label="Choose session type"><button type="button" class="secondary" onclick="nfTrainAddBlankSession()">＋ Strength</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'run')">↗ Run</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'cycle')">◉ Ride</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'walk')">◌ Walk</button><button type="button" class="secondary" onclick="nfTrainOpenCardio(nfTrainSelectedDate,'exercise')">＋ Other</button></div><details class="nf-train-session-chooser" id="nfTrainSessionChooser"><summary class="nf-train-session-disclosure-summary">Other strength sessions <span aria-hidden="true">⌄</span></summary><div class="nf-train-session-cards" id="nfTrainSessionCards"></div></details><details class="nf-cardio-disclosure" id="nfCardioDisclosure"><summary><span class="nf-cardio-disclosure-icon">↗</span><span><strong>Cardio &amp; endurance</strong><small>Run, ride, walk or other activity</small></span><span aria-hidden="true" class="nf-cardio-chevron">⌄</span></summary><div class="panel" id="cardioPanel"><div class="tag">CARDIO / ACTIVITY LOG</div><h2>Run · Cycle · Walk · Other Exercise</h2><p class="muted">Log distance activities or other exercise sessions (Yoga, HIIT, Pilates, Weight Training and more). Imported Strava and Oura sessions also appear in your history. Other Exercise contributes bounded XP and consistency, but not running, cycling or lifting milestones without those measurements.</p><div class="grid2"><div class="field"><label for="cardioType">Activity</label><select id="cardioType" onchange="renderCardioGoals()"><option value="run">Run</option><option value="cycle">Cycle</option><option value="walk">Walk</option><option value="exercise">Other Exercise</option></select></div><div class="field" id="cardioDistanceField"><label for="cardioDistance">Distance (km)</label><input id="cardioDistance" min="0.01" placeholder="e.g. 3.0" step="0.1" type="number"/></div><div class="field" id="cardioActivityNameField" style="display:none"><label for="cardioActivityName">Exercise (optional)</label><input id="cardioActivityName" maxlength="65" placeholder="Yoga, HIIT, weights, Pilates…"/></div><div class="field"><label for="cardioMinutes">Duration (minutes)</label><input id="cardioMinutes" min="1" placeholder="e.g. 25" step="1" type="number"/></div></div><div class="cardio-target" id="cardioTargetInfo"></div><button class="primary" onclick="saveCardio()">LOG ACTIVITY &amp; EARN XP</button><div class="cardio-recent" id="cardioRecent"></div></div></details></div></details><section id="trainPrefs" aria-label="Training settings" hidden><details class="nf-train-display-options" id="nfTrainDisplayOptions"><summary>Display options</summary><div class="nf-train-option-label">Workout detail</div><div aria-label="Workout detail level" class="nf-training-mode" role="group"><button aria-pressed="true" data-nf-workout-view="beginner" id="nfBeginnerMode" type="button">Simple</button><button aria-pressed="false" data-nf-workout-view="advanced" id="nfAdvancedMode" type="button">Detailed</button></div><div class="nf-train-option-label">Exercise layout</div><div aria-label="Workout layout" class="nf-train-view-controls" role="group"><button class="secondary" id="nfTrainFocusButton" onclick="nfTrainingView('focus')" type="button">One at a time</button><button class="secondary" id="nfTrainAllButton" onclick="nfTrainingView('all')" type="button">All exercises</button></div></details>
 <details class="nf-training-rules"><summary>How workout saving, XP and rank work</summary><p>Enter actual weight and reps for each set, then tap Save completed sets. No ticking is required. Empty and incomplete sets stay in your draft for later. XP is awarded only once for each newly saved set.</p><p>Each promotion starts new XP, session, repetition and volume requirements at zero. Completed Strength Trials are permanently retained. Lifetime records remain intact, while inactivity may temporarily affect your visible rank.</p></details><details id="ghostHistory"><summary>Ghost weight history</summary><div><label><input id="ghostLearning" type="checkbox" checked> Personalise future targets</label><p>For rep ranges, complete every set at the same weight to build reps before increasing the load. Older logs count towards progression. Recovery comparisons need three days with saved targets. Pausing personalisation keeps standard progression and recovery checks active.</p><p>Muscle load estimates use the previous two calendar days. Direct sets count once and assisting sets count half. Progression pauses at six weighted sets for a primary muscle or eight for a supporting muscle. A possible plateau means three matching sessions within eight weeks without improvement in total reps or the lowest set.</p><p id="ghostScore"></p><select id="ghostFilter" aria-label="Filter ghost history by exercise"></select><div id="ghostList"></div><button id="ghostMore" type="button" class="secondary" hidden>Show older sessions</button></div></details><details class="nf-train-past" id="nfTrainPastDisclosure"><summary>Previous completed sessions</summary><div id="nfTrainPastSessions"></div></details></section></div><div id="logDates"><div class="dateNav"><button type="button" data-step="-5" aria-label="Previous five days">‹</button><span id="dateRange" aria-live="polite"></span><button type="button" id="dateToday">Today</button><button type="button" data-step="5" aria-label="Next five days">›</button></div><div aria-label="Training dates" class="days nf-rolling-days" id="days"></div>
 <p class="nf-train-date-caption" id="nfTrainDateCaption"></p></div></div></main>
-<main id="quests" class="hidden"><div class="panel"><div class="tag">TRAINING CHALLENGES</div><h2>Challenges &amp; Goals</h2><p class="muted">Daily quests now live on Home. Your monthly challenges and distance targets remain here.</p><button type="button" class="secondary" onclick="nfShowHomeQuests()">Go to Daily Quests</button></div><div class="panel"><div class="tag">ENDURANCE TARGETS</div><h3>Weekly Activity Goals</h3><p class="muted">Edit your distance goals whenever you need. Goals are targets, not prerequisites for earning activity XP.</p><div id="cardioGoalControls"></div><button class="primary" onclick="saveCardioGoals()">SAVE DISTANCE GOALS</button><div id="cardioWeeklyProgress"></div></div><div class="panel" id="monthlyChallengesPanel"><div class="tag">MONTHLY PROGRESSION</div><h2>Monthly Challenges</h2><p class="muted">One-time rewards per challenge, per calendar month. Log real activity to unlock; claimed rewards are reversed if a deleted activity causes you to fall below the target.</p><div id="monthlyChallenges"></div></div></main><main id="progress" class="hidden"><div class="panel"><h2>Body & Recovery Log</h2><div class="grid2"><div class="field"><label>Body weight (kg)</label><input type="number" id="bodyWeight" step="0.1" placeholder="140"></div><div class="field"><label>Waist (cm)</label><input type="number" id="waist" step="0.1" placeholder="Optional"></div><div class="field"><label>Daily steps</label><input type="number" id="stepsInput" placeholder="e.g. 7500"></div><div class="field"><label>Sleep (hours)</label><input type="number" id="sleepInput" step="0.1" placeholder="e.g. 8"></div></div><button class="primary" onclick="saveMetrics()">SAVE TODAY'S METRICS</button></div><div class="panel"><h3>Recent Workout History</h3><div id="history"></div></div><div class="panel"><h3>Endurance History</h3><div id="cardioHistory"></div></div><div class="panel"><div class="tag">BODY COMPOSITION</div><h2>Weight & Waist Goals</h2><div class="grid2"><div class="field"><label>Target weight (kg)</label><input id="targetWeight" type="number" min="30" max="350" step="0.1" value="110"></div><div class="field"><label>Target waist (cm, optional)</label><input id="targetWaist" type="number" min="30" max="250" step="0.1" placeholder="Optional"></div></div><button class="primary" onclick="ascSaveGoals()">SAVE BODY GOALS</button><div id="bodyGoalOverview"></div></div><div class="panel"><h3>Weight History</h3><div id="weightHistory"></div></div></main><main id="ranks" class="hidden"><div class="panel"><div class="tag">YOUR PATH / RANKS</div><h2>From F to S Rank</h2><p class="muted">Each rank requires NEW XP, training sessions, repetitions and volume earned since the previous promotion. These four counters reset to zero when you rank up. Bronze, Silver and Gold Strength Trials are permanent and never reset. C Rank onward needs Strength Trials; B needs 1 Gold, A needs 2, and S needs all 4 Gold. Lifetime training history and rewards are retained.</p><div id="rankList"></div></div><div class="panel"><h3>Achievement Badges</h3><div id="badges"></div></div><div class="panel"><h3>Strength Trials · Relative to Bodyweight</h3><p class="muted">Bench, squat, overhead press and Romanian deadlift milestones are scaled to your current bodyweight. Your best estimated 1-rep max (e1RM) is calculated from logged sets of 1–10 reps. These are game milestones, not medical or normative strength standards. Never attempt a max lift just to earn a badge.</p><div id="strengthBadges"></div></div><div class="panel"><div class="tag">YOUR MILESTONES</div><h2>Achievement Timeline</h2><p class="muted">Achievements are recorded when first reached and remain in your timeline. Milestone badges do not award extra XP.</p><div id="achievementTimeline"></div></div></main>
+<main id="quests" class="hidden"><div class="panel"><div class="tag">TRAINING CHALLENGES</div><h2>Challenges &amp; Goals</h2><p class="muted">Daily quests now live on Home. Your monthly challenges and distance targets remain here.</p><button type="button" class="secondary" onclick="nfShowHomeQuests()">Go to Daily Quests</button></div><div class="panel"><div class="tag">ENDURANCE TARGETS</div><h3>Weekly Activity Goals</h3><p class="muted">Edit your distance goals whenever you need. Goals are targets, not prerequisites for earning activity XP.</p><div id="cardioGoalControls"></div><button class="primary" onclick="saveCardioGoals()">SAVE DISTANCE GOALS</button><div id="cardioWeeklyProgress"></div></div><div class="panel" id="monthlyChallengesPanel"><div class="tag">MONTHLY PROGRESSION</div><h2>Monthly Challenges</h2><p class="muted">One-time rewards per challenge, per calendar month. Log real activity to unlock; claimed rewards are reversed if a deleted activity causes you to fall below the target.</p><div id="monthlyChallenges"></div></div></main><main id="progress" class="hidden"><div class="panel"><h2>Body & Recovery Log</h2><div class="grid2"><div class="field"><label>Body weight (kg)</label><input type="number" id="bodyWeight" step="0.1" placeholder="140"></div><div class="field"><label>Waist (cm)</label><input type="number" id="waist" step="0.1" placeholder="Optional"></div><div class="field"><label for="bodyFatPct">Body fat (%)</label><input type="number" id="bodyFatPct" min="1" max="85" step="0.1" placeholder="Optional"></div><div class="field"><label for="skeletalKg">Skeletal muscle (kg)</label><input type="number" id="skeletalKg" min="1" max="300" step="0.1" placeholder="Optional"></div><div class="field"><label>Daily steps</label><input type="number" id="stepsInput" placeholder="e.g. 7500"></div><div class="field"><label>Sleep (hours)</label><input type="number" id="sleepInput" step="0.1" placeholder="e.g. 8"></div></div><button class="primary" onclick="saveMetrics()">SAVE TODAY'S METRICS</button></div><div class="panel"><h3>Recent Workout History</h3><div id="history"></div></div><div class="panel"><h3>Endurance History</h3><div id="cardioHistory"></div></div><div class="panel"><div class="tag">BODY COMPOSITION</div><h2>Weight & Waist Goals</h2><div class="grid2"><div class="field"><label>Target weight (kg)</label><input id="targetWeight" type="number" min="30" max="350" step="0.1" value="110"></div><div class="field"><label>Target waist (cm, optional)</label><input id="targetWaist" type="number" min="30" max="250" step="0.1" placeholder="Optional"></div></div><button class="primary" onclick="ascSaveGoals()">SAVE BODY GOALS</button><div id="bodyGoalOverview"></div></div><div class="panel"><h3>Weight History</h3><div id="weightHistory"></div></div></main><main id="ranks" class="hidden"><div class="panel"><div class="tag">YOUR PATH / RANKS</div><h2>From F to S Rank</h2><p class="muted">Each rank requires NEW XP, training sessions, repetitions and volume earned since the previous promotion. These four counters reset to zero when you rank up. Bronze, Silver and Gold Strength Trials are permanent and never reset. C Rank onward needs Strength Trials; B needs 1 Gold, A needs 2, and S needs all 4 Gold. Lifetime training history and rewards are retained.</p><div id="rankList"></div></div><div class="panel"><h3>Achievement Badges</h3><div id="badges"></div></div><div class="panel"><h3>Strength Trials · Relative to Bodyweight</h3><p class="muted">Bench, squat, overhead press and Romanian deadlift milestones are scaled to your current bodyweight. Your best estimated 1-rep max (e1RM) is calculated from logged sets of 1–10 reps. These are game milestones, not medical or normative strength standards. Never attempt a max lift just to earn a badge.</p><div id="strengthBadges"></div></div><div class="panel"><div class="tag">YOUR MILESTONES</div><h2>Achievement Timeline</h2><p class="muted">Achievements are recorded when first reached and remain in your timeline. Milestone badges do not award extra XP.</p><div id="achievementTimeline"></div></div></main>
 <main class="hidden" id="hunter"><div class="ng-tab-sticky nch-tab-sticky"><div class="ng-tab-row nch-tab-row" role="tablist" aria-label="Character and Skill Tree"><button type="button" role="tab" id="nchTab-character" aria-controls="nchView-character" aria-selected="true" tabindex="0" data-nch-tab="character"><span aria-hidden="true">◇</span>Character</button><button type="button" role="tab" id="nchTab-skills" aria-controls="nchView-skills" aria-selected="false" tabindex="-1" data-nch-tab="skills"><span aria-hidden="true">✧</span>Skill Tree</button></div></div><section role="tabpanel" id="nchView-character" aria-labelledby="nchTab-character" data-nch-view="character">
 <div class="panel" id="nfCharacterEvolution"><div class="tag">AVATAR PROGRESSION</div><h2>Character Evolution</h2><div class="upgrade-grid"><div class="nf-avatar-column"><div aria-label="Athlete name and equipped title" aria-live="polite" class="nf-avatar-identity"><div class="nf-avatar-player-name" id="nfAvatarDisplayName">Athlete</div><div class="nf-avatar-player-title nf-avatar-title-empty" id="nfAvatarDisplayTitle">No title equipped</div></div><div class="avatar-frame" id="hunterAvatar"></div><div id="nfGameCharacterCrest" class="ng-character-crests"></div></div><div><div class="big" id="hunterEvoTitle"></div><p class="muted" id="hunterEvoInfo"></p><details class="nf-next-forms nf-collapsible" data-nf-panel="forms" id="nfNextFormsPanel"><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">RANK PROGRESSION</span><span class="nf-collapse-name">Next Forms</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><div class="skill" id="evoNext"></div><div class="nf-rank-strip" id="nfRankStrip"></div></div></details></div></div></div>
 
@@ -4989,7 +5000,7 @@ function claimQuest(id,checked){
 }
 function applyOuraHabits(records){db.ouraAutoHabits??={};for(const x of records){if(!x.date)continue;db.quests[x.date]??={};const q=db.quests[x.date];if(x.steps!=null&&Number.isFinite(Number(x.steps))){nfSyncStepQuest(x.date,x.steps);db.ouraAutoHabits[x.date+'_steps']=true;}const amount=x.sleepHours;if(amount!=null&&Number.isFinite(Number(amount))){const qualifies=Number(amount)>=7.5,previous=!!q.sleep;if(previous!==qualifies){q.sleep=qualifies;db.xp+=qualifies?50:-50}db.ouraAutoHabits[x.date+'_sleep']=true;}}db.xp=Math.max(0,db.xp)}
 function saveMetrics(){
- const fields=[['bodyWeight','weight',30,350],['waist','waist',30,300],['stepsInput','steps',0,150000],['sleepInput','sleep',0,24]];
+ const fields=[['bodyWeight','weight',30,350],['waist','waist',30,300],['bodyFatPct','bodyFatPct',1,85],['skeletalKg','skeletalKg',1,300],['stepsInput','steps',0,150000],['sleepInput','sleep',0,24]];
  const updates={};let invalid='';
  for(const [id,key,min,max] of fields){
   const raw=$(id)?.value.trim()||'';
@@ -5002,6 +5013,7 @@ function saveMetrics(){
  if(!Object.keys(updates).length){alert('Enter at least one metric.');return}
  const date=today(),previous=(db.metrics||[]).find(m=>m.date===date)||{};
  const entry={...previous,date,...updates};
+ if(entry.weight&&entry.skeletalKg&&entry.skeletalKg>entry.weight*(1-(entry.bodyFatPct||0)/100)){alert('Check muscle mass against bodyweight and body fat.');return}
  db.metrics=(db.metrics||[]).filter(m=>m.date!==date);db.metrics.push(entry);
  save();renderProgress();alert('Metrics saved. Other measurements from today were kept.');
 }function renderProgress(){$('history').innerHTML=db.workouts.length?db.workouts.slice(-12).reverse().map(w=>`<div class="history"><strong>${nfSafeMarkup(w.name)}</strong><div class="muted">${nfSafeMarkup(w.date)} · ${w.sets.length} sets · ${w.sets.reduce((a,s)=>a+s.kg*s.reps,0).toLocaleString()} kg volume</div></div>`).join(''):'<p class="muted">No workouts logged yet.</p>';$('weightHistory').innerHTML=db.metrics.filter(m=>m.weight).slice(-12).reverse().map(m=>`<div class="history">${m.date} <strong style="float:right">${m.weight} kg</strong></div>`).join('')||'<p class="muted">No weight entries yet.</p>'}function renderRanks(){
@@ -5965,6 +5977,7 @@ function power(){
  const athleticism=Math.round(.35*mobilityScore+.30*coreScore+.25*bodyweightScore+.10*balanceScore);
  return [['Strength',strength,'#f4aa55'],['Endurance',endurance,'#48a9ef'],['Discipline',discipline,'#ae8afa'],['Vitality',vitality,'#54d4a5'],['Athleticism',athleticism,'#f2ce68']].map(([name,score,color])=>[name,ascAttributeDecay(name,score),color]);
 }
+window.nfRefreshAthleticTests=()=>{renderAthlete();renderSkills()};
 window.saveAthleticTests=function(){
  db.athleticTests??={};
  for(const [key,id,max] of [['plank','athPlank',3600],['pushups','athPushups',500],['balance','athBalance',600]]){
@@ -9912,6 +9925,71 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   requestAnimationFrame(()=>input.scrollIntoView({block:'center'}));
  });
  // Session completion: actual saved stats, newly earned XP only, no XP for corrections.
+ // Optional finisher. Re-evaluate at save time in case a sync changed the day.
+ const finishes=[
+  ['pushups','Strict push-ups','reps',500,['chest','triceps','front delts','side delts','core','lower back'],'Use your usual strict form. Stop before form breaks.'],
+  ['plank','Plank hold','seconds',3600,['core','bracing','lower back','chest','front delts','triceps','quads','glutes'],'Use a forearm plank and stop when you lose position.'],
+  ['balance','Single-leg balance','seconds',600,['quads','glutes','calves','hamstrings','core','lower back'],'Stand beside a stable support. Record the shorter time from the two sides.'],
+  ['mobilityCm','Knee-to-wall mobility','cm',30,['quads','calves','hamstrings','glutes'],'Keep your heel down. Measure each foot’s comfortable toe-to-wall distance without forcing the stretch.']
+ ];
+ function finishChoice(d){
+  if(d!==today())return null;
+  const rec=window.nfOuraReadinessForCoach?.(d);
+  if(rec?.fresh&&(rec.level!=='steady'||rec.readiness!=null&&rec.readiness<70))return null;
+  const next=nfAddDays(d,1),prev=nfAddDays(d,-1),load=new Set(),recent=new Set(),future=new Set();
+  let unknown=false;
+  function mark(set,name){
+   const [,primary=[],assist=[]]=window.nfWeekMuscles?.(name)||[];
+   if(!primary.length&&set===load)unknown=true;
+   for(const g of [...primary,...assist])set.add(g);
+   if(/squat|deadlift|dead lift|romanian|\brdl\b|lunge|standing press|carry/i.test(name))set.add('bracing');
+  }
+  for(const w of db.workouts||[])if(w.date===d||w.date===prev)for(const x of w.sets||[])mark(w.date===d?load:recent,x.exercise);
+  if(unknown||!load.size)return null;
+  const legs=set=>['calves','quads','glutes','hamstrings'].forEach(g=>set.add(g));
+  for(const c of db.cardio||[])if([d,prev].includes(c.date)&&['run','cycle','ride','walk'].includes(c.type))legs(c.date===d?load:recent);
+  for(const day of [d,next]){
+   const groups=day===d?load:future;
+   for(const s of nfTrainSessionCatalog(day))if(s.source!=='history')for(const [name] of s.ex)mark(groups,name);
+   if(nfTrainCardioItems(day).some(x=>['run','cycle','ride'].includes(x.kind)))legs(groups);
+  }
+  const hist=db.nfAthleticTestHistory||{},last=k=>[...(hist[k]||[]),db.athleticTests?.[k]].map(x=>x?.date||'').sort().at(-1)||'';
+  if(finishes.some(([k])=>last(k)===d))return null;
+  const score=([k,,,max,groups])=>groups.filter(g=>recent.has(g)).length*100+groups.filter(g=>future.has(g)).length*200+
+    Math.max(0,30-Math.floor((Date.parse(d)-Date.parse(last(k)||'2000-01-01'))/86400000));
+  return finishes.filter(([k,,,,groups])=>last(k)<prev&&!groups.some(g=>load.has(g))&&(k==='mobilityCm'||!groups.some(g=>future.has(g)||recent.has(g)))).sort((a,b)=>score(a)-score(b))[0]||null;
+ }
+ let offer=null;
+ function finishPrompt(info){
+  try{return finishHTML(info)}catch(e){offer=null;console.warn('Finisher unavailable',e);return ''}
+ }
+ function finishHTML(info){
+  offer=null;
+  if(!info.complete||info.date!==today())return '';
+  const f=finishChoice(info.date);
+  if(!f)return '<p class="nf-v3-minor">No extra challenge today. Your workout is complete.</p>';
+  const [k,title,unit,max,groups,cue]=f,ankle=k==='mobilityCm';
+  offer={k,date:info.date,owner:window.nfSocialCloudContext?.()?.user?.id};
+  const input=n=>'<label>'+n+'<input type="number" inputmode="'+(ankle?'decimal':'numeric')+'" min="'+(ankle?'0':'1')+'" max="'+max+'" step="'+(ankle?'0.1':'1')+'" required></label>';
+  const best=db.athleticTests?.[k]?.value;
+  return '<div class="pathPanel finisher"><small>ATHLETICISM · OPTIONAL</small><strong>'+title+'</strong><p>'+cue+'</p><small>Selected to avoid today’s logged muscle groups. Skip if tired or uncomfortable.'+(best?' Best so far · '+Number(best)+' '+unit:'')+'</small><form id="finishForm"><div class="psNav">'+(ankle?input('Left · cm')+input('Right · cm'):input('Result · '+unit))+'</div><div class="psNav"><button type="button" data-pass>Skip</button><button class="primary" type="submit">Log challenge</button></div><output></output></form></div>';
+ }
+ const finishRoot=el('nfV3CompletionBody');
+ finishRoot.addEventListener('click',e=>{if(e.target.closest('[data-pass]')){offer=null;e.target.closest('.finisher').remove()}});
+ finishRoot.addEventListener('submit',e=>{
+  const form=e.target;if(form.id!=='finishForm')return;e.preventDefault();
+  const out=form.querySelector('output'),o=offer,f=o&&finishChoice(o.date);
+  if(!f||o.k!==f[0]||o.owner!==window.nfSocialCloudContext?.()?.user?.id){out.textContent='Your activity changed. Skip this challenge for today.';return}
+  const [k,title,unit,max]=f,ankle=k==='mobilityCm',values=Array.from(form.querySelectorAll('input'),i=>i.valueAsNumber);
+  if(values.length!==(ankle?2:1)||values.some(n=>!Number.isFinite(n)||n<0||n>max||!ankle&&!Number.isInteger(n))||Math.min(...values)<=0){out.textContent='Enter a valid result above zero.';return}
+  const v=Math.min(...values),date=o.date,oldTests=db.athleticTests,oldHist=db.nfAthleticTestHistory;
+  db.athleticTests={...oldTests};db.nfAthleticTestHistory={...oldHist,[k]:[...(oldHist?.[k]||[]).filter(x=>x.date!==date),{date,value:v}]};
+  if(ankle)db.athleticTests.mobilityMeasure={left:values[0],right:values[1],date};
+  if(v>=Number(oldTests?.[k]?.value||0))db.athleticTests[k]={date,value:v};
+  try{save()}catch{db.athleticTests=oldTests;db.nfAthleticTestHistory=oldHist;out.textContent='Save failed. Check your storage and retry.';return}
+  offer=null;form.closest('.finisher').textContent='✓ '+title+' · '+v+' '+unit+' saved in Athleticism';
+  window.nfRefreshAthleticTests?.();refreshSkill();
+ });
  window.nfV3AfterSave=function(info){
   if(!info||!info.setsAdded)return;
   const session=typeof nfTrainSessionCatalog==='function'?nfTrainSessionCatalog(info.date).find(s=>s.sessionId===info.sessionId):null;
@@ -9937,7 +10015,7 @@ window.nfAIGetApprovedWeek=()=>db.nfAIPlans?.[monday(today())]||null;
   const head=complete?'Session complete!':'Sets saved · Session in progress';
   const summary=`<p class="nf-v3-minor">${esc(info.name)} · ${esc(info.date)} · ${complete?'Great work finishing your planned sets.':'Your completed sets are preserved; return to finish the remainder.'}</p>`+
    `<div class="nf-v3-week-grid"><div class="nf-v3-kpi"><b>${fmt(info.allSets)}/${fmt(info.totalSets)}</b><small>Sets saved</small></div><div class="nf-v3-kpi"><b>${fmt(reps)}</b><small>Reps logged</small></div><div class="nf-v3-kpi"><b>${fmt(volume)}</b><small>Total volume (kg)</small></div><div class="nf-v3-kpi"><b>+${fmt(report?.xp??info.xpEarned)}</b><small>${report?.xp!=null?'Session XP':'XP this save'}</small></div></div>`+
-   (report?.html||'')+
+   finishPrompt(info)+(report?.html||'')+
    (newPR.length?`<div class="nf-v3-pr"><strong>✦ New strength record${newPR.length>1?'s':''}</strong><div>${newPR.join('<br>')}</div></div>`:'')+
    (complete?`<div class="nf-v3-pr">${earnedNodes?`✦ ${earnedNodes} new strength Skill Tree milestone${earnedNodes>1?'s':''} reached. `:''}${skillItems(names).length?'Skill Tree progress refreshed from your completed sets.':'Your completed sets are recorded in training history.'}</div>`:'')+
    `<p class="nf-v3-minor">${complete?'Your next workout will use these results to inform ghost targets.':'Previously saved sets can be edited later without earning XP again.'}</p>`;
@@ -11221,16 +11299,18 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   $('ypxAICaveat').textContent=r.caveat||'Patterns are associations, not proof of cause. This is not a medical diagnosis.';return true;
  }
  let ycBusy=false;
- window.ycDraft=async(description,max)=>{
+ window.ycDraft=async(description,max,scenario=false)=>{
   const hint=chatHint();
+  if(scenario&&(hint||ycBusy))throw Error(hint?.includes('Start checking')?'Enable AI in Insights to review the scenario.':hint||'Coach busy. Try shortly.');
   if(hint||ycBusy)throw Error(hint?.includes('Start checking')?'Enable AI in Insights with “Start checking in”, or enter your exercise manually.':hint||'An exercise request is already running.');
   const {client,user}=ctx(),metrics=computeSignals();
-  if(!metrics)throw Error('Your data is loading. Try again shortly or add the movement manually.');
-  const question='Identify one established strength exercise matching this description. In answer give only: Exercise name | sets | reps (example: Cable Row | 3 | 10). Use 1–'+max+' sets, 1–30 reps. If unclear ask for details. '+description;
+  if(!metrics)throw Error('Your data is loading. Try again shortly.');
+  const question=scenario?description:'Identify one established strength exercise matching this description. In answer give only: Exercise name | sets | reps (example: Cable Row | 3 | 10). Use 1–'+max+' sets, 1–30 reps. If unclear ask for details. '+description;
   ycBusy=true;
   try{
    const {data,error}=await client.functions.invoke('nextform-insights-coach',{body:{consent:true,recoveryConsent:true,period:28,focus:'performance',question:question.slice(0,420),conversation:[],summary:metrics.payload,recent72:metrics.recent72,context:coachContext(metrics.recent72)}});
    if(ctx()?.user?.id!==user.id||!active(user.id))throw Error('Coaching access changed. Please reopen the editor.');
+   if(scenario&&(error||data?.error||!data?.answer?.trim()))throw Error('No review received. Check your coach connection and daily limit.');
    if(error||data?.error||!data?.answer?.trim())throw Error(error?.context?.status===429?'Daily coach limit reached. You can still add an exercise manually.':'No AI suggestion received. Try a clearer description or enter your exercise manually.');
    return data.answer.trim().slice(0,700);
   }finally{ycBusy=false}
@@ -11972,40 +12052,204 @@ function pathStats(){
   const latest=series.at(-1)?.[1],delta=older.length>=2&&recent.length>=2?(median(recent.map(x=>x[1]))-median(older.map(x=>x[1])))/2:null;
   return {end,start,totals,weeks,days:days.size,trend,latest,delta,series};
  }
+ let pane=0,values={},question='',advice='',pending=false,revision=0;
+ const med=a=>{const v=a.filter(Number.isFinite).sort((a,b)=>a-b);return v.length?(v[Math.floor((v.length-1)/2)]+v[Math.floor(v.length/2)])/2:null};
+ const numeric=v=>v!=null&&v!==''&&Number.isFinite(+v);
+ const cleanVals=(a,key)=>a.filter(x=>numeric(x[key])).map(x=>+x[key]);
+ function simulate(m){
+  const now=date(),length=7*horizon,end=add(now,length-1),history=m.totals;
+  const metrics=(db.metrics||[]).filter(x=>x.date<=now&&x.date>=add(now,-55)).sort((a,b)=>a.date.localeCompare(b.date));
+  const damping=4*(1-Math.exp(-horizon/4));
+  function body(key,lo,hi){
+   const rows=metrics.filter(r=>numeric(r[key])&&+r[key]>=lo&&+r[key]<=hi);
+   const weeks=Array.from({length:8},(_,j)=>med(rows.filter(x=>x.date>=add(now,-6-j*7)&&x.date<=add(now,-j*7)).map(x=>+x[key])));
+   const pts=weeks.map((v,i)=>[i,v]).filter(x=>x[1]!=null),slopes=[];
+   for(const [i,v] of pts)for(const [j,w] of pts)if(j>i)slopes.push((v-w)/(j-i));
+   const current=weeks[0],rate=pts.length>=4&&current!=null?med(slopes):null;
+   const estimate=rate!=null&&Math.abs(rate)<=current*.02?current+rate*damping:null;
+   return {weeks,current,rate,estimate:estimate!=null&&estimate>=lo&&estimate<=hi?estimate:null};
+  }
+  const weight=body('weight',30,350),fat=body('bodyFatPct',1,85),muscle=body('skeletalKg',1,300),waist=body('waist',30,300);
+  const days=Array.from({length:28},(_,i)=>window.pathFoodDay(add(now,-1-i))).filter(d=>d.reliableKcal);
+  const intake=avg(cleanVals(days,'kcal')),protein=avg(cleanVals(days,'protein')),goal=db.nfNutrition?.targets||{};
+  const plannedKcal=values.food??(days.length>=14?Math.round(intake):null);
+  let maintenance=values.maint??null;
+  const stable=weight.rate!=null&&Math.abs(weight.rate)<.1&&weight.weeks.slice(0,4).every(x=>x!=null)&&Math.max(...weight.weeks.slice(0,4))-Math.min(...weight.weeks.slice(0,4))<=1;
+  if(stable&&days.length>=21&&maintenance==null)maintenance=Math.round(intake);
+  const gap=plannedKcal!=null&&maintenance!=null?plannedKcal-maintenance:null;
+  if(gap!=null||values.food!=null||values.maint!=null){
+   const candidate=weight.current!=null&&gap!=null&&Math.abs(gap)<=1000?weight.current+gap/24*(1-Math.pow(.5,length/365)):null;
+   weight.estimate=candidate!=null&&candidate>=30&&candidate<=350?candidate:null;
+  }
+  const cardio=(db.cardio||[]).filter(c=>c.date>=m.start&&c.date<=m.end&&+c.distance>0&&+c.minutes>0);
+  function speed(type){
+   const byDate=new Map();
+   for(const c of cardio.filter(c=>c.type===type)){
+    const rate=c.distance*60/c.minutes;if(rate<1||rate>(type==='run'?30:90))continue;
+    const a=byDate.get(c.date)||[];a.push(rate);byDate.set(c.date,a);
+   }
+   const rows=[...byDate].map(([d,a])=>[d,med(a)]),a=rows.filter(([d])=>d<add(now,-14)),b=rows.filter(([d])=>d>=add(now,-14));
+   const curr=med((b.length?b:rows).map(x=>x[1])),delta=a.length>=2&&b.length>=2?(curr-med(a.map(x=>x[1])))/2:null;
+   return {curr,future:delta!=null&&Math.abs(delta*damping)<curr*.15?curr+delta*damping:null};
+  }
+  const run=speed('run'),cycle=speed('cycle'),plan={sessions:0,reps:0,volume:0,xp:0,run:0,cycle:0},agenda=[];
+  let covered=0,exposures=0,plannedSets=0,knownSets=0,runMin=0,rideMin=0;
+  const archives=new Set(Object.values(db.nfTrainSessionArchiveV1||{}).filter(s=>s.source!=='history').map(s=>s.date));
+  const weights=new Map();
+  for(const w of db.workouts||[])if(w.date>=m.start&&w.date<=m.end)for(const a of w.sets||[]){
+   if(!numeric(a.kg)||+a.kg<0)continue;const k=a.exercise,arr=weights.get(k)||[];arr.push(+a.kg);weights.set(k,arr);
+  }
+  for(let i=0;i<length;i++){
+   const d=add(now,i),approved=db.nfAIPlans?.[typeof nfWeekMonday==='function'?nfWeekMonday(d):''];
+   if(!archives.has(d)&&!(approved?.approved&&approved.days?.some(x=>x.date===d)))continue;
+   covered++;
+   const sessions=nfTrainSessionCatalog(d).filter(s=>s.source!=='history'&&s.source!=='standard');
+   const activities=nfTrainCardioItems(d).filter(c=>c.planned&&!c.logged);
+   const line=[];
+   for(const s of sessions){
+    let sets=0,trained=false;
+    for(const [name,n,r] of s.ex){
+     const known=s.approvedExercises?.find(e=>e.name===name)?.kg,kg=med(weights.get(name)||[])??(numeric(known)?+known:null);
+     for(let j=1;j<=+n;j++){
+      if(i===0&&nfSavedSet(s,name,j))continue;
+      sets++;plannedSets++;const reps=parseInt(r,10)||8;plan.reps+=reps;
+      if(kg!=null){knownSets++;plan.volume+=kg*reps}
+      if(nfCanonicalExercise(name)===trials[lift][0])trained=true;
+     }
+    }
+    if(sets){if(trained)exposures++;plan.sessions++;line.push(sets+' sets')}
+   }
+   for(const c of activities){
+    if(c.kind==='run')runMin+=c.minutes;
+    if(c.kind==='cycle')rideMin+=c.minutes;
+    line.push(c.minutes+' min '+(c.kind==='cycle'?'ride':c.kind==='run'?'run':'activity'));
+   }
+   if(line.length)agenda.push([d,line.join(' · ')]);
+  }
+  const fallback=(length-covered)*pace/28;
+  const totals=Object.fromEntries(Object.keys(plan).map(k=>[k,plan[k]+history[k]*fallback]));
+  const logs=(db.workouts||[]).filter(w=>w.date>=m.start&&w.date<=m.end&&w.sets?.length);
+  const credits=logs.filter(w=>numeric(w.ecXP??w.xp)).map(w=>Number(w.ecXP??w.xp));
+  totals.xp+=plan.sessions*(med(credits)||0);
+  for(const [k,minutes,data] of [['run',runMin,run],['cycle',rideMin,cycle]]){
+   totals[k]+=minutes*(data.future??data.curr??0)/60;
+   totals.xp+=minutes*(med(cardio.filter(c=>c.type===k&&numeric(c.xp)).map(c=>c.xp/c.minutes))||0);
+  }
+  const snap=window.nfOuraReadinessForCoach?.(),ring=Object.values(db.ouraRecovery||{}).filter(r=>r?.date>=add(now,-27)&&r.date<=now);
+  const active=new Set([...logs,...(db.cardio||[]).filter(c=>+c.minutes>0)].map(x=>x.date));
+  const on=ring.filter(r=>active.has(add(r.date,-1))),off=ring.filter(r=>!active.has(add(r.date,-1)));
+  const activeRatio=(agenda.length+Math.max(0,length-covered)*Math.min(1,Array.from(active).filter(d=>d>=m.start&&d<=m.end).length*pace/28))/length;
+  function recovery(k){
+   const a=cleanVals(on,k),b=cleanVals(off,k),base=med([...a,...b]);
+   const predicted=(activeRatio===0||a.length>=3)&&(activeRatio===1||b.length>=3)?activeRatio*med(a)+(1-activeRatio)*med(b):null;
+   return {base,predicted,count:a.length+b.length};
+  }
+  const sleep=recovery('sleepHours'),ready=recovery('readiness');
+  if(values.sleep){
+   const matching=ring.filter(x=>numeric(x.sleepHours)&&Math.abs(+x.sleepHours-values.sleep)<=.5);
+   const subset=cleanVals(matching,'readiness');
+   sleep.predicted=values.sleep;ready.predicted=subset.length>=4?med(subset):null;ready.matched=subset.length;
+  }
+  const recent=m.series.filter(([d])=>d>=add(now,-14));
+  const strength=med(recent.map(x=>x[1]))??m.latest,expected=exposures+m.series.length*fallback;
+  const support=expected/Math.max(1,m.series.length*horizon/4);
+  const limited=snap?.fresh&&snap.level!=='steady';
+  const change=m.delta==null?null:m.delta*damping*Math.min(1,support);
+  const projected=change!=null&&expected>=2&&Math.abs(change)<=strength*.12&&!(change>0&&limited)?strength+change:null;
+  return {weight,fat,muscle,waist,days,intake,protein,goal,plannedKcal,maintenance,gap,run,cycle,snap,sleep,ready,strength,projected,expected,limited,totals,covered,agenda,plan,runMin,rideMin,knownSets,plannedSets,end};
+ }
+ function silhouette(waist,baseline,label,color){
+  const w=waist&&baseline?Math.max(15,Math.min(39,26*waist/baseline)):26;
+  return '<div><svg width="110" height="152" viewBox="0 0 120 210" aria-hidden="true" fill="'+color+'" fill-opacity=".16" stroke="'+color+'" stroke-width="1.4"><circle cx="60" cy="18" r="14"/><path d="M52 33 L38 38 Q22 39 19 53 L6 116 Q6 126 16 121 L34 66 Q'+(60-w)+' 83 '+(60-w)+' 95 L31 115 L40 193 L34 201 L51 201 L60 129 L69 201 L86 201 L80 193 L89 115 L'+(60+w)+' 95 Q'+(60+w)+' 83 86 66 L104 121 Q114 126 114 116 L101 53 Q98 39 82 38 L68 33Z"/><path stroke-dasharray="3 3" d="M6 95H114"/><path stroke-width="3" d="M'+(60-w)+' 95h'+2*w+'"/></svg><small>'+label+'</small><strong>'+(waist?fmt(waist,1)+' cm':'—')+'</strong></div>';
+ }
  function projection(){
-  const m=model(),t=m.totals,until=add(m.end,horizon*7),scale=horizon*pace/4;
-  const trend=m.trend,weight=trend.ready?trend.latestKg+trend.weekly*horizon:null;
-  const e=m.delta==null?null:m.latest+m.delta*horizon;
-  const rank=nfRankReadiness(true);if(rank.next===rank.current)rank.next=null;
-  const scenarios=[.75,1,1.25];
-  const count=(v,u)=>v?fmt(v*scale,1)+u:'—';
-  const trendRow=(name,current,future,note)=>row(name,fmt(current,1)+' → '+fmt(future,1)+' kg',note);
-  el('pathTwinBody').innerHTML='<div class="psNav">'+[4,8,12].map(n=>pick('weeks',n,n+' weeks',n===horizon)).join('')+'</div><h4>By '+stamp(until)+' · Training volume</h4><div class="psNav">'+scenarios.map(n=>pick('pace',n,Math.round(n*100)+'%',n===pace)).join('')+'</div><small>Compared with your logged pace from '+stamp(m.start)+' to '+stamp(m.end)+'. Assumes a similar mix of sessions.</small>'+
-   row('Strength sessions',count(t.sessions,''),m.days+' lifting days in the last 28 days')+
-   row('Total lifted',count(t.volume/1000,' t'))+row('Running',count(t.run,' km'))+row('Cycling',count(t.cycle,' km'))+
-   '<h4>Body and strength trends</h4><small>These estimates extend recent trends independently of the pace setting. Actual results may differ.</small>'+
-   (trend.ready&&weight>=30&&weight<=350&&Math.abs(trend.percent)<=1?trendRow('Bodyweight',trend.latestKg,weight,'14-day trend · '+trend.count+' weigh-ins'):row('Bodyweight','—',trend.reason||'Trend too variable to extend.'))+
-   '<div class="psNav">'+trials.map((l,i)=>pick('lift',i,['Bench','Squat','Press','RDL'][i],lift===i)).join('')+'</div>'+
-   (e>0&&Math.abs(e/m.latest-1)<=.25?trendRow('Estimated 1RM',m.latest,e,'Best set per day · medians of two 14-day periods'):row('Estimated 1RM',m.latest?fmt(m.latest,1)+' kg':'—',m.delta==null?'Needs two lifting days in each 14-day period.':'Change too large to project.'))+
-   '<h4>Character · Rank '+rank.current[0]+(rank.next?' → '+rank.next[0]:'')+'</h4>'+
-   (rank.next?rank.requirements.map(r=>{
-    const value=t[r.id],can=value>0,projected=can?Math.min(r.target,r.value+value*scale):r.value;
-    return row(r.label,fmt(projected)+' / '+fmt(r.target),can?'Projected from '+fmt(r.value):'Current progress')+'<progress max="'+Math.max(1,r.target)+'" value="'+Math.min(projected,r.target)+'"></progress>';
-   }).join('')+'<small>XP uses logged workout and cardio awards only. Trials and rank recovery requirements still apply. This view never awards XP.</small>':'Highest rank reached.');
+  const m=model(),p=simulate(m),t=p.totals,rank=nfRankReadiness(true),body=el('pathTwinBody');
+  const v=(x,u='',d=1)=>numeric(x)?fmt(+x,d)+u:'—',pair=(x,y,u)=>v(x,u)+' → '+v(y,u);
+  const field=(k,name,placeholder)=>'<label>'+name+'<input id="twin-'+k+'" type="number" inputmode="numeric" min="1" max="10000" step="1" value="'+(values[k]??'')+'" placeholder="'+placeholder+'"></label>';
+  const paceText=x=>{if(!x)return '—';const sec=Math.round(3600/x);return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')};
+  const recovery=(k,r,u)=>row(k,pair(r.base,r.predicted,u),r.count+' Oura records');
+  const questionData=['Forecast '+horizon+'-week strength, recovery and body trends. Explain uncertainty and one change.',p.covered+' days covered',v(t.sessions)+' gym sessions',(p.runMin&&!p.run.curr?'?':v(t.run))+' km run',(p.rideMin&&!p.cycle.curr?'?':v(t.cycle))+' km bike','kg '+pair(p.weight.current,p.weight.estimate,''),'fat % '+pair(p.fat.current,p.fat.estimate,''),'muscle kg '+pair(p.muscle.current,p.muscle.estimate,''),'kcal/day '+v(p.plannedKcal)+' vs maintenance '+v(p.maintenance),'protein '+v(p.protein)+'g',trials[lift][0]+' est kg '+pair(p.strength,p.projected,''),'sleep h '+v(p.sleep.predicted),'readiness '+v(p.ready.predicted)].join('. ');
+  if(question!==questionData){question=questionData;revision++;pending=false;advice=''}
+  const header='<div class="psNav">'+[4,8,12].map(n=>pick('weeks',n,n+' weeks',n===horizon)).join('')+'</div><small>OUTLOOK · '+stamp(p.end)+' · '+p.covered+' days scheduled</small><div class="psNav">'+['Body','Fitness','Plan','Rank'].map((x,i)=>pick('pane',i,x,pane===i)).join('')+'</div>';
+  let html='';
+  if(pane===0){
+   const mode=p.gap!=null?(p.gap===0?'At maintenance':fmt(Math.abs(p.gap))+' kcal/day '+(p.gap<0?'deficit':'surplus')):values.food||values.maint?'Enter both calorie values for an energy scenario.':'Measured trend · at least four weeks of readings';
+   html=row('Weight',pair(p.weight.current,p.weight.estimate,' kg'),mode)+
+    '<small>Current values use the last seven days’ median. An unavailable estimate shows as —.</small>'+
+    '<div class="twinFigure">'+silhouette(p.waist.current,p.waist.current,'Current waist','#a6bad2')+silhouette(p.waist.estimate??(p.waist.current?Number(db.bodyGoals?.waist)||null:null),p.waist.current,p.waist.estimate==null&&p.waist.current&&db.bodyGoals?.waist?'Saved goal':'Waist trend','#8fe4d3')+'</div><small>Illustration of relative waist change only. Each measurement follows its own recorded trend.</small>'+
+    row('Body fat',pair(p.fat.current,p.fat.estimate,'%'))+row('Skeletal muscle',pair(p.muscle.current,p.muscle.estimate,' kg'))+
+    (db.bodyGoals?.weight?row('Your weight goal',v(+db.bodyGoals.weight,' kg'),'For comparison only'):'')+
+   '<button class="secondary" data-metrics>Log body measurements ›</button>'+
+    '<h4>Food · last 28 days</h4>'+row('Energy',v(p.intake,' kcal',0),p.days.length+' complete days')+row('Protein',v(p.protein,' g',0),p.goal.protein?'Target '+fmt(+p.goal.protein)+' g':'Only recorded values')+
+    '<h4>Explore a calorie change</h4><div class="psNav">'+field('food','Daily kcal',p.plannedKcal??'Enter intake')+field('maint','Maintenance kcal',p.maintenance??'If known')+'</div><div class="psNav">'+(p.goal.kcal>0?'<button data-usegoal>Use food target</button>':'')+'<button data-resetbody>Reset</button><button data-applybody>Update</button></div><small id="simErr" role="status"></small>'+
+    '<small>For adult scenarios only. A food target is not maintenance. Intake defaults to your mean after 14 complete days. Maintenance defaults to that mean only with 21 complete days and stable weight. Inputs are temporary.</small>'+
+    (p.gap!=null&&Math.abs(p.gap)>1000?'<p>Difference too large to model.</p>':'')+
+    '<details><summary>How estimates work</summary><small>Without an energy scenario, we use the median slope of your last eight weekly medians, tapering the trend over time. Log each measure in at least four weeks, including this one. With both calorie values we use an approximate adult population rule from Hall et al. (2011), about 24 kcal/day per kg of long-term change and half the response in a year. Activity is held constant. Weight alone cannot tell us fat or muscle change. These are separate scenarios, not calorie prescriptions.</small></details>';
+  }
+  if(pane===1){
+   html='<h4>Strength · estimated one-rep max</h4><div class="psNav">'+trials.map((l,i)=>pick('lift',i,['Bench','Squat','Press','RDL'][i],lift===i)).join('')+'</div>'+
+   row('Est. 1RM',pair(p.strength,p.projected,' kg'),fmt(p.expected,1)+' projected sessions for this lift')+
+   '<small>'+(p.limited?'Recovery warning · upward projections paused. ':'')+'Uses two or more lift days per fortnight, at least two projected sessions and a tapering trend. Large jumps are withheld. No bonus for gaining weight.</small>'+
+   row('Run pace',paceText(p.run.curr)+' → '+paceText(p.run.future),'Minutes per km')+row('Bike speed',pair(p.cycle.curr,p.cycle.future,' km/h'))+
+   '<small>Typical logged sessions. Requires distance and duration on two days in each of the last two fortnights. Terrain and effort can change the result.</small>'+
+   '<h4>Recovery · Oura</h4>'+recovery('Sleep',p.sleep,' h')+recovery('Readiness',p.ready,'')+
+   '<div class="psNav">'+[0,7,8,9].map(n=>pick('sleep',n,n?n+' h':'Plan',(values.sleep||0)===n)).join('')+'</div><small>'+(values.sleep?'Sleep scenario · '+p.ready.matched+' nights within 30 minutes of your selection. Shows typical readiness with at least four matches.':'Recent median → scenario based on morning readings after training and days without logged training, weighted by the projected mix. Needs three readings per group used.')+' This is a historical comparison, not a future Oura score.</small>'+
+   (p.snap?.fresh?row('Latest readiness',v(p.snap.readiness,'',0),p.limited?'Recovery caution':'Recent reading'):'');
+  }
+  if(pane===2){
+   html='<h4>Upcoming training</h4>'+row('Planned gym',fmt(p.plan.sessions)+' sessions',p.plannedSets+' remaining sets')+row('Planned cardio',p.runMin+' min run · '+p.rideMin+' min ride')+
+   '<details><summary>Upcoming sessions · '+p.agenda.length+' days</summary>'+p.agenda.map(([d,line])=>row(stamp(d),line)).join('')+'</details>'+
+   '<h4>Unscheduled days · '+(horizon*7-p.covered)+'</h4><div class="psNav">'+[.75,1,1.25].map(n=>pick('pace',n,Math.round(n*100)+'%',n===pace)).join('')+'</div><small>Applies to your 28-day activity rate on days without a saved plan. Planned rest days stay free.</small>'+
+   row('Gym sessions',fmt(t.sessions,1))+row('Total lifted',v(t.volume/1000,' t'),p.knownSets+' of '+p.plannedSets+' planned sets have known loads')+
+   row('Running',p.runMin&&!p.run.curr?'Distance unknown':v(t.run,' km'))+row('Cycling',p.rideMin&&!p.cycle.curr?'Distance unknown':v(t.cycle,' km'))+
+   '<small>Scheduled distances use your typical pace. Unknown loads and distances are excluded.</small>';
+  }
+  if(pane===3){
+   const next=rank.next&&rank.next!==rank.current;
+   html='<h4>Character · Rank '+rank.current[0]+(next?' → '+rank.next[0]:'')+'</h4>'+
+    (next?rank.requirements.map(r=>{
+     const n=t[r.id],future=n>0?Math.max(r.value,Math.min(r.target,r.value+n)):r.value;
+     return row(r.label,fmt(future)+' / '+fmt(r.target),n>0?'Projected from '+fmt(r.value):'Current progress')+'<progress max="'+Math.max(1,r.target)+'" value="'+Math.min(future,r.target)+'"></progress>';
+    }).join(''):'Highest rank reached.')+'<small>Uses recorded workout and cardio XP rates. Trials remain locked until earned. Simulations award no XP.</small>';
+  }
+  body.innerHTML=header+html+'<div class="psNav"><button data-twinai '+(pending?'disabled':'')+'>'+(pending?'Reviewing…':'✧ Ask AI to review this scenario')+'</button></div><small>Uses one coach request. Sends this scenario and your usual coaching summaries. Your coach may save a note.</small><div id="twinReply" role="status"></div>';
+  el('twinReply').textContent=advice;
  }
  for(const [host,render] of [[weekly,nutrition],[twin,projection]]){
   host.addEventListener('toggle',()=>{if(host.open)render()});
   host.addEventListener('click',ev=>{
    const b=ev.target.closest('button');if(!b)return;
    const a=b.dataset;
+   if(host===twin){
+    if(a.metrics!=null){nfGo('progress');requestAnimationFrame(()=>el('bodyWeight')?.scrollIntoView({block:'center'}));return}
+    if(a.pane!=null)pane=+a.pane;
+    if(a.sleep!=null)values.sleep=+a.sleep;
+    if(a.resetbody!=null)values={sleep:values.sleep};
+    if(a.usegoal!=null){el('twin-food').value=db.nfNutrition.targets.kcal;el('simErr').textContent='Check maintenance, then tap Update.';return}
+    if(a.applybody!=null){
+     const next={sleep:values.sleep};
+     for(const k of ['food','maint']){
+      const input=el('twin-'+k);
+      if(!input.checkValidity()){el('simErr').textContent='Enter whole daily calories, or leave blank.';return}
+      if(input.value)next[k]=Number(input.value);
+     }
+     values=next;
+    }
+    if(a.twinai!=null){
+     if(pending)return;
+     pending=true;advice='';const ticket=++revision;projection();
+     Promise.resolve().then(()=>window.ycDraft(question,0,true)).then(reply=>{if(ticket===revision)advice=reply}).catch(e=>{if(ticket===revision)advice=e.message||'Coach unavailable.'}).finally(()=>{if(ticket===revision){pending=false;projection()}});
+     return;
+    }
+   }
    if(a.week){offset=Math.max(0,offset+Number(a.week));selected=-1}
    if(a.day!=null)selected=+a.day===selected?-1:+a.day;
    if(a.weeks)horizon=+a.weeks;if(a.pace)pace=+a.pace;if(a.lift!=null)lift=+a.lift;
    render();
   });
-  for(const evt of ['nf:local-saved','nf:cloud-save-loaded','pageshow'])window.addEventListener(evt,()=>{if(host.open&&!host.closest('.hidden'))render()});
+  for(const evt of ['nf:local-saved','nf:cloud-save-loaded','pageshow'])window.addEventListener(evt,()=>{if(host.open&&!host.closest('.hidden')&&!host.contains(document.activeElement))render()});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&host.open&&!host.closest('.hidden'))render()});
-  let owner=window.nfSocialCloudContext?.()?.user?.id;window.addEventListener('nf:social-auth-changed',()=>{const uid=window.nfSocialCloudContext?.()?.user?.id;if(owner===uid)return;owner=uid;host.open=false;host.querySelector('div').replaceChildren();offset=0;selected=-1});
+  let owner=window.nfSocialCloudContext?.()?.user?.id;window.addEventListener('nf:social-auth-changed',()=>{const uid=window.nfSocialCloudContext?.()?.user?.id;if(owner===uid)return;owner=uid;revision++;values={};pending=false;question=advice='';pane=0;lift=0;horizon=4;pace=1;host.open=false;host.querySelector('div').replaceChildren();offset=0;selected=-1});
   new MutationObserver(()=>{if(host.open&&!host.closest('.hidden'))render()}).observe(host.closest('main'),{attributes:true,attributeFilter:['class']});
  }
 }
