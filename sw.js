@@ -1,7 +1,7 @@
 /* YOUR PATH: fast cached startup with background update check. Never cache account/API responses. */
-const VERSION='yp-technique-v19';
+const VERSION='yp-custom-v21';
 const CACHE='yourpath-shell-'+VERSION;
-const CORE=['./index.html','./cloud-config.js','./manifest.webmanifest'];
+const CORE=['./ascension-art-v20.json','./index.html','./cloud-config.js','./manifest.webmanifest'];
 const OPTIONAL=['./icon-192.png','./icon-512.png','./favicon.png','./apple-touch-icon.png','./your-path-mark.svg','./release-notes.json'];
 const SUPABASE_CDN='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js';
 const root=new URL('./',self.registration.scope);
@@ -19,6 +19,7 @@ self.addEventListener('install',event=>{
     await cache.put(u.href,r);
    }catch(_){}
   }));
+  if(!await cache.match(appUrl)||!await cache.match(new URL('./ascension-art-v20.json',root).href))throw Error('Incomplete app shell');
   await self.skipWaiting();
  })());
 });
