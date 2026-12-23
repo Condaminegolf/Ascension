@@ -8519,8 +8519,113 @@ function weekStudio(){
   }
   return {sessions,note:(past?'Offline draft prioritises familiar exercises where available and limits sets after repeated missed ghost targets. ':'Offline draft based on your selections. ')+'No AI request was sent. Written instructions and Oura were not used.'};
  }
+ // Keep the original validator as the final gate. Work only on a draft.
+ function correctWeek(data,context){
+  if(!Array.isArray(data?.sessions)||!data.sessions.some(s=>s&&kinds().includes(s.kind)))
+   throw Error('No usable sessions came back. Try again or create an offline draft.');
+  const changes=[],suggestions=data.sessions,templates=offline(context).sessions;
+  const wanted=kinds(),flex=days.filter(i=>!fixed(i).length);
+  const layout=new Map(),key=(i,k)=>i+'|'+k;
+  const template=(i,k)=>templates.find(s=>s.day===i&&s.kind===k);
+  const capacity=i=>Math.min(3,Math.floor(cap(i)/10));
+  const proposed=new Map();
+  for(const s of suggestions){
+   const i=Number(s?.day),k=s?.kind;
+   if(s?.day==null||!days.includes(i)||!wanted.includes(k)||fixed(i).length&&!fixed(i).some(t=>t.kind===k)){
+    changes.push('Removed a session outside your chosen days or activities.');continue
+   }
+   if(proposed.has(key(i,k))){changes.push(short[i]+' · Removed a duplicate '+activity(k)+' session.');continue}
+   proposed.set(key(i,k),s);
+   if(s.day!==i)changes.push(short[i]+' · Matched the day to your calendar.');
+  }
+  for(const i of days){
+   const locked=fixed(i);
+   const types=locked.length?locked.map(t=>t.kind):wanted.filter(k=>proposed.has(key(i,k))).slice(0,capacity(i));
+   layout.set(i,types);
+  }
+  const count=k=>days.filter(i=>layout.get(i).includes(k)).length;
+  // Preserve existing placements. Use empty days before sharing a flexible day.
+  for(const k of wanted.filter(k=>!count(k))){
+   const bySpace=[...flex].sort((a,b)=>layout.get(a).length-layout.get(b).length||cap(b)-cap(a));
+   let i=bySpace.find(j=>layout.get(j).length<capacity(j));
+   if(i==null){
+    i=flex.find(j=>layout.get(j).some(v=>count(v)>1));
+    if(i==null)throw Error('No free time for '+activity(k)+'. Add a slot or leave a day open.');
+    const row=layout.get(i);row.splice(row.findIndex(v=>count(v)>1),1);
+   }
+   layout.get(i).push(k);
+  }
+  for(const i of flex)if(!layout.get(i).length)layout.get(i).push(templates.find(s=>s.day===i)?.kind||wanted[0]);
+  for(const s of proposed.values())if(!layout.get(Number(s.day)).includes(s.kind))
+   changes.push(short[Number(s.day)]+' · Removed an extra '+activity(s.kind)+' to fit your week.');
+  const catalogue=allowed(),normal=n=>String(n??'').trim().toLowerCase().replace(/[\s-]+/g,' ');
+  const namesByKey=new Map(catalogue.map(([name])=>[normal(name),name]));
+  const clamp=(n,min,max,fallback)=>Number.isFinite(+n)&&+n>0?Math.min(max,Math.max(min,Math.floor(+n))):fallback;
+  const sessions=[];
+  for(const i of days){
+   const types=layout.get(i);
+   const planned=types.map(k=>{
+    const pin=fixed(i).find(t=>t.kind===k),src=proposed.get(key(i,k)),base=template(i,k);
+    const fallback=base?.minutes||Math.floor(cap(i)/types.length);
+    return {k,src,base,minutes:pin?.minutes??clamp(src?.minutes,10,cap(i),fallback)};
+   });
+   // Trim the longest flexible session first. Never shorten a locked slot.
+   if(!fixed(i).length){
+    let over=planned.reduce((a,x)=>a+x.minutes,0)-cap(i);
+    while(over-->0){const longest=planned.reduce((a,b)=>a.minutes>=b.minutes?a:b);longest.minutes--}
+   }
+   for(const {k,src,base,minutes} of planned){
+    const prefix=short[i]+' · '+activity(k)+' · ';
+    if(!src)changes.push(prefix+'Filled a missing session locally ('+minutes+' min).');
+    else if(src.minutes!==minutes)changes.push(prefix+'Adjusted to '+minutes+' min to match your schedule.');
+    const session={day:i,kind:k,title:label(k),minutes,intensity:'easy',exercises:[]};
+    const input=Array.isArray(src?.exercises)?src.exercises:[];
+    if(k!=='strength'){
+     if(input.length)changes.push(prefix+'Removed lifting exercises from cardio.');
+     if(src?.minutes===minutes&&['easy','moderate','hard'].includes(src.intensity)){
+      session.intensity=src.intensity;session.title=src.title||label(k);
+     }else if(src&&src.intensity!=='easy')changes.push(prefix+'Changed the effort to easy.');
+     sessions.push(session);continue
+    }
+    const list=session.exercises,seen=new Set(),budget=Math.floor((minutes-5)/3);
+    let dropped=0,adjusted=0,renamed=0;
+    for(const x of input){
+     const name=namesByKey.get(normal(x?.name));
+     if(!name||seen.has(name)||list.length>=Math.min(6,budget)){dropped++;continue}
+     const sets=clamp(x.sets,1,4,1),reps=clamp(x.reps,4,20,8);
+     if(name!==x.name)renamed++;
+     if(sets!==x.sets||reps!==x.reps)adjusted++;
+     seen.add(name);list.push({name,sets,reps});
+    }
+    if(dropped)changes.push(prefix+'Removed '+dropped+' unavailable, duplicate or excess movement'+(dropped===1?'':'s')+'.');
+    if(adjusted)changes.push(prefix+'Corrected set or rep targets for '+adjusted+' movement'+(adjusted===1?'':'s')+'.');
+    if(renamed)changes.push(prefix+'Matched exercise names to your catalogue.');
+    if(!list.length){
+     const local=base?.exercises?.length?base.exercises:templates.find(s=>s.kind===k)?.exercises;
+     if(!local?.length)throw Error('Choose equipment for at least one gym exercise.');
+     list.push(...copy(local.slice(0,Math.min(6,budget))));
+     if(src)changes.push(prefix+'Used a local workout with your selected equipment.');
+    }else if(!dropped)session.title=src.title||label(k);
+    const total=list.reduce((a,x)=>a+x.sets,0);
+    // Remove sets evenly, taking the last exercise first on ties.
+    for(let t=total;t>budget;t--)list.reduce((a,b)=>a.sets>b.sets?a:b).sets--;
+    if(total>budget)changes.push(prefix+total+' → '+budget+' sets to fit '+minutes+' min including warm-up.');
+    sessions.push(session);
+   }
+  }
+  const result=assemble({sessions,note:data.note});
+  result.autoChanges=changes.length?changes:['Matched the suggested sessions to your chosen schedule.'];
+  return result;
+ }
+ function assembleCoach(data,context){
+  try{return assemble(data)}
+  catch(error){
+   if(!error.invalidCoachDraft)throw error;
+   return correctWeek(data,context);
+  }
+ }
  function assemble(data){
-  const err=()=>{throw Error('The plan missed a day, time or equipment constraint. Try again or use the offline draft.')};
+  const err=()=>{throw Object.assign(Error('The draft still does not fit your selections. Check the time slots or create an offline draft.'),{invalidCoachDraft:true})};
   const w={weekStart:start,approved:false,createdAt:new Date().toISOString(),coachNote:String(data?.note||'').slice(0,350),prefs:{weekStart:start,goal:'balanced',includeSkillTree:skills,strengthMinutes:duration,studio:copy({days,goals,kit,duration,limits,skills,slots})},days:MON.map((day,i)=>({day,date:dateAt(start,i),sessions:[]}))};
   if(!Array.isArray(data?.sessions))err();
   for(const s of [...data.sessions].sort((a,b)=>['strength','run','cycle'].indexOf(a?.kind)-['strength','run','cycle'].indexOf(b?.kind))){
@@ -8530,7 +8635,7 @@ function weekStudio(){
    if(fixed(s.day).length&&(!pin||pin.minutes!==s.minutes))err();
    if(row.some(r=>r.kind===s.kind)||row.reduce((t,r)=>t+r.minutes,s.minutes)>cap(s.day))err();
    const strength=s.kind==='strength';
-   if(strength!==!!s.exercises.length||s.exercises.length>6||new Set(s.exercises.map(e=>e.name)).size!==s.exercises.length)err();
+   if(strength!==!!s.exercises.length||s.exercises.length>6||s.exercises.some(e=>!e)||new Set(s.exercises.map(e=>e.name)).size!==s.exercises.length)err();
    const ex=s.exercises.map(e=>{
     if(!allowed().some(x=>x[0]===e.name)||!Number.isInteger(e.sets)||e.sets<1||e.sets>4||!Number.isInteger(e.reps)||e.reps<4||e.reps>20)err();
     return plannedExercise(e.name,e.sets,e.reps);
@@ -8568,7 +8673,7 @@ function weekStudio(){
     if(error){const problem=await explainFunctionError(error);throw problem.message.startsWith('HTTP 404')?Error('The new week generator is not deployed yet. Use an offline draft for now.'):problem}
     data=result;
    }
-   week=assemble(data);day=days[0];step=6;screen='';page=0;
+   week=local?assemble(data):assembleCoach(data,context);day=days[0];step=6;screen='';page=0;
   }catch(e){if(id===serial)msg=String(e.message).slice(0,170)}
   finally{if(id===serial){busy=false;draw()}}
  }
@@ -8610,9 +8715,14 @@ function weekStudio(){
    const {warnings,totals}=balance();h='Weekly balance';desc='These are planning cues, not a diagnosis. Direct sets count once and assisting sets count half.';
    body=pages([...warnings,...Object.entries(totals).map(([g,n])=>g+' · '+n+' weighted sets')],x=>'<p class="wsBox">'+esc(x)+'</p>',4)||'No strength sets.';
    foot=nav;
+  }else if(screen==='adjustments'){
+   h='Automatic adjustments';desc='Changes to the original AI draft, before any edits you made. Your calendar stays unchanged until you save.';
+   body=pages(week.autoChanges,x=>'<p class="wsBox">'+esc(x)+'</p>',ui.clientHeight<720?2:3);
+   foot=nav;
   }else if(screen==='save'){
    h=saved()?'Replace this week?':'Save to calendar?';desc=shortRange();
    body='<p class="wsBox">'+week.days.filter(d=>d.sessions.length).length+' training days · '+week.days.reduce((n,d)=>n+d.sessions.length,0)+' sessions</p><p>'+ (saved()?'The approved schedule for these dates will be replaced. ':'')+'Completed workouts stay in your log.</p>'+ (balance().warnings.length?btn('balance','Review '+balance().warnings.length+' planning cues ›'):'');
+   if(week.autoChanges?.length)body+=btn('adjustments','Review automatic adjustments ›');
    foot=nav+btn('commit','Confirm save',null,'main');
   }else if(screen==='edit'){
    const {j,k}=edit,s=week.days[day].sessions[j],e=s.exercises[k];h=e?'Edit exercise':'Edit session';desc=e?.name||s.title;
@@ -8636,8 +8746,9 @@ function weekStudio(){
    const {warnings}=balance(),r=rows();
    h=shortRange();desc='S · Strength　 R · Run　 C · Cycle';
    body=tabs()+'<div class="wsGrid">'+names.map((x,p)=>{const j=week.days[day].sessions.findIndex(s=>period(s.time)===p),s=week.days[day].sessions[j];return btn(s?'edit'+j+'_-1':'quick'+p,x+'<small>'+(s?activity(s.kind)+' '+s.time:'＋ Add')+'</small>',!!s,'slotMini')}).join('')+'</div><div class="wsLine"><strong>'+MON[day]+' · '+week.days[day].sessions.reduce((a,s)=>a+s.minutes,0)+' min</strong>'+btn('add','＋ Add')+'</div>';
-   body+=r.length?pages(r,([j,k,t,v])=>btn('edit'+j+'_'+k,'<span>'+esc(t)+'</span><small>'+esc(v)+' ›</small>',null,'wsRow '+(k<0?'session':'')),ui.clientHeight<660?2:ui.clientHeight<756?3:4):'<p class="wsBox">Rest day</p>';
+   body+=r.length?pages(r,([j,k,t,v])=>btn('edit'+j+'_'+k,'<span>'+esc(t)+'</span><small>'+esc(v)+' ›</small>',null,'wsRow '+(k<0?'session':'')),ui.clientHeight<(week.autoChanges?712:660)?2:ui.clientHeight<(week.autoChanges?808:756)?3:4):'<p class="wsBox">Rest day</p>';
    status=btn('balance',warnings.length?'Review '+warnings.length+' · '+esc(warnings[0]):'✓ Balanced spacing · View workload ›',null,'wsBalance '+(warnings.length?'warn':''));
+   if(week.autoChanges?.length)status=btn('adjustments','✦ Auto-adjusted · Review changes ›',null,'wsBalance')+status;
    foot=btn('back','‹ Brief')+btn('note','Coach')+btn('save','Save week',null,'main');
   }else{
    foot=(step?back:'')+(step===5?btn('build','✦ Build with AI',null,'main'):next);
@@ -8651,9 +8762,9 @@ function weekStudio(){
     body='<div class="slotLine"><small>Day</small>'+names.map((x,i)=>'<small>'+x+'<br>'+times[i]+'</small>').join('')+'</div>'+pages(days,i=>'<div class="slotLine"><strong>'+short[i]+'</strong>'+names.map((x,p)=>{const t=slots[i]?.[p];return btn('pick'+i+'_'+p,t?activity(t.kind)+'<small>'+t.minutes+'m</small>':'＋',!!t)}).join('')+'</div>',ui.clientHeight<675?4:7);
    }
    if(step===4)body=grid('gear',gear,kit)+btn('home','Use home gym preset',null,'wsBox')+btn('skills','Allow Skill Tree lifts',skills,'toggle');
-   if(step===5)body='<div class="wsBox">'+days.map(i=>short[i]+' '+(fixed(i).length?fixed(i).map(t=>activity(t.kind)+' '+t.time).join(' + '):usual(i)+'m')).join(' · ')+'<br>'+goals.map(i=>focus[i]).join(' · ')+'<br>'+kit.map(i=>gear[i]).join(' · ')+'</div><textarea id="wsNotes" maxlength="600" rows="3" aria-label="Training preferences" placeholder="Saturday ride, easy run on Tuesday. Keep legs away from both. Prioritise chest.">'+esc(notes)+'</textarea>'+btn('history','History · '+esc(historyLabel(historySummary()))+' ›',null,'wsBox')+'<small>Build with AI sends your choices, note and enabled summaries to OpenAI. Tap History to review or include Oura.</small>'+btn('local','Create offline draft',null,'wsBox')+(week?btn('resume','Return to current draft ›'):'');
+   if(step===5)body='<div class="wsBox">'+days.map(i=>short[i]+' '+(fixed(i).length?fixed(i).map(t=>activity(t.kind)+' '+t.time+' · '+t.minutes+' min').join(' + '):usual(i)+'m')).join(' · ')+'<br>'+goals.map(i=>focus[i]).join(' · ')+'<br>'+kit.map(i=>gear[i]).join(' · ')+'</div><textarea id="wsNotes" maxlength="600" rows="3" aria-label="Training preferences" placeholder="Optional request, e.g. prioritise chest.">'+esc(notes)+'</textarea>'+btn('history','History · '+esc(historyLabel(historySummary()))+' ›',null,'wsBox')+'<small>Build with AI sends your choices, note and enabled summaries to OpenAI. Tap History to review or include Oura.</small>'+btn('local','Create offline draft',null,'wsBox')+(week?btn('resume','Return to current draft ›'):'');
   }
-  if(screen==='note'){h='Coach’s note';desc='From the original draft, before manual edits.';body='<p class="wsBox">'+esc(week.coachNote||'No note for this week.')+'</p>';foot=nav;status=''}
+  if(screen==='note'){h='Coach’s note';desc=week.autoChanges?.length?'Original AI note. Check Review for the adjusted sessions.':'From the original draft, before manual edits.';body='<p class="wsBox">'+esc(week.coachNote||'No note for this week.')+'</p>';foot=nav;status=''}
   ui.innerHTML='<div class="wsFrame"><header><div class="wsLine"><strong>WEEKLY COACH　/　'+(step===6?'REVIEW':(step+1)+' OF 6')+'</strong>'+btn('close','Close ×')+'</div><div class="wsSteps">'+Array.from({length:6},(_,i)=>'<i class="'+(step>=i?'lit':'')+'"></i>').join('')+'</div><h2 id="wsTitle" tabindex="-1">'+esc(h)+'</h2><small>'+esc(desc)+'</small></header><section>'+body+'</section><footer>'+(msg?'<div role="alert">'+esc(msg)+'</div>':'')+status+'<div class="wsLine">'+foot+'</div></footer></div>';
  }
  function mutate(op){
@@ -8767,7 +8878,7 @@ function weekStudio(){
    if(op==='skills')skills=!skills;
    if(op.startsWith('quick')){addTime=n;screen='add';page=0}
    if(op==='add')addTime=period(freeTime(week.days[day].sessions,'run')||'18:00');
-   if(['time','add','balance','note','save','remove'].includes(op)){screen=op;page=0}
+   if(['time','add','balance','note','save','remove','adjustments'].includes(op)){screen=op;page=0}
    if(op==='return'){screen='';page=0}
    if(op==='build'||op==='local'){generate(op==='local');return}
    if(op==='resume')step=6;
