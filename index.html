@@ -3793,12 +3793,101 @@ function nfAddDays(date,count){
  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 }
 const nfTrainDayNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const NF_WEEK_EXERCISE_CATALOGUE=[
+ ['Push Up',0,'upper'],['Bodyweight Squat',0,'legs'],['Reverse Lunge',0,'legs'],['Glute Bridge',0,'legs'],['Reverse Crunch',0,'core'],['Calf Raise',0,'legs'],['Pike Push Up',0,'upper'],['Diamond Push Up',0,'arms'],
+ ['Barbell Squat',1,'legs'],['Barbell Romanian Deadlift',1,'legs'],['Barbell Bench Press',1,'upper',2],['Barbell Overhead Press',1,'upper'],['Barbell Row',1,'upper'],['Barbell Curl',1,'arms'],
+ ['Dumbbell Bench Press',3,'upper',2],['Dumbbell Row',3,'upper'],['Dumbbell Shoulder Press',3,'upper'],['Goblet Squat',3,'legs'],['Dumbbell Romanian Deadlift',3,'legs'],['Dumbbell Curl',3,'arms'],['Hammer Curl',3,'arms'],['Dumbbell Lateral Raise',3,'upper'],
+ ['Lat Pulldown',4,'upper'],['Seated Cable Row',4,'upper'],['Tricep Pushdown',4,'arms'],['Cable Curl',4,'arms'],['Cable Crunch',4,'core'],['Face Pull',4,'upper'],['Pallof Press',4,'core'],
+ ['Ab Roller',5,'core'],['Pull Up',6,'upper'],['Chin Up',6,'upper'],['Leg Press',7,'legs'],['Leg Curl',7,'legs'],['Machine Chest Press',7,'upper'],['Leg Extension',7,'legs'],['Band Row',8,'upper'],['Band Curl',8,'arms'],['Band Squat',8,'legs'],['Band Pallof Press',8,'core']
+ ];
+const NF_WEEK_REQUIRED_LIFTS=['Barbell Bench Press','Barbell Squat','Barbell Romanian Deadlift','Barbell Overhead Press'];
+function nfWeekExerciseCatalogue(kit=null,skills=true){
+ return NF_WEEK_EXERCISE_CATALOGUE.filter(([n,g,_,extra])=>(!Array.isArray(kit)||kit.includes(g)&&(extra==null||kit.includes(extra)))&&(skills||!NF_WEEK_REQUIRED_LIFTS.includes(n)));
+}
+function nfTrainExerciseOptions(session){
+ const week=db.nfAIPlans?.[nfWeekMonday(session.date)],prefs=week?.prefs?.studio;
+ const names=[...nfWeekExerciseCatalogue(prefs?.kit,prefs?.skills!==false).map(e=>e[0]),
+  ...(week?.days||[]).flatMap(d=>(d.sessions||[]).flatMap(s=>(s.exercises||[]).flatMap(e=>[e.name,e.alternative]))),
+  ...session.ex.map(e=>e[0]),...Object.values(session.alternatives||{})];
+ return [...new Map(names.filter(n=>typeof n==='string'&&n.trim()).map(n=>[n.toLowerCase(),n])).values()].sort((a,b)=>a.localeCompare(b));
+}
+function nfTrainHasInput(session,name=null){
+ if((db.workouts||[]).some(w=>nfTrainMatches(session,w)&&(w.sets||[]).some(x=>!name||x.exercise===name)))return true;
+ const prefix=NF_DRAFT_PREFIX+session.sessionId+'|'+(name?nfExerciseToken(name)+'|':'');
+ return Object.entries(draft||{}).some(([k,v])=>k.startsWith(prefix)&&v&&['kg','reps','rpe'].some(x=>String(v[x]??'').trim()!==''));
+}
+function nfTrainExerciseLocked(session,name){
+ return session.source==='history'||nfTrainHasInput(session,name);
+}
+function nfTrainApprovedItem(session){
+ const start=nfWeekMonday(session.date),week=db.nfAIPlans?.[start],d=week?.days?.[session.dayIndex];
+ const suffix=session.sessionId.match(/\|approved-strength(?:\|(\d+))?$/);
+ if(!suffix||d?.date!==session.date)return null;
+ const index=Number(suffix[1]||0),strength=(d.sessions||[]).filter(x=>x.kind==='strength'&&x.exercises?.length);
+ return strength[index]?{start,week,day:d,item:strength[index],index:d.sessions.indexOf(strength[index])}:null;
+}
+// The selected dated plan is canonical for an approved workout. Archive only
+// independent sessions and snapshots needed to preserve existing set records.
+function nfTrainUpdateSession(session,next){
+ const target=nfTrainApprovedItem(session),store=nfTrainStore(),old=store[session.sessionId];
+ const mainNames=new Set(next.ex.map(e=>e[0].toLowerCase()));
+ next.alternatives=Object.fromEntries(Object.entries(next.alternatives||{}).filter(([k,v])=>mainNames.has(k.toLowerCase())&&typeof v==='string'&&!mainNames.has(v.toLowerCase())));
+ let previous;
+ if(target){
+  previous=target.week;
+  const changed=JSON.parse(JSON.stringify(previous)),d=changed.days[session.dayIndex],item=d.sessions[target.index];
+  item.title=next.name;
+  item.exercises=next.ex.map(([name,sets,reps])=>{
+   const oldExercise=(next.approvedExercises||[]).find(e=>e.name===name)||item.exercises.find(e=>e.name===name);
+   const row={...(oldExercise||{name,kg:null,reason:'Selected in Schedule',protected:false}),name,sets:Number(sets),reps:Math.max(1,Math.min(30,parseInt(reps,10)||8))};
+   if(!oldExercise||Number(oldExercise.sets)!==row.sets||Number(oldExercise.reps)!==row.reps){row.baseSets=row.sets;row.userEdited=true;row.recoveryReason='';}
+   if(next.alternatives?.[name])row.alternative=next.alternatives[name];else delete row.alternative;
+   return row;
+  });
+  item.ecOriginal={...next.ecOriginal};
+  if(d.sessions.find(x=>x.kind==='strength')===item){d.kind=item.kind;d.title=item.title;d.minutes=item.minutes;d.notes=item.notes;d.exercises=item.exercises;}
+  changed.approvedAt=new Date().toISOString();
+  db.nfAIPlans[target.start]=changed;
+  next={...next,source:'approved',sub:'Approved weekly workout',approvedExercises:item.exercises};
+  if(nfTrainHasInput(session))store[session.sessionId]=nfTrainSnapshot(next);
+  else delete store[session.sessionId];
+ }else{
+  store[session.sessionId]=nfTrainSnapshot({...next,source:'custom',sub:'Your editable strength session'});
+ }
+ try{save();}catch(e){
+  if(target)db.nfAIPlans[target.start]=previous;
+  if(old)store[session.sessionId]=old;else delete store[session.sessionId];
+  alert('Could not save this session. Please try again.');return false;
+ }
+ nfFocusSessionID='';nfExerciseCards.reset();
+ if(typeof renderCalendar==='function')renderCalendar();
+ window.dispatchEvent(new Event('nf:approved-week-changed'));
+ queueMicrotask(()=>window.nfRefreshGhostTargets?.());
+ return true;
+}
+// Replacing a week must not retain stale, unstarted copies of changed sessions.
+// Keep snapshots if actual sets or manual set drafts already exist.
+function nfTrainArchiveForWeekChange(start,next){
+ const original=nfTrainStore(),out={...original};
+ for(let i=0;i<7;i++){
+  const date=nfAddDays(start,i),oldDay=db.nfAIPlans?.[start]?.days?.[i],newDay=next.days?.[i];
+  const active=(oldDay?.sessions||[]).filter(x=>x.kind==='strength'),incoming=(newDay?.sessions||[]).filter(x=>x.kind==='strength');
+  if(oldDay&&JSON.stringify(active)===JSON.stringify(incoming))continue;
+  for(const session of nfTrainSessionCatalog(date)){
+   if(!/\|approved-strength(?:\|\d+)?$/.test(session.sessionId)&&!session.sessionId.endsWith('|standard'))continue;
+   if(nfTrainHasInput(session))out[session.sessionId]=nfTrainSnapshot(session);
+   else delete out[session.sessionId];
+  }
+ }
+ return out;
+}
+
 function nfTrainStore(){
  if(!db.nfTrainSessionArchiveV1||typeof db.nfTrainSessionArchiveV1!=='object'||Array.isArray(db.nfTrainSessionArchiveV1))db.nfTrainSessionArchiveV1={};
  return db.nfTrainSessionArchiveV1;
 }
 function nfTrainSnapshot(session){
- return {sessionId:session.sessionId,date:session.date,day:session.day,dayIndex:session.dayIndex,name:session.name,sub:session.sub,minutes:session.minutes||0,source:session.source,ex:session.ex.map(e=>[e[0],e[1],e[2]]),ecOriginal:{...session.ecOriginal},approvedExercises:session.approvedExercises||null};
+ return {sessionId:session.sessionId,date:session.date,day:session.day,dayIndex:session.dayIndex,name:session.name,sub:session.sub,minutes:session.minutes||0,source:session.source,time:session.time||'',ex:session.ex.map(e=>[e[0],e[1],e[2]]),ecOriginal:{...session.ecOriginal},alternatives:{...session.alternatives},approvedExercises:session.approvedExercises||null};
 }
 function nfTrainRemember(session,custom=false){
  if(!session.sessionId||session.source==='empty')return;
@@ -3818,7 +3907,7 @@ function nfTrainSessionCatalog(date){
    if(item?.kind!=='strength'||!Array.isArray(item.exercises)||!item.exercises.length)continue;
    const sessionId=stamp+'|approved-strength'+(strengthIndex?'|'+strengthIndex:'');strengthIndex++;
    const ex=item.exercises.filter(x=>x&&String(x.name||'').trim()).slice(0,15).map(x=>[String(x.name).trim().slice(0,80),Math.min(15,Math.max(1,Math.round(Number(x.sets)||3))),Math.min(30,Math.max(1,Math.round(Number(x.reps)||8)))]);
-   if(ex.length)result.push({sessionId,date:stamp,dayIndex:idx,day:dayName,name:String(item.title||'Planned Strength').slice(0,100),sub:'Approved AI workout',ex,source:'approved',time:String(item.time||''),minutes:Number(item.minutes)||0,approvedExercises:item.exercises,cardio:entries.filter(s=>s?.kind==='run'||s?.kind==='cycle')});
+   if(ex.length)result.push({sessionId,date:stamp,dayIndex:idx,day:dayName,name:String(item.title||'Planned Strength').slice(0,100),sub:'Approved AI workout',ex,source:'approved',time:String(item.time||''),minutes:Number(item.minutes)||0,approvedExercises:item.exercises,alternatives:Object.fromEntries(item.exercises.filter(e=>e.alternative).map(e=>[e.name,e.alternative])),ecOriginal:{...item.ecOriginal},cardio:entries.filter(s=>s?.kind==='run'||s?.kind==='cycle')});
   }
  }else if(!week&&idx<5){
   const p=plan[idx];result.push({sessionId:stamp+'|standard',date:stamp,dayIndex:idx,day:dayName,name:p.name,sub:p.sub,ex:p.ex.filter(x=>Array.isArray(x)&&x[0]).map(x=>[x[0],Math.min(15,Math.max(1,Math.round(Number(x[1])||3))),x[2]]),source:'standard',cardio:[]});
@@ -3905,24 +3994,62 @@ function nfTrainCustomiseSession(){
 }
 function nfTrainChangeTitle(value){
  const session=nfActiveTrainSession(),name=String(value||'').trim().slice(0,80);
- if(session.source!=='custom'||!name)return;
- nfTrainStore()[session.sessionId].name=name;save();renderTrain();
+ if(!name||session.source==='history'||session.source==='empty'||nfTrainHasInput(session))return;
+ if(name!==session.name)nfTrainUpdateSession(session,{...nfTrainSnapshot(session),name});
 }
 function nfTrainAddExercise(){
- const session=nfActiveTrainSession();if(session.source!=='custom')return;
- const name=String($('nfNewTrainExercise')?.value||'').trim().slice(0,80);
- const sets=Number($('nfNewTrainSets')?.value),reps=Number($('nfNewTrainReps')?.value);
- if(!name||!Number.isInteger(sets)||sets<1||sets>15||!Number.isInteger(reps)||reps<1||reps>30){alert('Enter an exercise name, 1–15 sets and 1–30 reps.');return;}
+ const session=nfActiveTrainSession();
+ if(session.source==='history'||session.source==='empty')return;
+ const name=String($('nfNewTrainExercise')?.value||'').trim();
+ const sets=Number($('nfNewTrainSets')?.value),reps=Number($('nfNewTrainReps')?.value),max=nfTrainApprovedItem(session)?6:15;
+ if(!nfTrainExerciseOptions(session).includes(name)||!Number.isInteger(sets)||sets<1||sets>max||!Number.isInteger(reps)||reps<1||reps>30){alert('Choose an exercise and valid set and rep targets.');return;}
  if(session.ex.length>=15){alert('Maximum 15 exercises per session.');return;}
  if(session.ex.some(e=>e[0].toLowerCase()===name.toLowerCase())){alert('This exercise is already included in the session.');return;}
- nfTrainStore()[session.sessionId].ex.push([name,sets,reps]);save();nfFocusSessionID='';renderTrain();
- queueMicrotask(()=>window.nfRefreshGhostTargets?.());
+ const next=nfTrainSnapshot(session);next.ex.push([name,sets,reps]);nfTrainUpdateSession(session,next);
 }
 function nfTrainRemoveExercise(index){
- const session=nfActiveTrainSession(),item=session.ex[Number(index)];if(session.source!=='custom'||!item)return;
- if((db.workouts||[]).some(w=>nfTrainMatches(session,w)&&w.sets?.some(x=>x.exercise===item[0]))){alert('This exercise has saved sets. You can edit those sets, but cannot remove them from the saved history.');return;}
+ const session=nfActiveTrainSession(),item=session.ex[Number(index)];
+ if(!item||nfTrainExerciseLocked(session,item[0])){alert('Saved sets or unfinished entries must stay with their original exercise.');return;}
+ if(nfTrainApprovedItem(session)&&session.ex.length===1){alert('Keep one exercise, or remove the entire session in Plan your week.');return;}
  if(!confirm('Remove '+item[0]+' from this session?'))return;
- if(session.ecOriginal)delete session.ecOriginal[item[0]];nfTrainStore()[session.sessionId].ex.splice(Number(index),1);save();nfFocusSessionID='';renderTrain();
+ const next=nfTrainSnapshot(session);delete next.ecOriginal[item[0]];delete next.alternatives[item[0]];next.ex.splice(Number(index),1);nfTrainUpdateSession(session,next);
+}
+function nfTrainSetAlternative(index,name){
+ const session=nfActiveTrainSession(),item=session.ex[index];
+ if(!item||nfTrainExerciseLocked(session,item[0]))return;
+ if(name&&(!nfTrainExerciseOptions(session).includes(name)||session.ex.some(e=>e[0].toLowerCase()===name.toLowerCase()))){alert('Choose an alternative not already in the session.');renderTrain();return;}
+ const next=nfTrainSnapshot(session);
+ if(name)next.alternatives[item[0]]=name;else delete next.alternatives[item[0]];
+ nfTrainUpdateSession(session,next);
+}
+function nfTrainReplaceExercise(index,name){
+ const session=nfActiveTrainSession(),item=session.ex[index];
+ if(!item||!name||item[0]===name||nfTrainExerciseLocked(session,item[0]))return false;
+ if(session.ex.some(e=>e[0].toLowerCase()===name.toLowerCase())){alert('That exercise is already included.');renderTrain();return false;}
+ const next=nfTrainSnapshot(session),old=item[0],original=next.ecOriginal[old]||old;
+ next.ex[index][0]=name;delete next.ecOriginal[old];if(name!==original)next.ecOriginal[name]=original;
+ delete next.alternatives[old];next.alternatives[name]=old;
+ return nfTrainUpdateSession(session,next);
+}
+function nfTrainEditTarget(index,field,value){
+ const session=nfActiveTrainSession(),item=session.ex[index],n=Number(value);
+ if(!item||nfTrainExerciseLocked(session,item[0]))return;
+ const max=field==='sets'?(nfTrainApprovedItem(session)?6:15):30;
+ if(!Number.isInteger(n)||n<1||n>max){alert('Choose a valid target.');renderTrain();return;}
+ const next=nfTrainSnapshot(session);next.ex[index][field==='sets'?1:2]=n;nfTrainUpdateSession(session,next);
+}
+function nfTrainScheduleEditor(session){
+ if(session.source==='history')return '<p class="muted">Completed workout · use Log to correct saved sets.</p>';
+ const options=nfTrainExerciseOptions(session),max=nfTrainApprovedItem(session)?6:15;
+ const option=(n,label,selected)=>'<option value="'+nfSafeMarkup(n)+'" '+(selected?'selected':'')+'>'+nfSafeMarkup(label)+'</option>';
+ const available=options.filter(n=>!session.ex.some(e=>e[0].toLowerCase()===n.toLowerCase()));
+ const entries=session.ex.map((e,i)=>{
+  const locked=nfTrainExerciseLocked(session,e[0]),alt=session.alternatives?.[e[0]]||'',disabled=locked?' disabled':'';
+  const names=[e[0],...available],altOptions=[...available];
+  if(alt&&!altOptions.includes(alt)&&!session.ex.some(x=>x[0]===alt))altOptions.unshift(alt);
+  return '<div class="nf-schedule-edit-item"><div class="nf-schedule-edit-main"><label>Exercise<select aria-label="Exercise '+(i+1)+'"'+disabled+' onchange="nfTrainReplaceExercise('+i+',this.value)">'+names.map(n=>option(n,n,n===e[0])).join('')+'</select></label><label>Sets<input type="number" min="1" max="'+max+'" value="'+Number(e[1])+'"'+disabled+' onchange="nfTrainEditTarget('+i+',&quot;sets&quot;,this.value)"></label><label>Reps<input type="number" min="1" max="30" value="'+(parseInt(e[2],10)||8)+'"'+disabled+' onchange="nfTrainEditTarget('+i+',&quot;reps&quot;,this.value)"></label></div><div class="nf-schedule-edit-alt"><label>Alternative (optional)<select aria-label="Alternative for '+nfSafeMarkup(e[0])+'"'+disabled+' onchange="nfTrainSetAlternative('+i+',this.value)">'+option('','None',!alt)+altOptions.map(n=>option(n,n,n===alt)).join('')+'</select></label>'+(alt&&!locked&&!session.ex.some(x=>x[0]===alt)?'<button type="button" class="secondary" onclick="nfTrainReplaceExercise('+i+',nfActiveTrainSession().alternatives[nfActiveTrainSession().ex['+i+'][0]])">Use alternative</button>':'')+'<button type="button" class="secondary"'+disabled+' onclick="nfTrainRemoveExercise('+i+')">Remove</button></div>'+(locked?'<small class="muted">Locked · saved sets or unfinished entries</small>':'')+'</div>';
+ }).join('');
+ return '<strong>Build this session</strong><p class="muted">Changes save to this date and appear in Train immediately.</p><div class="nf-train-editor-row"><label class="nf-ex-name">Session name<input maxlength="80" value="'+nfSafeMarkup(session.name)+'"'+(nfTrainHasInput(session)?' disabled':'')+' onchange="nfTrainChangeTitle(this.value)"></label></div>'+entries+'<div class="nf-schedule-edit-main nf-schedule-edit-add"><label>Exercise<select id="nfNewTrainExercise">'+option('','Choose an exercise',true)+available.map(n=>option(n,n,false)).join('')+'</select></label><label>Sets<input id="nfNewTrainSets" type="number" min="1" max="'+max+'" value="3"></label><label>Reps<input id="nfNewTrainReps" type="number" min="1" max="30" value="8"></label></div><button type="button" class="secondary" onclick="nfTrainAddExercise()"'+(!available.length?' disabled':'')+'>＋ Add exercise</button>';
 }
 function nfTrainEditSavedSets(){nfTrainEditingSaved=true;nfTrainPendingSaved={};renderTrain()}
 function nfTrainCancelSavedEdits(){nfTrainEditingSaved=false;nfTrainPendingSaved={};renderTrain()}
@@ -4242,7 +4369,7 @@ function ranked(s,i){
   const exact=guides.get(normal(origin))?.data===guides.get(normal(name))?.data;
   const common=direct.some(g=>from.direct.includes(g));
   const history=prev&&Date.parse(s.date)-Date.parse(prev.date)<=90*86400000;
-  const score=(name===origin?100:0)+(exact?4:common?2:0)+(history?1:0)-Math.min(3,stress)-(stress>=1?6:0);
+  const score=(name===s.alternatives?.[s.ex[i][0]]?200:0)+(name===origin?100:0)+(exact?4:common?2:0)+(history?1:0)-Math.min(3,stress)-(stress>=1?6:0);
   const reason=(exact?'Same movement':common?'Shared primary muscle':'Related movement')+' · '+(stress>=1?'High overlap':stress>=.65?'Moderate overlap':'Low overlap');
   return {name,prev,score,reason};
  }).sort((a,b)=>b.score-a.score);
@@ -4253,7 +4380,7 @@ const equipment=n=>tools.find(t=>n.includes(t))||'Cable';
 function choices(session,i){
  const [current]=session.ex[i],prior=session.ecOriginal?.[current],idx=library.findIndex(v=>v[0].split('|').some(x=>normal(x)===normal(current)));
  const matches=groups.filter(g=>g.includes(idx)).flat();
- const names=[...new Set([prior,...[idx,...matches].flatMap(k=>library[k]?.[0].split('|')||[])])];
+ const names=[...new Set([session.alternatives?.[current],prior,...[idx,...matches].flatMap(k=>library[k]?.[0].split('|')||[])])];
  return names.filter(n=>typeof n==='string'&&n&&!session.ex.some(e=>normal(e[0])===normal(n))&&!Object.values(session.ecOriginal||{}).some(v=>v===n&&v!==prior));
 }
 function locked(s,i){
@@ -4268,17 +4395,12 @@ function alternatives(s,i){
  const tags=[...new Set(names.filter(n=>n!==old).map(equipment))];
  return '<p>Ranked by movement, recent muscle load and your history. Swaps keep the set and rep plan for this session only.</p>'+(tags.length>1?'<label>Equipment<select data-gear><option value="">All equipment</option>'+tags.map(t=>'<option>'+t+'</option>').join('')+'</select></label>':'')+names.map(n=>{
   const {prev,reason}=ordered.find(r=>r.name===n);
-  return '<button type="button" data-choice="'+esc(n)+'" data-kit="'+(old===n?'':equipment(n))+'"><span><b>'+(old===n?'Restore · ':'')+esc(n)+'</b><small>'+esc(reason)+'<br>'+(prev?'Last logged · '+esc(prev.kg)+' kg × '+esc(prev.reps):'No previous load')+'</small></span><span aria-hidden="true">↔</span></button>';
+  return '<button type="button" data-choice="'+esc(n)+'" data-kit="'+(old===n?'':equipment(n))+'"><span><b>'+(s.alternatives?.[s.ex[i][0]]===n?'Planned alternative · ':old===n?'Restore · ':'')+esc(n)+'</b><small>'+esc(reason)+'<br>'+(prev?'Last logged · '+esc(prev.kg)+' kg × '+esc(prev.reps):'No previous load')+'</small></span><span aria-hidden="true">↔</span></button>';
  }).join('');
 }
 function swap(s,i,name){
  if(locked(s,i)||!choices(s,i).includes(name))return false;
- const next=nfTrainSnapshot(s),current=s.ex[i][0],original=s.ecOriginal?.[current]||current;
- next.ecOriginal={...s.ecOriginal};delete next.ecOriginal[current];
- if(name!==original)next.ecOriginal[name]=original;
- next.ex[i][0]=name;
- nfTrainRemember(next,next.source==='custom');reset();save();renderTrain();window.nfRefreshGhostTargets?.();
- return true;
+ return nfTrainReplaceExercise(i,name);
 }
 const tabs=['Log','Technique','Muscles','Alternatives'];
 const open=new Map();
@@ -4424,9 +4546,7 @@ function renderTrain(){
  const editor=$('nfTrainSessionEditor');if(editor){
   editor.hidden=session.source==='empty';
   if(!editor.hidden){
-   const custom=session.source==='custom';
-   const options=[...new Set([...plan.flatMap(p=>p.ex.map(x=>x[0])),...(db.workouts||[]).flatMap(w=>(w.sets||[]).map(x=>x.exercise))])].filter(Boolean).sort().slice(0,180);
-   editor.innerHTML=custom?`<strong>Build this session</strong><div class="nf-train-editor-row"><label class="nf-ex-name">Session name<input maxlength="80" aria-label="Session name" value="${nfSafeMarkup(session.name)}" onchange="nfTrainChangeTitle(this.value)"></label></div><div class="nf-train-editor-items">${session.ex.map((e,i)=>`<div class="nf-train-editor-item"><span>${nfSafeMarkup(e[0])} · ${e[1]} × ${nfSafeMarkup(e[2])}</span><button type="button" class="secondary" onclick="nfTrainRemoveExercise(${i})">Remove</button></div>`).join('')}</div><div class="nf-train-editor-row"><label class="nf-ex-name">Exercise<input id="nfNewTrainExercise" list="nfTrainKnownExercises" maxlength="80" placeholder="Search or type any exercise"></label><datalist id="nfTrainKnownExercises">${options.map(name=>`<option value="${nfSafeMarkup(name)}"></option>`).join('')}</datalist><label class="nf-ex-target">Sets<input id="nfNewTrainSets" type="number" min="1" max="15" value="3" inputmode="numeric"></label><label class="nf-ex-target">Reps<input id="nfNewTrainReps" type="number" min="1" max="30" value="8" inputmode="numeric"></label><button type="button" class="secondary" onclick="nfTrainAddExercise()">＋ Add exercise</button></div>`:`<button type="button" class="secondary" onclick="nfTrainCustomiseSession()">Edit this session's exercises</button>`;
+   editor.innerHTML=nfTrainScheduleEditor(session);
   }
  }
  const record=(db.workouts||[]).filter(w=>nfTrainMatches(session,w)),savedCount=record.reduce((n,w)=>n+(w.sets?.length||0),0);
@@ -7603,8 +7723,9 @@ function storeApprovedEdit(summary){
  db.nfAIPlans=db.nfAIPlans&&typeof db.nfAIPlans==='object'?db.nfAIPlans:{};
  const before=db.nfAIPlans[draftAI.weekStart];
  const updated=JSON.parse(JSON.stringify(draftAI));updated.approved=true;updated.approvedAt=new Date().toISOString();
+ const previousArchive=nfTrainStore();db.nfTrainSessionArchiveV1=nfTrainArchiveForWeekChange(draftAI.weekStart,updated);
  db.nfAIPlans[draftAI.weekStart]=updated;
- try{save()}catch(e){db.nfAIPlans[draftAI.weekStart]=before;showEditorMessage('Could not save your changes. Check storage.');console.error('YOUR PATH weekly update failed',e);return false;}
+ try{save()}catch(e){db.nfTrainSessionArchiveV1=previousArchive;db.nfAIPlans[draftAI.weekStart]=before;showEditorMessage('Could not save your changes. Check storage.');console.error('YOUR PATH weekly update failed',e);return false;}
  if(typeof renderCalendar==='function')renderCalendar();
  const badge=$ai('nfAIApprovedLabel');if(badge){badge.textContent='✓ Approved week updated';badge.hidden=false;}
  showEditorMessage(summary+' Saved to your calendar.');
@@ -7871,8 +7992,11 @@ function approve(){
  const error=checkPlan();if(error){$ai('nfAIValidation').textContent=error;return;}
  syncAll();draftAI.approved=true;draftAI.approvedAt=new Date().toISOString();
  db.nfAIPlans=db.nfAIPlans&&typeof db.nfAIPlans==='object'?db.nfAIPlans:{};
- db.nfAIPlans[draftAI.weekStart]=JSON.parse(JSON.stringify(draftAI));
+ const previousArchive=nfTrainStore(),previousWeek=db.nfAIPlans[draftAI.weekStart],updated=JSON.parse(JSON.stringify(draftAI));
+ db.nfTrainSessionArchiveV1=nfTrainArchiveForWeekChange(draftAI.weekStart,updated);
+ db.nfAIPlans[draftAI.weekStart]=updated;
  try{save();}catch(e){
+  db.nfTrainSessionArchiveV1=previousArchive;if(previousWeek)db.nfAIPlans[draftAI.weekStart]=previousWeek;else delete db.nfAIPlans[draftAI.weekStart];
   $ai('nfAIStatus').textContent='Could not save your week. Check your device storage and try again.';
   console.error('YOUR PATH weekly AI plan save failed',e);
   return;
@@ -7969,15 +8093,8 @@ function weekStudio(){
  const short=MON.map(x=>x.slice(0,3)),fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('en-AU',{day:'numeric',month:'short'});
  const focus=['Strength','Muscle gain','Upper body','Legs','Core','Running','Cycling','Full body','Arms'];
  const gear=['Bodyweight','Barbell + rack','Bench','Dumbbells','Cables','Ab roller','Pull-up bar','Machines','Bands'];
- const catalogue=[
- ['Push Up',0,'upper'],['Bodyweight Squat',0,'legs'],['Reverse Lunge',0,'legs'],['Glute Bridge',0,'legs'],['Reverse Crunch',0,'core'],['Calf Raise',0,'legs'],['Pike Push Up',0,'upper'],['Diamond Push Up',0,'arms'],
- ['Barbell Squat',1,'legs'],['Barbell Romanian Deadlift',1,'legs'],['Barbell Bench Press',1,'upper',2],['Barbell Overhead Press',1,'upper'],['Barbell Row',1,'upper'],['Barbell Curl',1,'arms'],
- ['Dumbbell Bench Press',3,'upper',2],['Dumbbell Row',3,'upper'],['Dumbbell Shoulder Press',3,'upper'],['Goblet Squat',3,'legs'],['Dumbbell Romanian Deadlift',3,'legs'],['Dumbbell Curl',3,'arms'],['Hammer Curl',3,'arms'],['Dumbbell Lateral Raise',3,'upper'],
- ['Lat Pulldown',4,'upper'],['Seated Cable Row',4,'upper'],['Tricep Pushdown',4,'arms'],['Cable Curl',4,'arms'],['Cable Crunch',4,'core'],['Face Pull',4,'upper'],['Pallof Press',4,'core'],
- ['Ab Roller',5,'core'],['Pull Up',6,'upper'],['Chin Up',6,'upper'],['Leg Press',7,'legs'],['Leg Curl',7,'legs'],['Machine Chest Press',7,'upper'],['Leg Extension',7,'legs'],['Band Row',8,'upper'],['Band Curl',8,'arms'],['Band Squat',8,'legs'],['Band Pallof Press',8,'core']
- ];
  let start='',days=[0,1,2,3,4],goals=[0],kit=[0,1,2,3,4,5],duration=40,limits={},notes='',step=0,week=null,day=0,screen='',msg='',serial=0,busy=false,page=0,edit=null,original='',skills=true;
- const allowed=()=>catalogue.filter(([n,g,_,extra])=>kit.includes(g)&&(extra==null||kit.includes(extra))&&(skills||!required.includes(n)));
+ const allowed=()=>nfWeekExerciseCatalogue(kit,skills);
  const goalsKinds=()=>[...(goals.some(i=>i!==5&&i!==6)?['strength']:[]),...(goals.includes(5)?['run']:[]),...(goals.includes(6)?['cycle']:[])];
  const usual=i=>limits[i]||duration;
  const names=['Morning','Midday','Evening'],times=['06:30','12:00','18:00'];
@@ -8267,7 +8384,7 @@ function weekStudio(){
   const result=[];
   week.days[day].sessions.forEach((s,j)=>{
    result.push([j,-1,s.title,s.minutes+' min · '+s.time]);
-   s.exercises.forEach((e,k)=>result.push([j,k,e.name,e.sets+' × '+e.reps]));
+   s.exercises.forEach((e,k)=>result.push([j,k,e.name,e.sets+' × '+e.reps+(e.alternative?' · Alt: '+e.alternative:'')]));
   });return result;
  }
  function draw(){
@@ -8306,6 +8423,9 @@ function weekStudio(){
    body='<label>Move to<select id="wsDest">'+opts(MON.map((x,i)=>[i,x+' · '+fmt(dateAt(start,i))]),day)+'</select></label>';
    if(e){
     const nums=(n,v)=>opts(Array.from({length:n},(_,i)=>[i+1,i+1]),v);
+    const used=s.exercises.filter((_,i)=>i!==k).map(x=>x.name.toLowerCase());
+    const list=[...new Set([e.name,...(e.alternative?[e.alternative]:[]),...allowed().map(x=>x[0])])].filter(n=>!used.includes(n.toLowerCase()));
+    body+='<label>Exercise<select id="wsExercise">'+opts(list.map(n=>[n,n]),e.name)+'</select></label><label>Alternative (optional)<select id="wsAlternative">'+opts([['','None'],...list.filter(n=>n!==e.name).map(n=>[n,n])],e.alternative||'')+'</select></label>';
     body+='<div class="wsLine"><label>Sets<select id="wsSets">'+nums(6,e.sets)+'</select></label><label>Reps<select id="wsReps">'+nums(30,e.reps)+'</select></label></div><label>Position in session<select id="wsOrder">'+nums(s.exercises.length,k+1)+'</select></label>';
    }else body+='<div class="wsGrid">'+names.map((x,i)=>btn('preset'+i,x,period(s.time)===i,'slotMini')).join('')+'</div><label>Start time<input type="time" id="wsTime" value="'+esc(s.time)+'"></label><label>Minutes<input id="wsMin" type="number" inputmode="numeric" min="10" max="300" value="'+s.minutes+'"></label>';
    body+=btn('remove',e?'Remove exercise':'Remove session',null,'danger');foot=nav+btn('apply','Apply changes',null,'main');
@@ -8374,6 +8494,11 @@ function weekStudio(){
    }else{
     const [e]=s.exercises.splice(k,1);
     if(op==='apply'){
+     const selected=$ai('wsExercise').value,alternative=$ai('wsAlternative').value;
+     if(!selected||s.exercises.some(x=>x.name.toLowerCase()===selected.toLowerCase()))throw Error('Choose an exercise not already in the session.');
+     if(selected!==e.name){Object.assign(e,plannedExercise(selected,e.sets,e.reps));e.baseKg=e.kg;}
+     if(alternative===selected)throw Error('Choose a different alternative.');
+     if(alternative)e.alternative=alternative;else delete e.alternative;
      e.sets=e.baseSets=+$ai('wsSets').value;e.reps=+$ai('wsReps').value;e.userEdited=true;
      if(day===dest)s.exercises.splice(+$ai('wsOrder').value-1,0,e);else add('strength',e);
     }
@@ -8390,8 +8515,9 @@ function weekStudio(){
   if(JSON.stringify(saved()||null)!==original)throw Error('The saved week changed. Reopen the approved week to avoid overwriting it.');
   const before=saved();db.nfAIPlans??={};
   const approved=copy({...week,approved:true,approvedAt:new Date().toISOString()});
+  const previousArchive=nfTrainStore();db.nfTrainSessionArchiveV1=nfTrainArchiveForWeekChange(start,approved);
   db.nfAIPlans[start]=approved;
-  try{save()}catch(e){if(before)db.nfAIPlans[start]=before;else delete db.nfAIPlans[start];throw Error('Could not save. Check storage and retry.')}
+  try{save()}catch(e){db.nfTrainSessionArchiveV1=previousArchive;if(before)db.nfAIPlans[start]=before;else delete db.nfAIPlans[start];throw Error('Could not save. Check storage and retry.')}
   original=JSON.stringify(approved);
   const badge=$ai('nfAIApprovedLabel');badge.hidden=false;badge.textContent='✓ '+shortRange()+' saved';
   ui.close();host.open=false;step=0;screen='';week=null;
@@ -9913,10 +10039,10 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   const session=nfActiveTrainSession(),manage=byId('nfTrainSessionManage'),button=byId('nfTrainQuickEdit');
   if(!manage||!button)return;
   if(manage.dataset.currentSession!==session.sessionId){manage.open=false;manage.dataset.currentSession=session.sessionId;}
-  manage.hidden=session.source==='standard'||session.source==='empty';
+  manage.hidden=session.source==='empty';
   const cardio=typeof nfTrainCardioItems==='function'?nfTrainCardioItems(session.date):[];
   const hasStrength=session.source!=='empty';
-  const editing=hasStrength&&(session.source==='standard'?!!byId('workoutBuilder')?.open:!!manage.open);
+  const editing=hasStrength&&!!manage.open;
   button.textContent=hasStrength?(editing?'✓ Done Editing':'✎ Edit Session'):'+ Add Session';
   button.setAttribute('aria-label',button.textContent);
   const heading=document.querySelector('#train .nf-strength-toolbar-heading');if(heading)heading.textContent='Strength workout';
@@ -9928,19 +10054,7 @@ window.nfNutritionIntelligenceDebug=()=>({analysis:analyse(),context:trainingCon
   if(session.source==='empty'){
    window.logToolsOpen?.('nfTrainOther');const other=byId('nfTrainOther');if(other){other.open=true;other.scrollIntoView({behavior:'smooth',block:'nearest'});other.querySelector('button')?.focus();}return;
   }
-  if(session.source==='standard'){
-   const builder=byId('workoutBuilder');if(!builder)return;
-   if(builder.open){builder.open=false;syncEditor();return;}
-   // Planning mode is independent of detailed logging preferences.
-   builder.open=true;
-   if(typeof ascRenderBuilder==='function')ascRenderBuilder();
-   syncEditor();return;
-  }
   if(manage?.open){manage.open=false;syncEditor();return;}
-  if(session.source!=='custom'){
-   if(!window.confirm('Create an editable version of this session? Previously completed sets will remain saved.'))return;
-   if(typeof nfTrainCustomiseSession==='function')nfTrainCustomiseSession();
-  }
   queueMicrotask(()=>{if(manage){manage.hidden=false;manage.open=true;manage.scrollIntoView({behavior:'smooth',block:'nearest'});syncEditor();}});
  });
  const manage=byId('nfTrainSessionManage'),builder=byId('workoutBuilder');
@@ -11380,4 +11494,15 @@ body[data-nf-theme="atelier"] #hunter .nch-tab-sticky button[aria-selected="true
   if(e.target.open&&!train.classList.contains('hidden')&&!e.target.contains(document.activeElement))e.target.scrollIntoView({block:'nearest'});
  });
 })();
-</script></body></html>
+</script>
+<style id="nf-schedule-edit-shared">
+#nfTrainSessionEditor .nf-schedule-edit-item{display:grid;gap:8px;border-top:1px solid rgba(126,192,185,.24);padding:12px 0}
+#nfTrainSessionEditor :is(.nf-schedule-edit-main,.nf-schedule-edit-alt){display:grid;gap:7px;align-items:end}
+#nfTrainSessionEditor .nf-schedule-edit-main{grid-template-columns:minmax(0,1fr) 52px 52px}
+#nfTrainSessionEditor .nf-schedule-edit-alt{grid-template-columns:minmax(0,1fr) auto auto}
+#nfTrainSessionEditor label{display:grid;gap:4px;font-size:11px;min-width:0}
+#nfTrainSessionEditor :is(select,input){min-width:0;width:100%;font-size:13px;padding:8px 6px;min-height:42px;border:1px solid var(--train-border,#35556d);border-radius:8px;background:var(--train-bg,#101d2c);color:inherit}
+#nfTrainSessionEditor .nf-schedule-edit-alt button{font-size:11px;padding:8px!important;min-height:42px;white-space:nowrap}
+#nfTrainSessionEditor .nf-schedule-edit-add{margin:12px 0 8px}
+@media(max-width:430px){#nfTrainSessionEditor .nf-schedule-edit-alt{grid-template-columns:1fr 1fr}#nfTrainSessionEditor .nf-schedule-edit-alt label{grid-column:1/-1}}
+</style></body></html>
