@@ -2280,7 +2280,7 @@ body:has(#hunter.nch-skills-active:not(.hidden)) #hunter{margin-top:0!important}
 #hunter #nfGameSkillPanel,#hunter #nfGameSkillPanel>.nf-tree-shell{padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important}
 #hunter #skillTrees{min-width:0;max-width:100%;margin:0!important;padding:0!important}
 #hunter .nf-tree-explore{position:relative;min-width:0;isolation:isolate}
-#hunter #skillTreeViewport{width:100%;height:clamp(370px,calc(100dvh - 192px),850px)!important;min-height:0!important;margin:0!important;border-radius:15px!important;touch-action:none;overscroll-behavior:contain}
+#hunter #skillTreeViewport{width:100%;height:var(--yp-tree-height,clamp(160px,calc(100dvh - 230px),820px))!important;min-height:0!important;margin:0!important;border-radius:15px!important;touch-action:none;overscroll-behavior:contain}
 #hunter #skillTreeSvg{height:100%!important;width:100%!important;display:block;touch-action:none;min-height:0!important;max-height:none!important}
 #hunter .nf-tree-explore .nf-organic-toolbar{position:absolute;top:8px;left:8px;right:8px;z-index:4;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:5px;margin:0!important;pointer-events:none}
 #hunter .nf-tree-explore .nf-organic-toolbar>*{pointer-events:auto}
@@ -2297,7 +2297,7 @@ body:has(#hunter.nch-skills-active:not(.hidden)) #hunter{margin-top:0!important}
 #hunter .nf-tree-explore-summary .nf-tree-focus-row{display:flex;overflow-x:auto;scrollbar-width:thin;gap:6px;padding-bottom:4px}
 #hunter .nf-tree-explore-summary .nf-tree-focus-row button{flex:0 0 auto;min-width:70px;width:auto}
 #hunter .nf-tree-explore-summary .nf-recognition-hint{font-size:11px}
-@media(max-height:570px) and (orientation:landscape){#hunter #skillTreeViewport{height:clamp(250px,calc(100dvh - 130px),440px)!important}}
+@media(max-height:570px) and (orientation:landscape){#hunter #skillTreeViewport{height:var(--yp-tree-height,clamp(110px,calc(100dvh - 170px),440px))!important}}
 </style><style id="nf-apple-activity-styles">
 #nfAHToday[hidden],#nfAHTrain[hidden]{display:none!important}.nf-ah-today{display:flex;gap:10px;align-items:center;border:1px solid #49645e;border-radius:12px;padding:10px 12px;margin:8px 0;background:rgba(72,152,121,.08)}.nf-ah-today>div{flex:1;min-width:0}.nf-ah-today strong,.nf-ah-today small{display:block}.nf-ah-today small{font-size:11px;opacity:.72}.nf-ah-foot{font-size:25px;color:#80cdb4}.nf-ah-today button{font-size:11px;white-space:nowrap}.nf-ah-train{border:1px solid #49645e;border-radius:12px;padding:10px;margin:10px 0}.nf-ah-train summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;font-weight:650;list-style:none}.nf-ah-train summary:after{content:'⌄';opacity:.7}.nf-ah-train summary span:first-child{flex:1}.nf-ah-train label{display:block;margin-top:10px;font-size:12px}.nf-ah-train input{max-width:100%}.nf-ah-record{padding:10px 0;border-bottom:1px solid rgba(130,160,160,.25);display:flex;gap:8px;align-items:center;justify-content:space-between}.nf-ah-record>div{min-width:0;flex:1;overflow-wrap:anywhere}.nf-ah-record small{display:block;opacity:.72;font-size:11px}.nf-ah-record button{font-size:11px;flex:none;max-width:45%;white-space:normal}.nf-ah-activity-settings{margin-top:14px;padding-top:10px;border-top:1px solid rgba(130,160,160,.3)}.nf-ah-activity-settings p{font-size:12px;overflow-wrap:anywhere}.nf-ah-activity-settings input{width:100%}.nf-ah-activity-settings pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;padding:8px;border:1px solid rgba(130,160,160,.3);border-radius:8px}.nf-ah-activity-settings summary{cursor:pointer}.nf-ah-activity-settings details{margin-top:10px}
 </style><style id="ascension-atelier-v1">
@@ -2670,6 +2670,27 @@ body:has(#weekStudio[open]){overflow:hidden}
 #pathTwinBody [data-twinai],.finisher button.primary{color:#102331;background:#90e7d5}
 #twinReply:not(:empty){font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#111e31;border-radius:12px}
 .finisher p{font-size:14px;line-height:1.45;margin:6px 0}
+</style><style>
+#hunter .nch-tab-row{gap:6px;display:flex}
+#hunter .nch-tab-row button{flex:1 1 0!important;padding:9px 3px!important;gap:4px;font-size:13px;white-space:nowrap}
+@media(max-width:390px){#hunter .nch-tab-row button span{display:none}}
+#hunter #pathTwin{margin-top:4px}
+#pathTwin h2{margin:5px 0 0;letter-spacing:-.7px}
+#hunter #skillTreeViewport{box-sizing:border-box}
+#friends .yp-privacy{padding:12px;border:1px solid #385065;border-radius:14px;background:#142339;margin:12px 0}
+#friends .yp-privacy button{width:auto;min-height:42px;font-size:13px}
+#friends .yp-privacy strong{display:block;color:#98ead7;font-size:14px}
+#friends .nf-social-buttons{flex-wrap:wrap}
+</style><style>
+.reqCard{margin:12px 0;padding:16px;border-radius:16px;border:1px solid #395b67;background:linear-gradient(125deg,#193543,#122036);color:#eef6ff;overflow-wrap:anywhere}
+.reqCard small{display:block;font-size:11px;font-weight:700;color:#90e7d5;letter-spacing:1.2px;margin-bottom:8px}
+.reqCard strong{font-size:16px}
+.reqCard p{font-size:13px;line-height:1.5;color:#c5d5e6;margin:9px 0 12px}
+.reqCard>div,#profileRequest:not(:empty){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#profileRequest:not(:empty){margin:10px 0;color:#94eed6}
+.reqCard button,#profileRequest button{width:auto;min-height:44px;padding:9px 13px;font-size:13px}
+.reqCard .primary{flex:1}
+.reqMsg:not(:empty){font-size:14px;color:#a3ebdc;margin:12px 0}
 </style></head><body><div id="nfStartupSplash" role="status" aria-live="polite" aria-label="YOUR PATH loading">
  <div class="nf-startup-content">
   <div class="nf-startup-symbol" aria-hidden="true"><img src="./your-path-mark.svg" alt="" decoding="async"></div>
@@ -2764,7 +2785,7 @@ body:has(#weekStudio[open]){overflow:hidden}
 </section><section class="panel nf-v3-week-home" id="nfV3HomeWeekly"><div class="tag">YOUR WEEK / AT A GLANCE</div><h2>Weekly check-in</h2><div id="nfV3HomeWeekBody"></div><button class="secondary nf-v3-btn" type="button" onclick="nfV3OpenWeeklyReview()">See full weekly review</button></section><section class="panel nf-rank-requirements" aria-label="Rank requirements overview"><div class="tag">NEXT RANK / PROMOTION REQUIREMENTS</div><div class="nf-rank-home-head"><h2 id="rankHomeHeading">F → E RANK</h2><strong id="rankHomePercent">0%</strong></div><p class="muted" id="rankHomeSummary">Your progress toward the next rank across every requirement.</p><div id="rankRequirementBars" class="nf-rank-requirement-rows"></div><div class="nf-rank-home-foot" id="rankHomeTip">Each requirement contributes to your overall rank progress.</div><button type="button" class="secondary nf-rank-details-btn" onclick="nfGo('ranks')">View full rank requirements</button></section><section class="panel nf-alert-panel" id="nfNotificationsPanel" aria-label="App updates and achievement notifications">
  <div class="nf-module-top"><div><div class="tag">THE SYSTEM / INBOX</div><h2>Notifications <span id="nfNoticeCount" class="nf-notice-count" aria-label="Unread notifications">0</span></h2></div><span class="nf-alert-symbol" aria-hidden="true">◈</span></div>
  <p class="muted">App updates from System Administrator appear here, alongside Skill Tree milestones, equipment rewards, titles and rank achievements. Select “Got it” to dismiss a notice.</p>
- <div id="nfNotificationList" class="nf-notification-list" aria-live="polite"><p class="muted">You're all caught up. New achievements will appear here.</p></div>
+ <div id="shareInbox"></div><div class="reqMsg" role="status" id="shareInboxStatus"></div><div id="nfNotificationList" class="nf-notification-list" aria-live="polite"><p class="muted">You're all caught up. New achievements will appear here.</p></div>
  </section>
  <section class="panel nf-daily-quests" id="nfDailyQuests" aria-label="Daily quests">
  <div class="nf-module-top"><div><div class="tag">THE SYSTEM / DAILY MISSIONS</div><h2>Daily Quests</h2></div><strong class="nf-quest-total" id="nfDailyQuestCount">0/6</strong></div>
@@ -2852,15 +2873,16 @@ body:has(#weekStudio[open]){overflow:hidden}
   <div class="nf-crew-heading"><h2>Your Crew</h2><button class="secondary" id="nfSocialRefresh" type="button">↻ Refresh</button></div>
   <p class="nf-crew-lede">See how your friends are progressing, check out their current outfits, and cheer each other on.</p>
   <p class="nf-crew-status" id="nfSocialAuthNote" role="status"></p>
-  <div id="nfSocialControls">
+  <div id="shareFriends"></div><div class="reqMsg" role="status" id="shareFriendsStatus"></div><div id="nfSocialControls">
    <div id="nfSocialFriendRail" class="nf-crew-rail" aria-label="Choose athlete profile"><span class="muted">Loading your crew…</span></div>
    <div id="nfSocialProfileCard" class="nf-crew-profile" aria-live="polite"><div class="nf-crew-empty">Choose a friend to see their rank, radar and outfit.</div></div>
   </div>
  </section>
  <section class="nf-crew-panel" aria-label="Recent friends' activities">
   <div class="nf-crew-feed-header"><div><div class="nf-crew-eyebrow">THE LATEST</div><h3>Activity feed</h3></div><span class="nf-crew-label">Recent runs &amp; workouts</span></div>
+  <div class="yp-privacy"><strong id="crewState" role="status">Checking activity sharing…</strong><p class="nf-crew-subtle">All accepted friends can see summaries of synced workouts, runs, rides and walks from the past 45 days when sharing is on. GPS routes, bodyweight, nutrition and sleep stay private.</p><button type="button" class="secondary" id="crewPrivacy" disabled>Start sharing</button></div>
   <div id="nfSocialFeed" class="nf-crew-feed"><div class="nf-crew-empty">Activities shared by your crew will appear here.</div></div>
-  <label class="nf-crew-permission"><input type="checkbox" id="nfSocialActivityShare" disabled><span>Share my completed runs and workouts with accepted friends. <strong>Off by default.</strong> Never shares GPS routes, weight, nutrition or sleep.</span></label>
+
  </section>
  <section class="nf-crew-panel">
   <details class="nf-crew-more" id="nfSocialLeaderboardDetails"><summary>Weekly leaderboard</summary>
@@ -2870,6 +2892,7 @@ body:has(#weekStudio[open]){overflow:hidden}
   </details>
   <details class="nf-crew-more" id="nfSocialFindDetails"><summary>Find athletes &amp; friend requests</summary>
    <p class="nf-crew-subtle">Your Athlete Name: <strong id="nfSocialAthleteName">Athlete</strong>. People can search your name; only accepted friends can see your outfit and radar.</p>
+   <p class="nf-crew-subtle" id="crewNotice"></p>
    <div class="nf-social-actions"><input type="search" maxlength="48" autocomplete="off" id="nfSocialSearchQuery" aria-label="Find athlete by name" placeholder="Search athlete name"><button class="secondary" id="nfSocialSearchButton" type="button">Search</button></div>
    <div id="nfSocialSearchResults"><p class="muted">Enter at least two letters.</p></div>
    <h4>Requests &amp; connections</h4><div id="nfSocialRelationships"><p class="muted">No requests yet.</p></div>
@@ -2926,16 +2949,18 @@ body:has(#weekStudio[open]){overflow:hidden}
 <details class="nf-training-rules"><summary>How workout saving, XP and rank work</summary><p>Enter actual weight and reps for each set, then tap Save completed sets. No ticking is required. Empty and incomplete sets stay in your draft for later. XP is awarded only once for each newly saved set.</p><p>Each promotion starts new XP, session, repetition and volume requirements at zero. Completed Strength Trials are permanently retained. Lifetime records remain intact, while inactivity may temporarily affect your visible rank.</p></details><details id="ghostHistory"><summary>Ghost weight history</summary><div><label><input id="ghostLearning" type="checkbox" checked> Personalise future targets</label><p>For rep ranges, complete every set at the same weight to build reps before increasing the load. Older logs count towards progression. Recovery comparisons need three days with saved targets. Pausing personalisation keeps standard progression and recovery checks active.</p><p>Muscle load estimates use the previous two calendar days. Direct sets count once and assisting sets count half. Progression pauses at six weighted sets for a primary muscle or eight for a supporting muscle. A possible plateau means three matching sessions within eight weeks without improvement in total reps or the lowest set.</p><p id="ghostScore"></p><select id="ghostFilter" aria-label="Filter ghost history by exercise"></select><div id="ghostList"></div><button id="ghostMore" type="button" class="secondary" hidden>Show older sessions</button></div></details><details class="nf-train-past" id="nfTrainPastDisclosure"><summary>Previous completed sessions</summary><div id="nfTrainPastSessions"></div></details></section></div><div id="logDates"><div class="dateNav"><button type="button" data-step="-5" aria-label="Previous five days">‹</button><span id="dateRange" aria-live="polite"></span><button type="button" id="dateToday">Today</button><button type="button" data-step="5" aria-label="Next five days">›</button></div><div aria-label="Training dates" class="days nf-rolling-days" id="days"></div>
 <p class="nf-train-date-caption" id="nfTrainDateCaption"></p></div></div></main>
 <main id="quests" class="hidden"><div class="panel"><div class="tag">TRAINING CHALLENGES</div><h2>Challenges &amp; Goals</h2><p class="muted">Daily quests now live on Home. Your monthly challenges and distance targets remain here.</p><button type="button" class="secondary" onclick="nfShowHomeQuests()">Go to Daily Quests</button></div><div class="panel"><div class="tag">ENDURANCE TARGETS</div><h3>Weekly Activity Goals</h3><p class="muted">Edit your distance goals whenever you need. Goals are targets, not prerequisites for earning activity XP.</p><div id="cardioGoalControls"></div><button class="primary" onclick="saveCardioGoals()">SAVE DISTANCE GOALS</button><div id="cardioWeeklyProgress"></div></div><div class="panel" id="monthlyChallengesPanel"><div class="tag">MONTHLY PROGRESSION</div><h2>Monthly Challenges</h2><p class="muted">One-time rewards per challenge, per calendar month. Log real activity to unlock; claimed rewards are reversed if a deleted activity causes you to fall below the target.</p><div id="monthlyChallenges"></div></div></main><main id="progress" class="hidden"><div class="panel"><h2>Body & Recovery Log</h2><div class="grid2"><div class="field"><label>Body weight (kg)</label><input type="number" id="bodyWeight" step="0.1" placeholder="140"></div><div class="field"><label>Waist (cm)</label><input type="number" id="waist" step="0.1" placeholder="Optional"></div><div class="field"><label for="bodyFatPct">Body fat (%)</label><input type="number" id="bodyFatPct" min="1" max="85" step="0.1" placeholder="Optional"></div><div class="field"><label for="skeletalKg">Skeletal muscle (kg)</label><input type="number" id="skeletalKg" min="1" max="300" step="0.1" placeholder="Optional"></div><div class="field"><label>Daily steps</label><input type="number" id="stepsInput" placeholder="e.g. 7500"></div><div class="field"><label>Sleep (hours)</label><input type="number" id="sleepInput" step="0.1" placeholder="e.g. 8"></div></div><button class="primary" onclick="saveMetrics()">SAVE TODAY'S METRICS</button></div><div class="panel"><h3>Recent Workout History</h3><div id="history"></div></div><div class="panel"><h3>Endurance History</h3><div id="cardioHistory"></div></div><div class="panel"><div class="tag">BODY COMPOSITION</div><h2>Weight & Waist Goals</h2><div class="grid2"><div class="field"><label>Target weight (kg)</label><input id="targetWeight" type="number" min="30" max="350" step="0.1" value="110"></div><div class="field"><label>Target waist (cm, optional)</label><input id="targetWaist" type="number" min="30" max="250" step="0.1" placeholder="Optional"></div></div><button class="primary" onclick="ascSaveGoals()">SAVE BODY GOALS</button><div id="bodyGoalOverview"></div></div><div class="panel"><h3>Weight History</h3><div id="weightHistory"></div></div></main><main id="ranks" class="hidden"><div class="panel"><div class="tag">YOUR PATH / RANKS</div><h2>From F to S Rank</h2><p class="muted">Each rank requires NEW XP, training sessions, repetitions and volume earned since the previous promotion. These four counters reset to zero when you rank up. Bronze, Silver and Gold Strength Trials are permanent and never reset. C Rank onward needs Strength Trials; B needs 1 Gold, A needs 2, and S needs all 4 Gold. Lifetime training history and rewards are retained.</p><div id="rankList"></div></div><div class="panel"><h3>Achievement Badges</h3><div id="badges"></div></div><div class="panel"><h3>Strength Trials · Relative to Bodyweight</h3><p class="muted">Bench, squat, overhead press and Romanian deadlift milestones are scaled to your current bodyweight. Your best estimated 1-rep max (e1RM) is calculated from logged sets of 1–10 reps. These are game milestones, not medical or normative strength standards. Never attempt a max lift just to earn a badge.</p><div id="strengthBadges"></div></div><div class="panel"><div class="tag">YOUR MILESTONES</div><h2>Achievement Timeline</h2><p class="muted">Achievements are recorded when first reached and remain in your timeline. Milestone badges do not award extra XP.</p><div id="achievementTimeline"></div></div></main>
-<main class="hidden" id="hunter"><div class="ng-tab-sticky nch-tab-sticky"><div class="ng-tab-row nch-tab-row" role="tablist" aria-label="Character and Skill Tree"><button type="button" role="tab" id="nchTab-character" aria-controls="nchView-character" aria-selected="true" tabindex="0" data-nch-tab="character"><span aria-hidden="true">◇</span>Character</button><button type="button" role="tab" id="nchTab-skills" aria-controls="nchView-skills" aria-selected="false" tabindex="-1" data-nch-tab="skills"><span aria-hidden="true">✧</span>Skill Tree</button></div></div><section role="tabpanel" id="nchView-character" aria-labelledby="nchTab-character" data-nch-view="character">
+<main class="hidden" id="hunter"><div class="ng-tab-sticky nch-tab-sticky"><div class="ng-tab-row nch-tab-row" role="tablist" aria-label="Character, Skill Tree and Potential"><button type="button" role="tab" id="nchTab-character" aria-controls="nchView-character" aria-selected="true" tabindex="0" data-nch-tab="character"><span aria-hidden="true">◇</span>Character</button><button type="button" role="tab" id="nchTab-skills" aria-controls="nchView-skills" aria-selected="false" tabindex="-1" data-nch-tab="skills"><span aria-hidden="true">✧</span>Skill Tree</button><button type="button" role="tab" id="nchTab-potential" aria-controls="nchView-potential" aria-selected="false" tabindex="-1" data-nch-tab="potential"><span aria-hidden="true">↗</span>Potential</button></div></div><section role="tabpanel" id="nchView-character" aria-labelledby="nchTab-character" data-nch-view="character">
 <div class="panel" id="nfCharacterEvolution"><div class="tag">AVATAR PROGRESSION</div><h2>Character Evolution</h2><div class="upgrade-grid"><div class="nf-avatar-column"><div aria-label="Athlete name and equipped title" aria-live="polite" class="nf-avatar-identity"><div class="nf-avatar-player-name" id="nfAvatarDisplayName">Athlete</div><div class="nf-avatar-player-title nf-avatar-title-empty" id="nfAvatarDisplayTitle">No title equipped</div></div><div class="avatar-frame" id="hunterAvatar"></div><div id="nfGameCharacterCrest" class="ng-character-crests"></div></div><div><div class="big" id="hunterEvoTitle"></div><p class="muted" id="hunterEvoInfo"></p><details class="nf-next-forms nf-collapsible" data-nf-panel="forms" id="nfNextFormsPanel"><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">RANK PROGRESSION</span><span class="nf-collapse-name">Next Forms</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><div class="skill" id="evoNext"></div><div class="nf-rank-strip" id="nfRankStrip"></div></div></details></div></div></div>
 
 
 <div class="ng-tab-sticky nc-tab-sticky"><div class="ng-tab-row nc-tab-row" role="tablist" aria-label="Character sections"><button type="button" role="tab" id="ncTab-equipment" aria-controls="ncView-equipment" aria-selected="true" tabindex="0" data-nc-tab="equipment"><span aria-hidden="true">◇</span>Equipment</button><button type="button" role="tab" id="ncTab-titles" aria-controls="ncView-titles" aria-selected="false" tabindex="-1" data-nc-tab="titles"><span aria-hidden="true">♛</span>Titles</button><button type="button" role="tab" id="ncTab-identity" aria-controls="ncView-identity" aria-selected="false" tabindex="-1" data-nc-tab="identity"><span aria-hidden="true">◈</span>Your Identity</button></div></div><section role="tabpanel" id="ncView-equipment" aria-labelledby="ncTab-equipment" data-nc-view="equipment"><details class="panel nf-collapsible" data-nf-panel="equipment" id="nfEquipmentCollectionPanel" open=""><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">CHARACTER / WARDROBE</span><span class="nf-collapse-name">Equipment Collection</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><div aria-live="polite" id="nfMaleEquipmentMount"></div></div></details></section><section role="tabpanel" id="ncView-titles" aria-labelledby="ncTab-titles" data-nc-view="titles" hidden><details aria-label="Earned character titles" class="panel nf-title-collection nf-collapsible" data-nf-panel="titles" id="nfTitleCollectionPanel"><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">CHARACTER / TITLES</span><span class="nf-collapse-name">Equippable Titles</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><p class="muted">Earn permanent titles through meaningful achievements. Choose one to display under your character name.</p><div id="nfTitleCollectionBody"></div></div></details></section><section role="tabpanel" id="ncView-identity" aria-labelledby="ncTab-identity" data-nc-view="identity" hidden><details class="panel nf-collapsible" data-nf-panel="character" id="nfCharacterSelectorPanel"><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">CHARACTER IDENTITY</span><span class="nf-collapse-name">Your Character</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><p class="muted">Choose your character. Your progress stays the same. <button class="nf-tip-trigger" type="button" data-nf-tip="character" aria-label="How character progression works">ⓘ</button></p><div class="nf-character-switch"><button data-nf-character="male" id="nfMaleCharacter" type="button">Male Character</button><button data-nf-character="female" id="nfFemaleCharacter" type="button">Female Character</button></div></div></details></section>
+</section><section role="tabpanel" id="nchView-potential" data-nch-view="potential" aria-labelledby="nchTab-potential" hidden>
+<div class="pathPanel" id="pathTwin"><div class="tag">CHARACTER / POTENTIAL</div><h2>Your outlook</h2><div id="pathTwinBody"></div></div>
 </section><section role="tabpanel" id="nchView-skills" aria-labelledby="nchTab-skills" data-nch-view="skills" hidden><details class="panel ng-feature" id="nfGameSkillPanel"><summary><span class="ng-icon">✧</span><span><b>Skill Tree</b><small>Explore paths and milestones</small></span><span class="ng-arrow">⌄</span></summary><div class="panel nf-tree-shell"><div id="skillTrees"></div></div>
 </details></section><div id="powerScore" style="display:none"></div>
 </main>
 
-<main id="game" class="hidden" aria-label="Game progression"><div class="ng-header"><div class="tag">THE SYSTEM / GAME</div><h2>Adventure hall</h2></div><div class="ng-tab-sticky"><div class="ng-tab-row" role="tablist" aria-label="Game sections"><button type="button" role="tab" id="ngTab-overview" aria-controls="ngView-overview" aria-selected="true" tabindex="0" data-ng-tab="overview"><span aria-hidden="true">▦</span>Overview</button><button type="button" role="tab" id="ngTab-boss" aria-controls="ngView-boss" aria-selected="false" tabindex="-1" data-ng-tab="boss"><span aria-hidden="true">♜</span>Boss</button><button type="button" role="tab" id="ngTab-class" aria-controls="ngView-class" aria-selected="false" tabindex="-1" data-ng-tab="class"><span aria-hidden="true">⚔</span>Class</button><button type="button" role="tab" id="ngTab-league" aria-controls="ngView-league" aria-selected="false" tabindex="-1" data-ng-tab="league"><span aria-hidden="true">♛</span>League</button><button type="button" role="tab" id="ngTab-athleticism" aria-controls="ngView-athleticism" aria-selected="false" tabindex="-1" data-ng-tab="athleticism"><span aria-hidden="true">◈</span>Athleticism</button></div></div><section role="tabpanel" id="ngView-overview" aria-labelledby="ngTab-overview" data-ng-view="overview"><details class="pathPanel" id="pathTwin"><summary>Digital Twin</summary><div id="pathTwinBody"></div></details><div class="ng-overview-grid"><button type="button" class="ng-overview-card" data-ng-jump="boss"><span class="ng-overview-icon" aria-hidden="true">♜</span><span><b>Weekly boss</b><small><span id="nfGameBossPreview">Loading encounter</span></small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="class"><span class="ng-overview-icon" aria-hidden="true">⚔</span><span><b>Character class</b><small><span id="nfGameClassPreview">Adventurer</span></small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="league"><span class="ng-overview-icon" aria-hidden="true">♛</span><span><b>Seasonal league</b><small><span id="nfGameLeaguePreview">Monthly competition</span></small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="athleticism"><span class="ng-overview-icon" aria-hidden="true">◈</span><span><b>Athleticism</b><small>Performance tests</small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-open="week"><span class="ng-overview-icon" aria-hidden="true">▤</span><span><b>Weekly character report</b><small id="ngOverviewWeek">Completed week comparison</small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button></div></section><section role="tabpanel" id="ngView-boss" aria-labelledby="ngTab-boss" data-ng-view="boss" hidden><div class="panel ng-feature"><div id="nfGameBossBody" class="ng-body"></div></div></section><section role="tabpanel" id="ngView-class" aria-labelledby="ngTab-class" data-ng-view="class" hidden><div class="panel ng-feature"><div id="nfGameClassBody" class="ng-body"></div></div></section><section role="tabpanel" id="ngView-league" aria-labelledby="ngTab-league" data-ng-view="league" hidden><div class="panel ng-feature"><div id="nfGameLeagueBody" class="ng-body"></div></div></section><section role="tabpanel" id="ngView-athleticism" aria-labelledby="ngTab-athleticism" data-ng-view="athleticism" hidden><details class="panel nf-collapsible" data-nf-panel="athleticism" id="nfAthleticismPanel" style="margin-top:16px"><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">ATHLETICISM · PERFORMANCE TESTS</span><span class="nf-collapse-name">Athleticism</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><p class="muted">35% measured ankle mobility · 30% plank · 25% push-ups · 10% single-leg balance. Enter your best measured result; incomplete tests count as zero.</p><div class="asc-athletic-tests"><label>Plank hold (seconds)<input id="athPlank" max="3600" min="0" placeholder="e.g. 90" step="1" type="number"/></label><label>Strict push-ups (reps)<input id="athPushups" max="500" min="0" placeholder="e.g. 20" step="1" type="number"/></label><label>Single-leg balance (seconds)<input id="athBalance" max="600" min="0" placeholder="e.g. 30" step="1" type="number"/></label></div><p class="muted" style="margin-top:12px"><strong>Mobility · knee-to-wall distance</strong> — with your heel flat, move your big toe away from a wall until your knee can just touch it without lifting the heel. Measure the furthest successful toe-to-wall distance on each side (cm). The weaker side sets your skill milestones.</p><div class="asc-athletic-tests"><label>Left ankle (cm)<input id="athMobilityLeft" max="30" min="0" placeholder="e.g. 8.5" step="0.1" type="number"/></label><label>Right ankle (cm)<input id="athMobilityRight" max="30" min="0" placeholder="e.g. 7.5" step="0.1" type="number"/></label></div><button onclick="saveAthleticTests()" type="button">Save performance tests</button><p class="muted">Original benchmarks include a 180-second plank, <span id="athPushupTarget">40</span> strict push-ups and 60-second balance; the Skill Tree now extends into advanced mastery goals. Push-up targets depend on your selected benchmark category. Mobility reaches its benchmark at 15 cm in the knee-to-wall test on both ankles; progress is based on measured distance, not daily checkboxes.</p></div></details></section></main>
+<main id="game" class="hidden" aria-label="Game progression"><div class="ng-header"><div class="tag">THE SYSTEM / GAME</div><h2>Adventure hall</h2></div><div class="ng-tab-sticky"><div class="ng-tab-row" role="tablist" aria-label="Game sections"><button type="button" role="tab" id="ngTab-overview" aria-controls="ngView-overview" aria-selected="true" tabindex="0" data-ng-tab="overview"><span aria-hidden="true">▦</span>Overview</button><button type="button" role="tab" id="ngTab-boss" aria-controls="ngView-boss" aria-selected="false" tabindex="-1" data-ng-tab="boss"><span aria-hidden="true">♜</span>Boss</button><button type="button" role="tab" id="ngTab-class" aria-controls="ngView-class" aria-selected="false" tabindex="-1" data-ng-tab="class"><span aria-hidden="true">⚔</span>Class</button><button type="button" role="tab" id="ngTab-league" aria-controls="ngView-league" aria-selected="false" tabindex="-1" data-ng-tab="league"><span aria-hidden="true">♛</span>League</button><button type="button" role="tab" id="ngTab-athleticism" aria-controls="ngView-athleticism" aria-selected="false" tabindex="-1" data-ng-tab="athleticism"><span aria-hidden="true">◈</span>Athleticism</button></div></div><section role="tabpanel" id="ngView-overview" aria-labelledby="ngTab-overview" data-ng-view="overview"><div class="ng-overview-grid"><button type="button" class="ng-overview-card" data-ng-jump="boss"><span class="ng-overview-icon" aria-hidden="true">♜</span><span><b>Weekly boss</b><small><span id="nfGameBossPreview">Loading encounter</span></small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="class"><span class="ng-overview-icon" aria-hidden="true">⚔</span><span><b>Character class</b><small><span id="nfGameClassPreview">Adventurer</span></small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="league"><span class="ng-overview-icon" aria-hidden="true">♛</span><span><b>Seasonal league</b><small><span id="nfGameLeaguePreview">Monthly competition</span></small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-jump="athleticism"><span class="ng-overview-icon" aria-hidden="true">◈</span><span><b>Athleticism</b><small>Performance tests</small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button><button type="button" class="ng-overview-card" data-ng-open="week"><span class="ng-overview-icon" aria-hidden="true">▤</span><span><b>Weekly character report</b><small id="ngOverviewWeek">Completed week comparison</small></span><span class="ng-overview-arrow" aria-hidden="true">›</span></button></div></section><section role="tabpanel" id="ngView-boss" aria-labelledby="ngTab-boss" data-ng-view="boss" hidden><div class="panel ng-feature"><div id="nfGameBossBody" class="ng-body"></div></div></section><section role="tabpanel" id="ngView-class" aria-labelledby="ngTab-class" data-ng-view="class" hidden><div class="panel ng-feature"><div id="nfGameClassBody" class="ng-body"></div></div></section><section role="tabpanel" id="ngView-league" aria-labelledby="ngTab-league" data-ng-view="league" hidden><div class="panel ng-feature"><div id="nfGameLeagueBody" class="ng-body"></div></div></section><section role="tabpanel" id="ngView-athleticism" aria-labelledby="ngTab-athleticism" data-ng-view="athleticism" hidden><details class="panel nf-collapsible" data-nf-panel="athleticism" id="nfAthleticismPanel" style="margin-top:16px"><summary class="nf-collapse-trigger"><span class="nf-collapse-label"><span class="nf-collapse-kicker">ATHLETICISM · PERFORMANCE TESTS</span><span class="nf-collapse-name">Athleticism</span></span><span aria-hidden="true" class="nf-collapse-chevron">⌄</span></summary><div class="nf-collapse-body"><p class="muted">35% measured ankle mobility · 30% plank · 25% push-ups · 10% single-leg balance. Enter your best measured result; incomplete tests count as zero.</p><div class="asc-athletic-tests"><label>Plank hold (seconds)<input id="athPlank" max="3600" min="0" placeholder="e.g. 90" step="1" type="number"/></label><label>Strict push-ups (reps)<input id="athPushups" max="500" min="0" placeholder="e.g. 20" step="1" type="number"/></label><label>Single-leg balance (seconds)<input id="athBalance" max="600" min="0" placeholder="e.g. 30" step="1" type="number"/></label></div><p class="muted" style="margin-top:12px"><strong>Mobility · knee-to-wall distance</strong> — with your heel flat, move your big toe away from a wall until your knee can just touch it without lifting the heel. Measure the furthest successful toe-to-wall distance on each side (cm). The weaker side sets your skill milestones.</p><div class="asc-athletic-tests"><label>Left ankle (cm)<input id="athMobilityLeft" max="30" min="0" placeholder="e.g. 8.5" step="0.1" type="number"/></label><label>Right ankle (cm)<input id="athMobilityRight" max="30" min="0" placeholder="e.g. 7.5" step="0.1" type="number"/></label></div><button onclick="saveAthleticTests()" type="button">Save performance tests</button><p class="muted">Original benchmarks include a 180-second plank, <span id="athPushupTarget">40</span> strict push-ups and 60-second balance; the Skill Tree now extends into advanced mastery goals. Push-up targets depend on your selected benchmark category. Mobility reaches its benchmark at 15 cm in the knee-to-wall test on both ankles; progress is based on measured distance, not daily checkboxes.</p></div></details></section></main>
 <main id="analytics" class="hidden"><div class="panel"><div class="tag">PERFORMANCE ANALYTICS</div><h2>Progress Analytics</h2><p class="muted">Charts use your saved workout and body metrics. Empty charts mean you have not logged enough data yet.</p><div class="grid2" id="analyticCards"></div></div><section class="panel yp-analytics-premium" aria-labelledby="ypAnalyticsTitle">
   <div class="tag">YOUR PATH / TRAINING INTELLIGENCE</div>
   <h2 id="ypAnalyticsTitle">Performance Overview</h2>
@@ -3560,7 +3585,7 @@ function nfQueueNotice(id,type,title,description,date){
 }
 function nfRenderNotices(){
  const area=$('nfNotificationList');if(!area)return;
- const inbox=nfNoticeStore();const count=inbox.entries.length;
+ const inbox=nfNoticeStore();const count=inbox.entries.length+(window.ypSharingCount||0);
  if($('nfNoticeCount'))$('nfNoticeCount').textContent=String(count);
  area.innerHTML=count?inbox.entries.map(n=>{
    const icon=({skill:'◇',title:'★',rank:'⬡',gear:'▣',achievement:'◆',release:'✦'})[n.type]||'◆';
@@ -7703,6 +7728,7 @@ function renderProfile(){
  const radar=has?radarSvg(p.radar):'<div class="nf-crew-empty">Their radar will appear after their next app sync.</div>';
  const outfit=p.gear?.standard?window.nfSocialCharacterV3.avatar(p):'<div class="nf-crew-empty">Their outfit will appear after they next sync their character.</div>';
  area.innerHTML=`<div class="nf-crew-identity"><div><div class="nf-crew-eyebrow">ATHLETE PROFILE</div><h3>${esc(p.display_name||'Athlete')}</h3><small>${p.sharing_activity?'Shares activity · ':''}Current equipment and achievements</small></div><div class="nf-crew-rank"><span>RANK</span><strong>${rank!==null?RANKS[rank]:'—'}</strong></div></div>
+  <div id="profileRequest">${reqControl(state.selected)}</div>
   ${titlePanel}
   <div class="nf-crew-profile-layout"><div class="nf-crew-radar-wrap"><div class="nf-crew-label">Attribute radar</div>${radar}<div class="nf-crew-radar-note">Strength · Endurance · Discipline · Vitality · Athleticism</div></div>
   <div class="nf-crew-avatar-wrap"><div class="nf-crew-label">Equipped right now</div><div class="nf-crew-avatar">${outfit}</div><p class="nf-crew-outfit-label">${has?'Latest synced character and equipped gear':'Standard gear from their cloud save · additional outfits sync after they update'}</p></div></div>`;
@@ -7713,8 +7739,8 @@ async function openProfile(handle){
   state.card=p;renderProfile();
  }catch(e){if(state.selected===handle&&area)area.innerHTML=`<div class="nf-crew-empty">${esc(errorText(e))}</div>`}
 }
-function relationshipActions(r){const h=encodeURIComponent(r.handle);if(r.status==='accepted')return `<button type="button" class="secondary" data-nf-crew-profile="${h}">View profile</button><button type="button" class="secondary" data-nf-social-action="remove" data-handle="${h}">Remove</button>`;
- if(r.direction==='incoming')return `<button type="button" class="primary" data-nf-social-action="accept" data-handle="${h}">Accept</button><button type="button" class="secondary" data-nf-social-action="decline" data-handle="${h}">Decline</button>`;
+function relationshipActions(r){const h=encodeURIComponent(r.handle);if(r.status==='accepted')return reqControl(r.handle)+`<button type="button" class="secondary" data-nf-crew-profile="${h}">View profile</button><button type="button" class="secondary" data-nf-social-action="remove" data-handle="${h}">Remove</button>`;
+ if(r.direction==='incoming')return friendChoice(`data-nf-social-action="accept" data-handle="${h}"`,'Accept')+`<button type="button" class="secondary" data-nf-social-action="decline" data-handle="${h}">Decline</button>`;
  return `<button type="button" class="secondary" data-nf-social-action="cancel" data-handle="${h}">Cancel request</button>`;}
 function renderRelationships(){const box=$('nfSocialRelationships');if(!box)return;box.innerHTML=state.relationships.length?state.relationships.map(r=>`<div class="nf-social-row"><div><strong>${esc(r.display_name)}</strong><small>${r.status==='accepted'?'Friends':r.direction==='incoming'?'Request received':'Request sent'}</small></div><div class="nf-social-buttons">${relationshipActions(r)}</div></div>`).join(''):'<p class="muted">No requests yet. Find an athlete to connect.</p>'}
 function renderScores(){const box=$('nfSocialScores');if(!box)return;const metric=state.metric;const rows=state.scores.slice().sort((a,b)=>Number(b[metric]||0)-Number(a[metric]||0));box.innerHTML=rows.length?rows.map((p,i)=>`<div class="nf-social-score"><span class="nf-social-place">${i+1}</span><div><strong>${esc(p.display_name)}</strong>${p.self?' <small>YOU</small>':''}<small>${Number(p.active_days)||0} active days · ${Number(p.strength_sets)||0} sets · ${Number(p.cardio_minutes)||0} cardio min</small></div><strong class="nf-social-points">${Number(p[metric]||0).toLocaleString(undefined,{maximumFractionDigits:1})}<small>${metric==='score'?' / 100 pts':esc(scoreLabels[metric])}</small></strong></div>`).join(''):'<p class="muted">Weekly scores appear after cloud sync.</p>';const week=rows[0]?.week_start;const el=$('nfSocialWeekLabel');if(el)el.textContent=week?`Week starting ${week} · Brisbane time`:'Current week'}
@@ -7727,7 +7753,7 @@ function renderFeed(){const box=$('nfSocialFeed');if(!box)return;const rows=stat
   return `<article class="nf-crew-post ${kind==='workout'?'wk':''}"><div class="nf-crew-post-icon" aria-hidden="true">${icon}</div><div><div><span class="nf-crew-post-owner">${esc(p.self?'You':p.display_name)}</span><span class="nf-crew-post-date">${esc(formatDate(p.date))}</span></div><div class="nf-crew-post-title">${esc(summary)}${p.label&&!/^(run|ride|walk)$/i.test(p.label)?' · '+esc(p.label):''}</div><div class="nf-crew-post-detail">${esc(extra)}</div><button type="button" class="nf-crew-like" data-nf-crew-like="${esc(p.event_key)}" data-owner="${esc(p.owner_id)}" aria-pressed="${String(!!p.liked)}" aria-label="${p.liked?'Unlike':'Like'} ${esc(p.self?'your':p.display_name+'\'s')} activity">${p.liked?'♥':'♡'} ${p.liked?'Liked':'Like'} · ${Math.max(0,Number(p.likes)||0)}</button></div></article>`;
  }).join(''):'<div class="nf-crew-empty">No shared activity yet. Once your friends choose to share their completed runs and workouts, you can cheer them on here.</div>';
 }
-function renderSearch(){const box=$('nfSocialSearchResults');if(!box)return;box.innerHTML=state.search.length?state.search.map(p=>{const h=encodeURIComponent(p.handle);const status=p.status==='accepted'?'Already friends':p.status==='pending'?(p.direction==='incoming'?'Request received':'Request pending'):null;return `<div class="nf-social-row"><div><strong>${esc(p.display_name)}</strong></div><div class="nf-social-buttons">${status?`<span>${esc(status)}</span>`:`<button type="button" class="secondary" data-nf-social-invite="${h}">Add friend</button>`}</div></div>`}).join(''):'<p class="muted">No matching athletes. Try another name.</p>'}
+function renderSearch(){const box=$('nfSocialSearchResults');if(!box)return;box.innerHTML=state.search.length?state.search.map(p=>{const h=encodeURIComponent(p.handle);const status=p.status==='accepted'?'Already friends':p.status==='pending'?(p.direction==='incoming'?'Request received':'Request pending'):null;return `<div class="nf-social-row"><div><strong>${esc(p.display_name)}</strong></div><div class="nf-social-buttons">${status?`<span>${esc(status)}</span>`:friendChoice(`data-nf-social-invite="${h}"`,'Add')}</div></div>`}).join(''):'<p class="muted">No matching athletes. Try another name.</p>'}
 async function searchAthletes(){const q=String($('nfSocialSearchQuery')?.value||'').trim().replace(/^@/,'');const box=$('nfSocialSearchResults');if(!box)return;if(q.length<2){box.innerHTML='<p class="muted">Enter at least two letters.</p>';return}if(state.searching)return;state.searching=true;box.innerHTML='<p class="muted">Searching…</p>';try{const x=await rpc('nf_social_search',{p_query:q,p_limit:20});state.search=Array.isArray(x)?x:[];renderSearch()}catch(e){box.textContent=errorText(e)}finally{state.searching=false}}
 async function load(){status();if(!isSignedIn()||state.loading)return;state.loading=true;say('Updating your crew…');try{
  await publishCard();
@@ -7736,13 +7762,15 @@ async function load(){status();if(!isSignedIn()||state.loading)return;state.load
  rpc('nf_social_state'),rpc('nf_social_leaderboard'),rpc('nf_social_feed',{p_limit:40}),
  c.from('nf_social_profiles').select('share_activity').eq('user_id',user.id).maybeSingle()
  ]);
+ if(user.id!==cloud().user?.id)return;
  state.profile=st?.profile||null;state.relationships=Array.isArray(st?.relationships)?st.relationships:[];state.scores=Array.isArray(score)?score:[];state.feed=Array.isArray(feed)?feed:[];state.sharing=!!profile?.data?.share_activity;
- const toggle=$('nfSocialActivityShare');if(toggle){toggle.checked=state.sharing;toggle.disabled=false}
+ if(user.id!==cloud().user?.id)return;
+ shareOwner=user.id;shareKnown=!profile.error&&typeof profile.data?.share_activity==='boolean';renderSharing();renderSearch();
  profileName();renderRelationships();renderScores();renderFeed();
  const validHandles=[state.profile?.handle,...state.relationships.filter(r=>r.status==='accepted').map(r=>r.handle)].filter(Boolean);
  if(!validHandles.includes(state.selected))state.selected=validHandles.find(h=>h!==state.profile?.handle)||validHandles[0]||null;
  renderRail();if(state.selected)await openProfile(state.selected);
- say('Your crew is up to date.');
+ requests('list','',true);say('Your crew is up to date.');
  }catch(e){say(errorText(e)+(/function|does not exist|schema cache|404/i.test(errorText(e))?' New Friends database functions may not be ready.':''),true)}finally{state.loading=false}}
 async function act(action,handle){if(action==='remove'&&!confirm('Remove this athlete from your friends?'))return;try{say('Updating friendship…');await rpc('nf_social_friend_action',{p_handle:handle,p_action:action});await load();if($('nfSocialSearchQuery')?.value.trim().length>=2)await searchAthletes()}catch(e){say(errorText(e),true)}}
 async function toggleLike(button){const key=button?.dataset.nfCrewLike,owner=button?.dataset.owner;if(!key||!owner||button.disabled)return;const next=button.getAttribute('aria-pressed')!=='true';button.disabled=true;try{await rpc('nf_social_toggle_like',{p_owner:owner,p_event_key:key,p_like:next});const p=state.feed.find(r=>r.owner_id===owner&&r.event_key===key);if(p){p.likes=Math.max(0,(Number(p.likes)||0)+(next?1:-1));p.liked=next}renderFeed()}catch(e){button.disabled=false;say(errorText(e),true)}}
@@ -7750,22 +7778,151 @@ $('nfSocialRefresh')?.addEventListener('click',()=>load());
 $('nfSocialSearchButton')?.addEventListener('click',searchAthletes);
 $('nfSocialSearchQuery')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchAthletes()}});
 $('nfSocialMetric')?.addEventListener('change',e=>{state.metric=e.target.value;renderScores()});
-$('nfSocialActivityShare')?.addEventListener('change',async e=>{const enabled=!!e.target.checked;e.target.disabled=true;try{await rpc('nf_social_set_activity_sharing',{p_enabled:enabled});state.sharing=enabled;say(enabled?'Your completed activities are now visible to accepted friends.':'Your future activity feed is private to you.');await load()}catch(err){e.target.checked=!enabled;say(errorText(err),true)}finally{e.target.disabled=false}});
+let shareBusy=false,shareOwner='',shareKnown=false;
+function renderSharing(){
+ const button=$('crewPrivacy'),hint=$('crewState'),notice=$('crewNotice');
+ const known=shareKnown&&shareOwner===cloud().user?.id;
+ if(button){button.disabled=shareBusy||!known;button.textContent=known&&state.sharing?'Pause sharing':'Start sharing'}
+ if(hint)hint.textContent=!isSignedIn()?'Sign in to view sharing settings.':!known?'Refresh Friends to check sharing.':state.sharing?'Automatic sharing on':'Activity is private';
+ if(notice)notice.textContent=known&&state.sharing?'All accepted friends see recent activity automatically. You can pause sharing in Activity feed.':'“Add & share” and “Accept & share” enable activity for all accepted friends, including the past 45 days. Choose the private option to leave sharing off.';
+}
+function friendChoice(attr,verb){
+ const basic=verb==='Add'?'Add friend':'Accept';
+ if(shareKnown&&shareOwner===cloud().user?.id&&!state.sharing){
+  return '<button type="button" class="primary" '+attr+' data-with-activity="yes">'+verb+' &amp; share</button><button type="button" class="secondary" '+attr+'>'+verb+' privately</button>';
+ }
+ return '<button type="button" class="secondary" '+attr+'>'+basic+'</button>';
+}
+async function setActivity(uid,next){
+ if(!uid||uid!==cloud().user?.id||uid!==shareOwner||!shareKnown)throw Error('Refresh Friends before changing sharing.');
+ const saved=await rpc('nf_social_set_activity_sharing',{p_enabled:next});
+ if(uid!==cloud().user?.id)return;
+ if(saved!==next)throw Error('Sharing could not be verified. Refresh Friends.');
+ state.sharing=next;
+ renderSharing();renderRelationships();renderSearch();
+}
+async function connectFriend(button,handle,invite){
+ if(req.busy)return;
+ const uid=cloud().user?.id,share=button.dataset.withActivity==='yes';
+ if(!uid||shareBusy||button.disabled)return;
+ if(share&&(!shareKnown||uid!==shareOwner)){say('Refresh Friends before sharing.',true);return}
+ shareBusy=true;button.disabled=true;renderSharing();
+ let connected=false,problem='';
+ try{
+  await rpc(invite?'nf_social_send_request':'nf_social_friend_action',invite?{p_handle:handle}:{p_handle:handle,p_action:'accept'});
+  if(uid!==cloud().user?.id)return;
+  connected=true;
+  if(share&&!state.sharing)await setActivity(uid,true);
+ }catch(e){problem=errorText(e)}
+ finally{button.disabled=false;shareBusy=false;renderSharing()}
+ if(uid!==cloud().user?.id)return;
+ if(connected){await load();if($('nfSocialSearchQuery')?.value.trim().length>=2)await searchAthletes()}
+ if(uid!==cloud().user?.id)return;
+ const result=invite?'Friend request sent.':'Friend accepted.';
+ say(problem?(connected?result+' Check activity sharing. ':'')+problem:result+(state.sharing?' Automatic sharing is on.':''),!!problem);
+}
+$('crewPrivacy').addEventListener('click',async()=>{
+ if(!shareKnown||shareBusy||req.busy)return;
+ const uid=cloud().user?.id;
+ shareBusy=true;renderSharing();
+ try{
+  await setActivity(uid,!state.sharing);
+  if(uid===cloud().user?.id)await load();
+ }catch(e){if(uid===cloud().user?.id){say(errorText(e),true);$('crewState').textContent='Change failed. Refresh Friends to check.'}}
+ finally{shareBusy=false;renderSharing()}
+});
+
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-nf-crew-profile],[data-nf-crew-like],[data-nf-social-action],[data-nf-social-invite]');if(!b||!$('friends')||$('friends').classList.contains('hidden'))return;
  if(b.dataset.nfCrewProfile){openProfile(decodeURIComponent(b.dataset.nfCrewProfile));return}
  if(b.dataset.nfCrewLike){toggleLike(b);return}
  const handle=decodeURIComponent(b.dataset.handle||b.dataset.nfSocialInvite||'');
- if(b.dataset.nfSocialInvite){(async()=>{try{say('Sending friend request…');await rpc('nf_social_send_request',{p_handle:handle});await load();await searchAthletes();say('Friend request sent.')}catch(e){say(errorText(e),true)}})();return}
+ if(b.dataset.nfSocialInvite||b.dataset.nfSocialAction==='accept'){connectFriend(b,handle,!!b.dataset.nfSocialInvite);return}
  if(b.dataset.nfSocialAction)act(b.dataset.nfSocialAction,handle);
 });
 document.querySelectorAll('[data-tab="friends"]').forEach(b=>b.addEventListener('click',()=>load()));
-window.addEventListener('nf:social-auth-changed',()=>{status();schedulePublish();if(!$('friends').classList.contains('hidden'))load()});
+window.addEventListener('nf:social-auth-changed',()=>{
+ if(shareOwner!==cloud().user?.id){shareOwner='';shareKnown=false;state.sharing=false;state.search=[];state.feed=[];state.relationships=[];state.card=null;state.selected=null;state.profile=null;state.scores=[];renderSearch();renderFeed();renderRelationships();renderRail();renderProfile();renderScores()}
+ renderSharing();status();schedulePublish();if(!$('friends').classList.contains('hidden'))load()
+});
 window.addEventListener('nf:cloud-save-loaded',()=>{schedulePublish();if(!$('friends').classList.contains('hidden'))load()});
 window.addEventListener('nf:local-saved',schedulePublish);
 window.addEventListener('online',()=>{schedulePublish();if(!$('friends').classList.contains('hidden'))load()});
 window.addEventListener('nf:social-art-ready',()=>{if(state.card)renderProfile()});
-status();
+const req={owner:null,rows:[],busy:false,seq:0,updated:0};
+function reqButton(person,action,caption){
+ return '<button type="button" class="'+(action==='approve'?'primary':'secondary')+'" data-activity-request="'+action+'" data-friend="'+esc(person.handle)+'" '+(req.busy?'disabled':'')+'>'+caption+'</button>';
+}
+function reqControl(handle){
+ const friend=req.rows.find(x=>x.handle===handle);
+ if(!friend||req.owner!==cloud().user?.id)return '';
+ if(friend.sharing)return '<small>Sharing activity</small>';
+ if(friend.outgoing)return '<small>Request pending</small>'+reqButton(friend,'cancel','Cancel request');
+ if(friend.wait)return '<small>Request unavailable for now</small>';
+ return reqButton(friend,'request','Request sharing');
+}
+function reqStatus(text){
+ for(const id of ['shareInboxStatus','shareFriendsStatus'])$(id).textContent=text;
+}
+function reqRender(){
+ const incoming=req.rows.filter(x=>x.incoming);
+ const cards=incoming.map(x=>'<article class="reqCard"><small>FRIENDS · ACTIVITY REQUEST</small><strong>'+esc(x.name)+' wants to see your activities</strong><p>Approving shares the past 45 days of workout, run, walk and ride summaries with <b>all accepted friends</b>. New activity shares automatically until you pause it. Routes, bodyweight, nutrition and sleep stay private.</p><div>'+reqButton(x,'decline','Decline')+reqButton(x,'approve','Approve &amp; share')+'</div></article>').join('');
+ $('shareInbox').innerHTML=cards;$('shareFriends').innerHTML=cards;
+ window.ypSharingCount=incoming.length;
+ nfRenderNotices();
+ if(!$('friends').classList.contains('hidden')){
+  renderRelationships();
+  const slot=$('profileRequest');if(slot)slot.innerHTML=reqControl(state.selected);
+ }
+}
+async function requests(action='list',handle='',force=false){
+ const user=cloud().user?.id;
+ if(req.owner!==user){
+  req.owner=user;req.seq++;req.rows=[];req.busy=false;req.updated=0;reqStatus('');reqRender();
+ }
+ if(!user||req.busy||action==='list'&&!force&&Date.now()-req.updated<10000)return;
+ const writing=action!=='list',person=req.rows.find(r=>r.handle===handle);
+ if(writing&&(!person||shareBusy))return;
+ if(['approve','decline'].includes(action)&&!person.incoming||action==='cancel'&&!person.outgoing)return;
+ const id=++req.seq;
+ if(writing){req.busy=true;reqRender();reqStatus('Updating…');$('crewPrivacy').disabled=true}
+ let refresh=false;
+ try{
+  const rows=await rpc('nf_social_sharing_requests',{p_action:action,p_handle:handle||null,p_token:action==='cancel'?person.outgoing:['approve','decline'].includes(action)?person.incoming:null});
+  if(user!==cloud().user?.id||req.seq!==id)return;
+  if(!Array.isArray(rows))throw Error('Unable to read sharing requests.');
+  req.rows=rows;req.updated=Date.now();
+  if(action==='approve'){shareKnown=true;shareOwner=user;state.sharing=true;refresh=true}
+  if(writing){
+   const now=rows.find(r=>r.handle===handle);
+   reqStatus(({request:now?.outgoing?'Request sent to '+person.name+'.':'This request is unavailable.',cancel:'Request cancelled.',decline:'Request declined. Your activity is still private.',approve:'Activity sharing is on for accepted friends. You can pause it in Friends.'})[action]);
+  }
+ }catch(e){
+  if(req.seq!==id||user!==cloud().user?.id)return;
+  req.updated=0;
+  if(writing){reqStatus(errorText(e)+' Refresh Friends and check the request.');refresh=true}
+  else if(!$('friends').classList.contains('hidden'))$('shareFriendsStatus').textContent='Sharing requests unavailable. Tap Refresh to retry.';
+ }finally{
+  if(req.seq===id&&user===cloud().user?.id){
+   req.busy=false;reqRender();renderSharing();
+   if(refresh&&!$('friends').classList.contains('hidden'))load();
+   else if(refresh&&action!=='list')requests('list','',true);
+  }
+ }
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-activity-request]');
+ if(b&&!b.disabled){requests(b.dataset.activityRequest,b.dataset.friend);return}
+ if(ev.target.closest('[data-nf-menu="notices"],#nfSimpleNotices,[data-tab="friends"]'))requests();
+});
+window.addEventListener('nf:social-auth-changed',()=>requests());
+window.addEventListener('online',()=>requests('list','',true));
+window.addEventListener('pageshow',()=>requests());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)requests()});
+setInterval(()=>{if(!document.hidden&&navigator.onLine&&isSignedIn())requests()},60000);
+requests();
+
+status();renderSharing();
 })();
 
 </script><script id="nf-tactile-motion-js">
@@ -11669,6 +11826,35 @@ window.nfGameTest={score,stats,classInfo,bossFor,tier};queue();
 (()=>{
  const screen=document.getElementById('hunter'),row=screen.querySelector('.nch-tab-row'),buttons=[...row.querySelectorAll('[data-nch-tab]')],views=[...screen.querySelectorAll('[data-nch-view]')],key='nf.character.main.v1';let current='character';
  try{const v=sessionStorage.getItem(key);if(buttons.some(b=>b.dataset.nchTab===v))current=v;}catch(_){}
+ const bottomBar=document.getElementById('tabs');
+ let fitFrame=0;
+ function fitSkillTree(){
+  fitFrame=0;
+  if(current!=='skills'||screen.classList.contains('hidden'))return;
+  const map=document.getElementById('skillTreeViewport');
+  if(!map||!map.offsetWidth)return;
+  const nav=bottomBar?.getBoundingClientRect();
+  const edge=nav?.height>0?Math.min(window.innerHeight,nav.top):window.innerHeight;
+  const top=map.getBoundingClientRect().top+Math.max(0,window.scrollY||0);
+  const hint=screen.querySelector('.nf-tree-explore-hint'),jump=screen.querySelector('.nf-tree-explore-summary>summary');
+  const available=Math.floor(edge-top-14);
+  const extra=(hint?.offsetHeight||0)+(jump?.offsetHeight||0)+18;
+  const reserve=available-extra>=300?extra:0;
+  const px=Math.max(110,Math.min(820,available-reserve))+'px';
+  if(screen.style.getPropertyValue('--yp-tree-height')!==px)screen.style.setProperty('--yp-tree-height',px);
+ }
+ function queueFit(){
+  if(current==='skills'&&!fitFrame)fitFrame=requestAnimationFrame(fitSkillTree);
+ }
+ if(window.ResizeObserver){
+  const ro=new ResizeObserver(queueFit);
+  for(const n of [bottomBar,row,screen.querySelector('.nch-tab-sticky')])if(n)ro.observe(n);
+ }
+ new MutationObserver(queueFit).observe(document.getElementById('skillTrees'),{childList:true});
+ window.addEventListener('resize',queueFit,{passive:true});
+ window.visualViewport?.addEventListener('resize',queueFit,{passive:true});
+ window.addEventListener('pageshow',queueFit);
+ document.fonts?.ready.then(queueFit);
  function activate(name,opts={}){
   const selected=buttons.find(b=>b.dataset.nchTab===name);if(!selected)return;
   const changed=current!==name;current=name;
@@ -11680,6 +11866,8 @@ window.nfGameTest={score,stats,classInfo,bossFor,tier};queue();
   if(opts.focus)selected.focus({preventScroll:true});
   if(screen.classList.contains('hidden'))return;
   if(changed&&opts.scroll)window.scrollTo({top:0,behavior:'auto'});
+  if(name==='skills')queueFit();
+  if(name==='potential')window.dispatchEvent(new Event('yp:show-potential'));
   requestAnimationFrame(()=>{if(!screen.classList.contains('hidden')&&current===name&&typeof nfRenderVisibleHeavy==='function')nfRenderVisibleHeavy();});
  }
  window.nfOpenCharacterSection=name=>activate(name,{scroll:true});
@@ -12215,6 +12403,9 @@ function pathStats(){
   body.innerHTML=header+html+'<div class="psNav"><button data-twinai '+(pending?'disabled':'')+'>'+(pending?'Reviewing…':'✧ Ask AI to review this scenario')+'</button></div><small>Uses one coach request. Sends this scenario and your usual coaching summaries. Your coach may save a note.</small><div id="twinReply" role="status"></div>';
   el('twinReply').textContent=advice;
  }
+ const showPotential=()=>{if(!twin.closest('.hidden,[hidden]'))projection()};
+ window.addEventListener('yp:show-potential',showPotential);
+ showPotential();
  for(const [host,render] of [[weekly,nutrition],[twin,projection]]){
   host.addEventListener('toggle',()=>{if(host.open)render()});
   host.addEventListener('click',ev=>{
@@ -12247,10 +12438,10 @@ function pathStats(){
    if(a.weeks)horizon=+a.weeks;if(a.pace)pace=+a.pace;if(a.lift!=null)lift=+a.lift;
    render();
   });
-  for(const evt of ['nf:local-saved','nf:cloud-save-loaded','pageshow'])window.addEventListener(evt,()=>{if(host.open&&!host.closest('.hidden')&&!host.contains(document.activeElement))render()});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&host.open&&!host.closest('.hidden'))render()});
-  let owner=window.nfSocialCloudContext?.()?.user?.id;window.addEventListener('nf:social-auth-changed',()=>{const uid=window.nfSocialCloudContext?.()?.user?.id;if(owner===uid)return;owner=uid;revision++;values={};pending=false;question=advice='';pane=0;lift=0;horizon=4;pace=1;host.open=false;host.querySelector('div').replaceChildren();offset=0;selected=-1});
-  new MutationObserver(()=>{if(host.open&&!host.closest('.hidden'))render()}).observe(host.closest('main'),{attributes:true,attributeFilter:['class']});
+  for(const evt of ['nf:local-saved','nf:cloud-save-loaded','pageshow'])window.addEventListener(evt,()=>{if((host===twin||host.open)&&!host.closest('.hidden,[hidden]')&&!host.contains(document.activeElement))render()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(host===twin||host.open)&&!host.closest('.hidden,[hidden]'))render()});
+  let owner=window.nfSocialCloudContext?.()?.user?.id;window.addEventListener('nf:social-auth-changed',()=>{const uid=window.nfSocialCloudContext?.()?.user?.id;if(owner===uid)return;owner=uid;revision++;values={};pending=false;question=advice='';pane=0;lift=0;horizon=4;pace=1;if(host===weekly)host.open=false;el(host===weekly?'pathWeekBody':'pathTwinBody').replaceChildren();if(host===twin)showPotential();offset=0;selected=-1});
+  if(host===weekly)new MutationObserver(()=>{if((host===twin||host.open)&&!host.closest('.hidden,[hidden]'))render()}).observe(host.closest('main'),{attributes:true,attributeFilter:['class']});
  }
 }
 pathStats();
